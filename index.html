@@ -1653,6 +1653,25 @@
       .pricing-cta-row a { width: 100%; justify-content: center; text-align: center; }
     }
   </style>
+<!-- Meta Pixel (Peak Studio 데이터) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1551908136673130');
+fbq('track','PageView');
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a[href]'); if(!a) return;
+  var h=a.getAttribute('href')||'';
+  if(h.indexOf('pf.kakao.com')>-1){ fbq('track','Contact',{content_name:'kakao_chat'}); }
+  else if(h.indexOf('estimate.peakstudio.co.kr')>-1){ fbq('track','ViewContent',{content_name:'estimate_click'}); }
+  else if(h.indexOf('mailto:')===0){ fbq('track','Contact',{content_name:'email'}); }
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1551908136673130&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
