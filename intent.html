@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>peak studio — 모든 페이지에는 의도가 있어야 합니다</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mid:#555;--soft:#999;--hair:#e5e5e5;--red:#c8361d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:'Noto Serif KR',serif;font-weight:300;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.en{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:.06em}
+.it{font-style:italic}
+.sans{font-family:Pretendard,sans-serif;font-weight:300}
+
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 48px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px)}
+header .l{font-size:14px;color:var(--soft)}
+.logo{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:.34em}
+.logo img{width:18px;height:18px}
+header nav{justify-self:end;display:flex;gap:30px;font-size:13px;color:var(--mid)}
+header nav .apply{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+
+.s0{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:150px 24px 100px;text-align:center}
+.epi q{quotes:none;font-weight:200;font-size:14px;line-height:2.2;color:var(--mid);letter-spacing:.02em}
+.epi .by{display:block;margin-top:14px;font-size:12px;color:var(--soft)}
+h1{margin-top:70px;font-weight:200;font-size:clamp(32px,4vw,56px);line-height:1.72;letter-spacing:.02em}
+.ask{margin-top:66px;width:min(680px,100%)}
+.field{display:flex;align-items:center;border:1px solid #cfcfcf}
+.field input{flex:1;border:0;outline:0;font:inherit;font-size:15px;font-weight:300;padding:20px 22px;background:transparent}
+.field input::placeholder{color:#aaa}
+.field button{border:0;margin:6px;background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:300;padding:14px 22px;cursor:pointer;letter-spacing:.04em;white-space:nowrap}
+.meta{margin-top:16px;display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+.meta b{font-weight:400;color:var(--ink)}
+
+.sec{padding:180px 24px;border-top:1px solid var(--hair)}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:240px 1fr;gap:60px}
+.lab{font-size:16px;line-height:1.9;color:var(--soft)}
+.lab b{display:block;color:var(--ink);font-weight:400}
+.lab .dot{color:var(--red)}
+h2{font-weight:200;font-size:clamp(26px,2.7vw,38px);line-height:1.75;letter-spacing:.01em}
+.p{margin-top:36px;font-family:Pretendard,sans-serif;font-weight:300;font-size:15.5px;line-height:2.05;color:#444;max-width:620px}
+.p strong{font-weight:500;color:var(--ink)}
+.q2{margin-top:50px;padding-left:24px;border-left:1px solid var(--ink);max-width:540px}
+.q2 q{quotes:none;font-weight:200;font-size:16px;line-height:2.1;color:var(--mid)}
+.q2 span{display:block;margin-top:10px;font-size:12px;color:var(--soft)}
+figure{margin-top:70px}
+figure img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+figcaption{margin-top:12px;display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.stats{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.stats>div{padding-top:22px}
+.stats .n{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:60px;line-height:1}
+.stats .n small{font-family:'Noto Serif KR';font-size:13px;margin-left:6px;color:var(--mid)}
+.stats .t{margin-top:12px;font-size:13px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:60px}
+th{text-align:left;font-weight:400;font-size:13px;color:var(--soft);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+td{padding:24px 0;border-bottom:1px solid var(--hair);vertical-align:top;font-size:15px}
+td.no{width:60px;font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--soft)}
+td.k{width:110px;font-size:19px;font-weight:400}
+td.m{font-family:Pretendard,sans-serif;font-weight:300;font-size:13.5px;color:#444}
+tr.buy td.k{color:var(--red)}
+.note{margin-top:20px;font-family:Pretendard;font-weight:300;font-size:13px;color:var(--soft);line-height:1.9}
+.cases{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.case{padding:26px 26px 0 0}
+.case+.case{padding-left:26px;border-left:1px solid var(--hair)}
+.case .n{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:46px;line-height:1}
+.case .n small{font-family:'Noto Serif KR';font-size:14px;margin-left:4px}
+.case .c{margin-top:8px;font-size:13px;color:var(--soft)}
+.case p{margin-top:22px;font-family:Pretendard;font-weight:300;font-size:14px;line-height:1.95;color:#444}
+.steps{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.step{padding:24px 22px 0 0}
+.step .i{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--soft)}
+.step h3{margin-top:10px;font-weight:400;font-size:19px}
+.step p{margin-top:12px;font-family:Pretendard;font-weight:300;font-size:13.5px;line-height:1.9;color:#555}
+.people{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.person{border-top:1px solid var(--ink);padding-top:22px}
+.person .r{font-size:13px;color:var(--soft)}
+.person h3{margin-top:8px;font-weight:400;font-size:20px}
+.person p{margin-top:14px;font-family:Pretendard;font-weight:300;font-size:14px;line-height:1.9;color:#444}
+.plans{margin-top:60px;border-top:1px solid var(--ink)}
+.plan{display:grid;grid-template-columns:60px 1fr 220px;gap:20px;padding:30px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.plan .i{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--soft)}
+.plan h3{font-weight:400;font-size:21px}
+.plan p{margin-top:10px;font-family:Pretendard;font-weight:300;font-size:14px;line-height:1.9;color:#555}
+.plan .pr{text-align:right;font-size:16px}
+.plan .pr small{display:block;font-size:12px;color:var(--soft);margin-top:4px}
+.plan.side h3,.plan.side .pr{color:var(--mid)}
+.apply-sec{text-align:center}
+.apply-sec .ask{margin:56px auto 0}
+.close{padding:200px 24px;text-align:center;border-top:1px solid var(--hair)}
+.close p{font-weight:200;font-size:clamp(22px,2.2vw,30px);line-height:2}
+footer{padding:50px 48px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;font-family:Pretendard;font-weight:300;font-size:12px;color:var(--soft);line-height:1.9}
+@media(max-width:760px){
+ header{grid-template-columns:1fr auto;padding:16px 20px} header .l{display:none} header nav a:not(.apply){display:none}
+ .s0{padding:110px 22px 80px;min-height:auto} .epi q br{display:none} h1{font-size:30px;margin-top:46px} .ask{margin-top:44px}
+ .field button{padding:14px 16px} .meta{flex-direction:column;gap:4px;font-size:14px}
+ .sec{padding:90px 22px} .bt{display:none} td:nth-child(3),th:nth-child(3){display:none} td.m{display:table-cell!important} .wrap{grid-template-columns:1fr;gap:24px}
+ .stats .n{font-size:40px} .cases,.steps,.people{grid-template-columns:1fr} .case+.case{padding-left:0;border-left:0;border-top:1px solid var(--hair);margin-top:26px}
+ .step{padding-bottom:20px;border-bottom:1px solid var(--hair)} .plan{grid-template-columns:40px 1fr} .plan .pr{grid-column:2;text-align:left}
+ footer{flex-direction:column;gap:14px;padding:40px 22px}
+}
+</style></head><body>
+<header>
+  <span class="l en it">intent design agency · seoul</span>
+  <a class="logo en" href="/"><img src="peak_logo.svg" alt="">peak studio</a>
+  <nav><a href="#s1">이야기</a><a href="#s5">기록</a><a href="#s8">일</a><a class="apply" href="#apply">진단 신청</a></nav>
+</header>
+
+<section class="s0">
+  <div class="epi"><q>아우라란 무엇인가? 그것은 공간과 시간으로 짜인 특이한 직물로서, <br>아무리 가까이 있더라도 멀리 떨어져 있는 어떤 것의 일회적인 현상이다.</q><span class="by">— 발터 벤야민, 『기술복제시대의 예술작품』</span></div>
+  <h1>모든 페이지에는<br>의도가 있어야 합니다.</h1>
+  <form class="ask" onsubmit="return false"><div class="field"><input placeholder="상세페이지 링크, 또는 제품을 한 줄로"><button><span class="bt">진단 받기 </span>→</button></div>
+  <div class="meta en"><span>n = <b>2,536</b> 상세페이지 분석 기준</span><span>24시간 안에 이메일 · 하루 <b>5</b>건</span></div></form>
+</section>
+
+<section class="sec" id="s1"><div class="wrap">
+  <div class="lab en"><b>01 — 문제</b>의도 <span class="dot">●</span> 인지</div>
+  <div><h2>1935년, 벤야민은 기계가 그림을<br>복제하는 시대를 걱정했습니다.</h2>
+  <p class="p">지금은 AI가 상세페이지를 하루에 수백 장 만듭니다. 누구나 그럴싸하게 만들 수 있게 되자, 모든 페이지가 조금씩 닮아 가기 시작했습니다.<br><br>그럴싸함이 흔해진 시대에 남는 차이는 하나입니다. <strong>무엇을, 누구에게, 왜 보여줄지 정한 사람의 의도.</strong></p>
+  <figure><img src="hero_pc_poster.jpg" style="object-position:88% 50%" alt="피크스튜디오 촬영 현장"><figcaption class="en"><span>peak studio, 서울 마포</span><span class="it">fig. 01</span></figcaption></figure></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="lab en"><b>02 — 원인</b>의도 <span class="dot">●</span> 설득</div>
+  <div><h2>고객은 페이지를 그냥 보지 않습니다.<br>고르면서 봅니다.</h2>
+  <div class="q2"><q>우리는 단지 우리의 관심을 끄는 것만 본다. <br>이렇게 보는 것은 일종의 선택 행위다.</q><span>— 존 버거, 『다른 방식으로 보기』, 열화당</span></div>
+  <p class="p">AI는 무엇이든 보여줄 수 있지만, 무엇을 고르게 할지는 정하지 못합니다. 그건 의도의 일입니다. 그래서 피크는 만들기 전에 먼저 분석합니다.</p>
+  <div class="stats"><div><div class="n">2,536<small>개</small></div><div class="t">분석한 상세페이지</div></div><div><div class="n">5<small>가지</small></div><div class="t">의도 — 인지 · 설득 · 신뢰 · 구매 · 관계</div></div><div><div class="n">17<small>곳</small></div><div class="t">광고 의도를 추적한 상위 브랜드</div></div></div></div>
+</div></section>
+
+<section class="sec" id="s3"><div class="wrap">
+  <div class="lab en"><b>03 — 질문</b>의도 <span class="dot">●</span> 설득</div>
+  <div><h2>ROAS가 높으면 끝일까요?</h2>
+  <p class="p">알리는 광고와 사게 하는 광고를 같은 잣대로 재면, 오늘은 팔아도 내일의 고객을 잃습니다. 캠페인이 구매만을 위해 있는 게 아니니까요. 피크는 페이지의 구간과 광고 하나하나에 의도를 정하고, <strong>같은 의도끼리</strong> 비교합니다.</p>
+  <table><thead><tr><th class="en">no.</th><th>의도</th><th>하는 일</th><th class="sans">재는 숫자</th></tr></thead><tbody>
+  <tr><td class="no">01</td><td class="k">인지</td><td>처음 알게 한다</td><td class="m">도달 · 노출당 비용 · 3초 시청률</td></tr>
+  <tr><td class="no">02</td><td class="k">설득</td><td>이해하고 납득하게 한다</td><td class="m">50% 시청률 · 체류 · 스크롤 · 클릭률</td></tr>
+  <tr><td class="no">03</td><td class="k">신뢰</td><td>믿게 한다</td><td class="m">후기 구간 도달 · 저장 · 공유</td></tr>
+  <tr class="buy"><td class="no">04</td><td class="k">구매</td><td>결정하게 한다</td><td class="m">전환율 · 구매당 비용 · ROAS</td></tr>
+  <tr><td class="no">05</td><td class="k">관계</td><td>다시 오게 한다</td><td class="m">재구매 · 리뷰 · 추천</td></tr></tbody></table>
+  <p class="note">올리브영 상위 뷰티 브랜드 17곳의 게재 중 광고를 보면, 가장 오래 살아남은 광고는 세일 날짜가 없는 상시 광고였고, 기간 한정 구매 광고는 짧게 돌고 있었습니다. (2026.12 피크 조사, 메타 광고 라이브러리 공개 자료)</p></div>
+</div></section>
+
+<section class="sec" id="s4"><div class="wrap">
+  <div class="lab en"><b>04 — 근거</b>의도 <span class="dot">●</span> 신뢰</div>
+  <div><h2>감이 아니라, 2,536개의 페이지로.</h2>
+  <p class="p">와디즈에서 5,000만 원 이상 모인 페이지, 올리브영 랭킹 상위 페이지, 브랜드 자사몰 페이지를 구간 단위로 나눠 분석했습니다. 목표는 1만 개입니다.<br><br>다른 브랜드의 페이지는 공개하지 않습니다. 진단에는 숫자와 구조만 씁니다.</p>
+  <div class="stats"><div><div class="n">1,329</div><div class="t">와디즈 · 5,000만 원 이상</div></div><div><div class="n">387</div><div class="t">올리브영 · 랭킹 상위</div></div><div><div class="n">820</div><div class="t">브랜드 자사몰 외</div></div></div></div>
+</div></section>
+
+<section class="sec" id="s5"><div class="wrap">
+  <div class="lab en"><b>05 — 기록</b>의도 <span class="dot">●</span> 신뢰</div>
+  <div><h2>의도를 바꾸자, 숫자가 따라왔습니다.</h2>
+  <div class="cases">
+    <div class="case"><div class="n">1.04<small>억</small></div><div class="c">뷰티 디바이스 · 와디즈 · 2026</div><p>홈케어 기기 사이에서 150만 원은 비싼 기기였습니다. 비교 대상을 클리닉 관리로 옮기자, 같은 가격이 다르게 읽히기 시작했습니다.</p></div>
+    <div class="case"><div class="n">7.6<small>억</small></div><div class="c">HIFU 뷰티 기기 · 와디즈</div><p>기획, 촬영, 상세페이지, 광고까지 한 팀이 같은 의도로 설계했습니다.</p></div>
+    <div class="case"><div class="n">3.8<small>억</small></div><div class="c">테크 기기 · 와디즈 · 오픈 첫날</div><p>첫 화면의 문장 하나가 오픈 첫날의 숫자를 바꿨습니다.</p></div>
+  </div></div>
+</div></section>
+
+<section class="sec" id="s6"><div class="wrap">
+  <div class="lab en"><b>06 — 방법</b>의도 <span class="dot">●</span> 설득</div>
+  <div><h2>관찰하고, 나누고, 비교하고, 설계합니다.</h2>
+  <div class="steps">
+    <div class="step"><div class="i en">i.</div><h3>관찰</h3><p>제품과 경쟁 제품, 리뷰와 광고를 모읍니다.</p></div>
+    <div class="step"><div class="i en">ii.</div><h3>분류</h3><p>페이지의 구간과 광고에 의도를 붙입니다.</p></div>
+    <div class="step"><div class="i en">iii.</div><h3>비교</h3><p>같은 의도끼리, 팔린 페이지들과 비교합니다.</p></div>
+    <div class="step"><div class="i en">iv.</div><h3>설계</h3><p>비어 있는 자리를 찾아 첫 문장부터 다시 씁니다.</p></div>
+  </div></div>
+</div></section>
+
+<section class="sec" id="s7"><div class="wrap">
+  <div class="lab en"><b>07 — 사람</b>의도 <span class="dot">●</span> 신뢰</div>
+  <div><h2>산업공학자와 개발자가 만든<br>브랜드 에이전시.</h2>
+  <div class="people">
+    <div class="person"><div class="r en">director</div><h3>산업공학 전공 디렉터</h3><p>데이터로 고객이 살 이유를 찾고, 브랜드의 자리를 설계합니다.</p></div>
+    <div class="person"><div class="r en">developer</div><h3>개발자</h3><p>2,536개의 페이지를 나누고 비교하는 분석 도구를 만듭니다.</p></div>
+    <div class="person"><div class="r en">studio</div><h3>자체 촬영 스튜디오</h3><p>AI가 만들 수 없는 실물 원본을 직접 찍습니다.</p></div>
+  </div></div>
+</div></section>
+
+<section class="sec" id="s8"><div class="wrap">
+  <div class="lab en"><b>08 — 일</b>의도 <span class="dot">●</span> 구매</div>
+  <div><h2>진단에서 시작합니다.</h2>
+  <div class="plans">
+    <div class="plan"><div class="i en">i.</div><div><h3>데이터 진단</h3><p>점수표, 포지셔닝 맵, 바로 고칠 것 하나. 24시간 안에 이메일로 보내드립니다.</p></div><div class="pr">무료<small>하루 5건</small></div></div>
+    <div class="plan"><div class="i en">ii.</div><div><h3>런칭 설계</h3><p>포지셔닝, 첫 문장, 가격과 구성, 일정까지. 1~2주.</p></div><div class="pr">별도 견적<small>진단 후 안내</small></div></div>
+    <div class="plan"><div class="i en">iii.</div><div><h3>제작과 운영</h3><p>설계대로 촬영, 상세페이지, 광고를 만들고, 의도별 숫자로 운영합니다.</p></div><div class="pr">프로젝트 단위</div></div>
+    <div class="plan side"><div class="i en">—</div><div><h3>상세페이지 제작</h3><p>자리가 이미 정해진 제품을 위한 제작. 같은 기준으로 검수해 점수표와 함께 납품합니다.</p></div><div class="pr">99만 원부터</div></div>
+  </div></div>
+</div></section>
+
+<section class="sec apply-sec" id="apply">
+  <div class="lab en" style="display:inline-block;text-align:center"><b>09 — 신청</b>의도 <span class="dot">●</span> 구매</div>
+  <h2 style="margin-top:26px">당신의 페이지에는<br>어떤 의도가 있나요?</h2>
+  <form class="ask" onsubmit="return false"><div class="field"><input placeholder="상세페이지 링크, 또는 제품을 한 줄로"><button><span class="bt">진단 받기 </span>→</button></div>
+  <div class="meta en"><span>대표가 직접 확인합니다</span><span>24시간 안에 이메일 · 하루 <b>5</b>건</span></div></form>
+</section>
+
+<section class="close">
+  <div class="lab en" style="text-align:center;margin-bottom:30px"><b>10 — 맺음</b>의도 <span class="dot">●</span> 관계</div>
+  <p>효율이 모든 것을 대신하는 시대에도,<br>의미는 누군가 정해야 합니다.</p>
+</section>
+
+<footer><div>피크스튜디오 · 대표 정재욱 · 사업자등록번호 562-09-03454<br>서울시 마포구 월드컵북로6길 92, 3층 · help@peakstudio.co.kr</div><div><a href="/privacy">개인정보처리방침</a> · <a href="https://estimate.peakstudio.co.kr">견적 계산기</a><br>© 2026 peak studio</div></footer>
+</body></html>
