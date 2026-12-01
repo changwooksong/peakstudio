@@ -154,6 +154,57 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 .bracket div{border-top:2px solid var(--red);padding-top:10px;font-size:13px;font-weight:600;color:var(--red)}
 .bracket div+div{border-top-color:var(--ink);color:var(--ink);margin-left:18px}
 
+/* flow */
+.flow{margin-top:56px}
+.track{height:2px;background:var(--hair);position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);transition:width .6s ease}
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:28px}
+.f{opacity:.35;transition:opacity .5s}
+.f.on{opacity:1}
+.f em{display:block;margin-top:18px;font:500 12px 'JetBrains Mono',monospace;color:var(--soft);font-style:normal}
+.f h3{margin-top:6px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:28px}
+.f p{margin-top:8px;font-size:14.5px;line-height:1.7;color:#555}
+.vz{position:relative;height:150px;border:1px solid var(--hair);background:#fafafa;overflow:hidden}
+/* v1: reading lines + scan */
+.v1{padding:26px 22px;display:flex;flex-direction:column;gap:13px}
+.v1 span{display:block;height:9px;background:#ddd;border-radius:2px;width:86%}
+.v1 span:nth-child(2){width:64%}.v1 span:nth-child(3){width:78%}.v1 span:nth-child(4){width:52%}
+.f.on .v1 span:nth-child(2){animation:hl 2.4s ease infinite}
+.f.on .v1 span:nth-child(4){animation:hl 2.4s ease .6s infinite}
+.v1 b{position:absolute;left:0;right:0;top:0;height:2px;background:var(--red);box-shadow:0 0 10px rgba(200,54,29,.5)}
+.f.on .v1 b{animation:scan 2.4s linear infinite}
+@keyframes scan{from{top:10%}to{top:92%}}
+@keyframes hl{0%,30%{background:#ddd}45%,100%{background:var(--red)}}
+/* v2: dots */
+.v2 i{position:absolute;width:10px;height:10px;border-radius:50%;background:#cfcfcf;transform:translate(-50%,-50%) scale(0)}
+.v2 i.me{background:var(--red);width:14px;height:14px}
+.f.on .v2 i{animation:pop .4s ease forwards}
+.f.on .v2 i:nth-child(2){animation-delay:.15s}.f.on .v2 i:nth-child(3){animation-delay:.3s}.f.on .v2 i:nth-child(4){animation-delay:.45s}.f.on .v2 i:nth-child(5){animation-delay:.6s}.f.on .v2 i:nth-child(6){animation-delay:.75s}.f.on .v2 i.me{animation-delay:1.1s}
+.f:not(.on) .v2 i{transform:translate(-50%,-50%) scale(1)}
+@keyframes pop{to{transform:translate(-50%,-50%) scale(1)}}
+/* v3: map + empty spot */
+.v3 .ax1{position:absolute;left:14%;top:14%;bottom:14%;width:1px;background:#cfcfcf}
+.v3 .ax2{position:absolute;left:14%;right:10%;bottom:14%;height:1px;background:#cfcfcf}
+.v3 i{position:absolute;width:9px;height:9px;border-radius:50%;background:#cfcfcf;transform:translate(-50%,-50%)}
+.v3 u{position:absolute;left:68%;top:34%;width:54px;height:54px;border:1.5px dashed var(--red);border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0}
+.f.on .v3 u{animation:spot 1s ease .3s forwards}
+.f:not(.on) .v3 u{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@keyframes spot{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+/* v4: shoot -> page */
+.v4 .frame{position:absolute;left:50%;top:50%;width:84px;height:60px;transform:translate(-50%,-50%);border:2px solid var(--ink)}
+.v4 .frame{left:34%}
+.v4 .frame::before{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;border:2px solid var(--ink);border-radius:50%;transform:translate(-50%,-50%)}
+.v4 .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.f.on .v4 .flash{animation:flash 2.4s ease infinite}
+@keyframes flash{0%,40%{opacity:0}45%{opacity:1}60%,100%{opacity:0}}
+.v4 .pg{position:absolute;right:18px;top:20px;width:46px;height:110px;border:1px solid #cfcfcf;background:#fff;display:flex;flex-direction:column;gap:6px;padding:7px;opacity:.3}
+.v4 .pg b{display:block;height:24px;background:#ddd}
+.f.on .v4 .pg{animation:pgin 2.4s ease infinite}
+@keyframes pgin{0%,55%{opacity:.3}70%,100%{opacity:1;border-color:var(--ink)}}
+.brk{margin-top:24px;display:grid;grid-template-columns:3fr 1fr;gap:28px}
+.brk span{border-top:2px solid var(--red);padding-top:10px;font-size:13px;font-weight:600;color:var(--red)}
+.brk span+span{border-top-color:var(--ink);color:var(--ink)}
+@media(max-width:900px){.v4 .frame{width:58px;height:42px;left:30%}.v4 .pg{width:36px;height:90px;right:10px;top:14px}.v4 .pg b{height:18px}.st4{grid-template-columns:1fr 1fr;gap:28px 14px}.f h3{font-size:22px}.f p{font-size:13.5px}.vz{height:120px}.brk{grid-template-columns:1fr;gap:10px}}
 /* diagnosis */
 .dg{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .card{border:1px solid var(--hair);padding:30px}
@@ -371,21 +422,20 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
  <p class="disc">금액은 와디즈 공개 페이지 기준입니다.</p>
 </div></section>
 
-<!-- 02 PROCESS -->
+<!-- 02 PROCESS (animated, short) -->
 <section class="sec" id="process"><div class="wrap">
- <div class="head">
-  <div><div class="tag">02 — 일하는 방식</div><h2>만들기 전에 읽고,<br>읽은 대로 만듭니다.</h2></div>
-  <p class="lead">맨 위에서 본 분석이 첫 단계입니다. 피크의 모든 프로젝트는 같은 여섯 단계를 지나고, <b>무료 진단은 앞의 네 단계를 압축해서</b> 드립니다.</p>
+ <div class="tag">02 — 일하는 방식</div>
+ <h2>읽고, 비교하고, 정하고, 만듭니다.</h2>
+ <div class="flow" id="flow">
+  <div class="track"><i id="fbar"></i></div>
+  <div class="st4">
+   <div class="f on"><div class="vz v1"><span></span><span></span><span></span><span></span><b></b></div><em>01</em><h3>읽기</h3><p>리뷰와 경쟁 페이지에서<br>고객의 의심을 찾고</p></div>
+   <div class="f"><div class="vz v2"><i style="left:22%;top:60%"></i><i style="left:34%;top:42%"></i><i style="left:47%;top:66%"></i><i style="left:58%;top:38%"></i><i style="left:70%;top:58%"></i><i style="left:80%;top:44%"></i><i class="me" style="left:40%;top:52%"></i></div><em>02</em><h3>비교</h3><p>상세페이지 2,536개 옆에<br>나란히 놓고</p></div>
+   <div class="f"><div class="vz v3"><span class="ax1"></span><span class="ax2"></span><i style="left:30%;top:66%"></i><i style="left:40%;top:72%"></i><i style="left:62%;top:70%"></i><u></u></div><em>03</em><h3>전략</h3><p>비어 있는 자리를<br>판매전략으로 정하고</p></div>
+   <div class="f"><div class="vz v4"><span class="frame"></span><span class="flash"></span><span class="pg"><b></b><b></b><b></b></span></div><em>04</em><h3>만들기</h3><p>그 장면을 직접 찍어<br>페이지로 만듭니다</p></div>
+  </div>
+  <div class="brk"><span>무료 진단 · 01–03</span><span>런칭 실행 · 04</span></div>
  </div>
- <div class="proc">
-  <div><span>01</span><b>읽기</b><p>리뷰와 댓글, 경쟁 페이지, 광고를 모읍니다. 고객이 무엇을 의심하는지부터 찾습니다.</p></div>
-  <div><span>02</span><b>나누기</b><p>페이지를 구간으로 나누고, 구간마다 인지·설득·신뢰·구매·관계 중 어떤 의도인지 붙입니다.</p></div>
-  <div><span>03</span><b>비교</b><p>같은 카테고리 상위 페이지들과 나란히 놓고, 비어 있는 구간과 점수를 냅니다.</p></div>
-  <div><span>04</span><b>전략</b><p>경쟁이 비어 있는 자리를 찾아 누구에게, 무엇을, 왜 팔지 판매전략을 정합니다.</p></div>
-  <div><span>05</span><b>촬영</b><p>정한 장면을 자체 스튜디오에서 고해상도 원본으로 찍습니다.</p></div>
-  <div><span>06</span><b>제작·검수</b><p>상세페이지와 광고를 만들고, 같은 점수표로 검수해 함께 납품합니다.</p></div>
- </div>
- <div class="bracket"><div>무료 진단 · 01–04</div><div>런칭 실행 · 05–06</div></div>
 </div></section>
 
 <!-- 03 DIAGNOSIS -->
@@ -514,6 +564,11 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 <script>
 function gsend(){ const q=document.getElementById('gq'); const v=q.value.trim(); if(!v){q.focus();return;} const body='진단받을 상세페이지 또는 제품:\n'+v+'\n\n결과를 받을 이메일 주소가 이 메일의 보낸 사람과 다르면 적어 주세요.'; location.href='mailto:help@peakstudio.co.kr?subject='+encodeURIComponent('[무료 진단 신청] '+v.slice(0,40))+'&body='+encodeURIComponent(body); document.getElementById('gdone').hidden=false; }
 const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWidth<600?'상세페이지 링크나 제품 설명':'상세페이지 링크를 붙여 넣거나, 제품을 한 줄로 설명해 주세요';}; setPh(); addEventListener('resize',setPh); gq.addEventListener('input',()=>{gq.style.height='auto'; gq.style.height=Math.min(gq.scrollHeight,160)+'px';}); gq.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();gsend();} });
+// flow stepper
+(()=>{const fs=[...document.querySelectorAll('#flow .f')], bar=document.getElementById('fbar'); let k=0;
+ const go=i=>{k=i; fs.forEach((f,j)=>f.classList.toggle('on',j===i)); bar.style.width=((i+1)/fs.length*100)+'%';};
+ fs.forEach((f,j)=>f.addEventListener('mouseenter',()=>go(j)));
+ go(0); setInterval(()=>go((k+1)%fs.length),2600);})();
 // route chooser
 document.querySelectorAll('[data-route] .opt').forEach(b=>b.addEventListener('click',()=>{
  const r=b.closest('[data-route]'); r.querySelectorAll('.opt,.panel').forEach(e=>e.classList.toggle('on',e.dataset.k===b.dataset.k));
