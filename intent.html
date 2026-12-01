@@ -25,7 +25,7 @@ header nav .apply{color:var(--ink);border-bottom:1px solid var(--ink);padding-bo
 .s0{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:150px 24px 100px;text-align:center}
 .epi q{quotes:none;font-weight:200;font-size:14px;line-height:2.2;color:var(--mid);letter-spacing:.02em}
 .epi .by{display:block;margin-top:14px;font-size:12px;color:var(--soft)}
-h1{margin-top:70px;font-weight:200;font-size:clamp(32px,4vw,56px);line-height:1.72;letter-spacing:.02em}
+h1{margin-top:60px;font-weight:200;font-size:clamp(32px,4vw,56px);line-height:1.72;letter-spacing:.02em}
 .ask{margin-top:66px;width:min(680px,100%)}
 .field{display:flex;align-items:center;border:1px solid #cfcfcf}
 .field input{flex:1;border:0;outline:0;font:inherit;font-size:15px;font-weight:300;padding:20px 22px;background:transparent}
@@ -34,6 +34,17 @@ h1{margin-top:70px;font-weight:200;font-size:clamp(32px,4vw,56px);line-height:1.
 .meta{margin-top:16px;display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
 .meta b{font-weight:400;color:var(--ink)}
 
+.lead{margin-top:56px;font-size:15.5px;line-height:2;color:#444}
+.get{list-style:none;margin:54px auto 0;width:min(880px,100%);display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);text-align:left}
+.get li{padding:22px 22px 0 0}
+.get li+li{padding-left:22px;border-left:1px solid var(--hair)}
+.get span{display:block;font-size:15px;color:var(--soft)}
+.get b{display:block;margin-top:8px;font-weight:400;font-size:18px}
+.get em{display:block;margin-top:10px;font-style:normal;font-family:Pretendard;font-weight:300;font-size:13.5px;line-height:1.85;color:#555}
+.fine{margin-top:34px;font-size:12.5px;color:var(--soft)}
+.s0 .ask{margin-top:30px}
+.s0 .meta{justify-content:center;font-family:Pretendard;font-size:13px}
+@media(max-width:760px){.lead br{display:none}.lead{font-size:14.5px;margin-top:40px}.get{grid-template-columns:1fr}.get li,.get li+li{padding:18px 0;border-left:0;border-bottom:1px solid var(--hair)}.fine{font-size:12px;line-height:1.8}}
 .sec{padding:180px 24px;border-top:1px solid var(--hair)}
 .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:240px 1fr;gap:60px}
 .lab{font-size:16px;line-height:1.9;color:var(--soft)}
@@ -110,8 +121,15 @@ footer{padding:50px 48px;border-top:1px solid var(--hair);display:flex;justify-c
 <section class="s0">
   <div class="epi"><q>아우라란 무엇인가? 그것은 공간과 시간으로 짜인 특이한 직물로서, <br>아무리 가까이 있더라도 멀리 떨어져 있는 어떤 것의 일회적인 현상이다.</q><span class="by">— 발터 벤야민, 『기술복제시대의 예술작품』</span></div>
   <h1>모든 페이지에는<br>의도가 있어야 합니다.</h1>
-  <form class="ask" onsubmit="return false"><div class="field"><input placeholder="상세페이지 링크, 또는 제품을 한 줄로"><button><span class="bt">진단 받기 </span>→</button></div>
-  <div class="meta en"><span>n = <b>2,536</b> 상세페이지 분석 기준</span><span>24시간 안에 이메일 · 하루 <b>5</b>건</span></div></form>
+  <p class="lead sans">상세페이지 링크를 주시면, 분석한 2,536개 페이지와 나란히 놓고 <br>당신의 페이지가 지금 어떤 의도로 읽히는지 진단해 드립니다.</p>
+  <form class="ask" onsubmit="return false"><div class="field"><input placeholder="상세페이지 링크를 붙여 넣어 주세요"><button><span class="bt">무료 진단 받기 </span>→</button></div>
+  <div class="meta en"><span>와디즈 · 스마트스토어 · 자사몰 어디든 괜찮습니다. 링크가 없다면 제품을 한 줄로 적어 주세요. 런칭 전 진단으로 바꿔 드립니다.</span></div></form>
+  <ol class="get">
+    <li><span class="en">01</span><b>100점 점수표</b><em>인지 · 설득 · 신뢰 · 구매 · 관계, 다섯 의도별로 몇 점인지</em></li>
+    <li><span class="en">02</span><b>포지셔닝 맵</b><em>같은 카테고리 상위 페이지들 사이에서 지금 어디에 서 있는지</em></li>
+    <li><span class="en">03</span><b>바로 고칠 것 하나</b><em>가장 점수가 낮은 구간과, 그 자리에 들어갈 첫 문장</em></li>
+  </ol>
+  <p class="fine sans">24시간 안에 이메일로 보내드립니다 · 대표가 직접 확인하기 때문에 하루 5건만 받습니다</p>
 </section>
 
 <section class="sec" id="s1"><div class="wrap">
