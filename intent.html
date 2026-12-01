@@ -166,6 +166,78 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 .f p{margin-top:8px;font-size:14.5px;line-height:1.7;color:#555}
 .vz{position:relative;aspect-ratio:1/1;border:1px solid #e3e3e3;background:#fff;overflow:hidden}
 .f .vz{filter:grayscale(.6);transition:filter .5s}.f.on .vz{filter:none}
+.center{text-align:center}
+.center .f p br{display:inline}
+/* report document */
+.mail{margin-top:56px;border:1px solid var(--hair);border-bottom:0;background:#fff;padding:16px 22px;display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:72px 1fr;font-size:13.5px;align-items:center}
+.mrow span{color:var(--soft);font-size:12.5px}
+.mrow b{font-weight:500}
+.att{display:inline-flex;align-items:center;gap:10px}
+.att i{font-style:normal;font:600 10px/1 'JetBrains Mono',monospace;background:var(--red);color:#fff;padding:5px 6px;border-radius:2px}
+.att small{font-weight:400;color:var(--soft);font-size:12px}
+.desk{background:#ececec;border:1px solid var(--hair);padding:48px 40px 56px;overflow:hidden}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:start}
+.pgw{position:relative}
+.pgw:nth-child(2){margin-top:22px}.pgw:nth-child(3){margin-top:44px}
+.a4{width:595px;height:842px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -20px rgba(0,0,0,.28);padding:44px 46px 40px;position:absolute;left:0;top:0;transform-origin:0 0;font-family:Pretendard;color:#111;display:flex;flex-direction:column}
+.dh{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1.5px solid #111;font:500 11px 'JetBrains Mono',monospace;color:#777}
+.dh span:first-child{display:flex;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.28em;color:#111}
+.dh img{width:14px}
+.dk{margin-top:30px;font-size:12px;letter-spacing:.06em;color:var(--red);font-weight:600}
+.dt{margin-top:10px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:30px;line-height:1.4}
+.dm{margin-top:10px;font-size:11.5px;color:#888}
+.dtot{margin-top:26px;display:flex;align-items:flex-end;gap:10px;padding:18px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}
+.dtot b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:96px;line-height:.8}
+.dtot>span{font-family:'Cormorant Garamond',serif;font-size:28px;color:#999}
+.dtot p{margin-left:auto;font-size:13px;line-height:1.8;color:#555;text-align:right}
+.dtot em{font-style:normal;font-weight:600;color:var(--red)}
+.dtb{width:100%;border-collapse:collapse;margin-top:10px}
+.dtb td{padding:11px 0;border-bottom:1px solid #eee;font-size:14px;vertical-align:middle}
+.dtb td:first-child{width:118px;font-weight:600}
+.dtb td small{display:block;font-weight:400;font-size:10.5px;color:#999}
+.dtb td:last-child{width:56px;text-align:right;font:500 13px 'JetBrains Mono',monospace}
+.dtb u{display:block;position:relative;height:7px;background:#efefef;margin:0 14px}
+.dtb u i{position:absolute;left:0;top:0;bottom:0;background:#111}
+.dtb u s{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--red)}
+.dtb tr.lo td{color:var(--red)} .dtb tr.lo u i{background:var(--red)}
+.dsub{margin-top:24px;font-size:12.5px;font-weight:600}
+.dl{margin-top:8px;padding-left:18px;font-size:13px;line-height:2;color:#444}
+.df{margin-top:auto;display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid #eee;font:400 10.5px 'JetBrains Mono',monospace;color:#aaa}
+.dmap{margin-top:22px;border:1px solid #eee;padding:14px}
+.dmap svg{width:100%;display:block}
+.dmap line{stroke:#cfcfcf;stroke-width:.4}
+.dmap .c circle{fill:#cfcfcf}
+.dmap text{font-size:3.2px;fill:#999;font-family:Pretendard}
+.dmap text.b{fill:#111;font-weight:700}.dmap text.r{fill:#c8361d;font-weight:700}
+.dd{margin-top:18px}
+.dd div{display:grid;grid-template-columns:96px 1fr;padding:12px 0;border-top:1px solid #eee;font-size:14px;line-height:1.6}
+.dd dt{font-size:12px;color:#999}
+.dd dd{font-weight:600}
+.dd .k dd{color:var(--red)}
+.dplan{width:100%;border-collapse:collapse;margin-top:26px;border-top:1.5px solid #111}
+.dplan th{width:86px;text-align:left;font-size:12px;color:#888;font-weight:500;padding:13px 0;border-bottom:1px solid #eee;vertical-align:top}
+.dplan td{font-size:14px;line-height:1.6;padding:13px 0;border-bottom:1px solid #eee;font-weight:500}
+.dnote{margin-top:22px;font-size:12.5px;line-height:1.8;color:#666;background:#f7f7f7;padding:14px 16px}
+@media(max-width:900px){.desk{padding:28px 0 36px;overflow-x:auto;scroll-snap-type:x mandatory}.pages{grid-template-columns:repeat(3,78vw);gap:16px;padding:0 20px;width:max-content}.pgw{scroll-snap-align:center}.pgw:nth-child(2),.pgw:nth-child(3){margin-top:0}.mail{padding:14px}.mrow{grid-template-columns:60px 1fr;font-size:12.5px}}
+/* before-after cards */
+.ba{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bac{border:1px solid var(--hair);padding:30px 28px 26px;display:flex;flex-direction:column;transition:border-color .2s}
+.bac:hover{border-color:var(--ink)}
+.st0,.st1{font-size:12px;letter-spacing:.02em;color:var(--soft)}
+.st1{color:var(--red);font-weight:600}
+.now{margin-top:10px;font-family:'Noto Serif KR',serif;font-size:21px;line-height:1.55;color:#888}
+.arrow2{margin:18px 0 14px;font-size:20px;color:var(--soft)}
+.then{margin-top:8px;font-family:'Noto Serif KR',serif;font-size:21px;line-height:1.55;color:var(--ink);min-height:4.65em}
+.proof{margin-top:26px;padding-top:18px;border-top:1px solid var(--ink)}
+.proof .th{aspect-ratio:16/9;overflow:hidden;background:#f2f2f2}
+.proof .th img{width:100%;height:100%;object-fit:cover;display:block}
+.pf{margin-top:12px;font-size:13px;line-height:1.7;color:#555}
+.pf b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.num{margin-top:14px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:44px;line-height:1;color:var(--red)}
+.num small{font-family:Pretendard;font-size:15px;font-weight:600;margin-left:3px}
+.num span{display:block;margin-top:8px;font-family:Pretendard;font-size:12.5px;color:var(--soft)}
+@media(max-width:900px){.ba{grid-template-columns:1fr}.now,.then{font-size:19px}.then{min-height:0}}
 /* r1 real page crop */
 .crop{position:absolute;left:0;top:0;width:440px;height:440px;transform-origin:0 0}
 .crop img{position:absolute;width:740px;max-width:none}
@@ -439,7 +511,7 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 </div></section>
 
 <!-- 02 PROCESS (animated, short) -->
-<section class="sec" id="process"><div class="wrap">
+<section class="sec" id="process"><div class="wrap center">
  <div class="tag">02 — 일하는 방식</div>
  <h2>읽고, 비교하고, 정하고, 만듭니다.</h2>
  <div class="flow" id="flow">
@@ -457,73 +529,118 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 <!-- 03 DIAGNOSIS -->
 <section class="sec" id="diag"><div class="wrap">
  <div class="head">
-  <div><div class="tag">03 — 무료 진단</div><h2>점수 한 장과<br>판매전략 한 장을 받습니다.</h2></div>
-  <p class="lead">왼쪽은 지금 페이지가 몇 점인지, 오른쪽은 그래서 <b>어디에 서서 어떻게 팔아야 하는지</b>입니다. 포지셔닝이 곧 판매전략이기 때문입니다.</p>
+  <div><div class="tag">03 — 무료 진단</div><h2>24시간 안에,<br>보고서 파일 한 부가 도착합니다.</h2></div>
+  <p class="lead">세 쪽짜리 PDF입니다. 1쪽은 지금 페이지가 몇 점인지, 2쪽은 그래서 <b>어디에 서서 어떻게 팔아야 하는지</b>, 3쪽은 그 판매전략을 한 장으로 정리한 것입니다. 대표가 직접 읽고 메일로 보냅니다.</p>
  </div>
- <div class="dg">
-  <div class="card">
-   <div class="ct"><b>상세페이지 점수</b><span>예시 · 휴대용 넥밴드 선풍기</span></div>
-   <div class="total"><div class="n">64<small>/100</small></div><p>상위 페이지 평균 <b>81점</b><br>같은 카테고리 상위 120개 기준</p></div>
-   <div class="srow"><div class="k">첫 화면 3초<small>인지 · 무엇을 누구에게</small></div><div class="bar"><i style="width:70%"></i><u style="left:83%"></u></div><div class="v">14<small>/20</small></div></div>
-   <div class="srow low"><div class="k">살 이유<small>설득 · 경쟁 대비 차별점</small></div><div class="bar"><i style="width:48%"></i><u style="left:84%"></u></div><div class="v">12<small>/25</small></div></div>
-   <div class="srow"><div class="k">증거·신뢰<small>신뢰 · 실사·수치·후기</small></div><div class="bar"><i style="width:75%"></i><u style="left:80%"></u></div><div class="v">15<small>/20</small></div></div>
-   <div class="srow"><div class="k">흐름·구조<small>설득 · 순서와 길이</small></div><div class="bar"><i style="width:65%"></i><u style="left:78%"></u></div><div class="v">13<small>/20</small></div></div>
-   <div class="srow"><div class="k">구매 장벽<small>구매 · 가격·구성·FAQ</small></div><div class="bar"><i style="width:67%"></i><u style="left:80%"></u></div><div class="v">10<small>/15</small></div></div>
-   <div class="slg"><span><i class="b1"></i>이 페이지</span><span><i class="b2"></i>상위 평균</span></div>
-  </div>
-  <div class="card">
-   <div class="ct"><b>판매전략 · 포지셔닝</b><span>예시 · 같은 제품</span></div>
-   <div class="map">
-    <span class="ax" style="left:8px;top:-2px">'쓰는 순간'을 약속</span><span class="ax" style="left:8px;bottom:6px">스펙을 약속</span><span class="ax" style="right:0;bottom:6px">가격 높음 →</span>
-    <i style="left:16%;top:74%"></i><i style="left:26%;top:82%"></i><i style="left:33%;top:68%"></i><i style="left:21%;top:88%"></i><i style="left:58%;top:78%"></i><i style="left:70%;top:72%"></i><i style="left:50%;top:86%"></i><i style="left:80%;top:60%"></i>
-    <i class="me" style="left:40%;top:72%"></i><span class="lb" style="left:36%;top:78%">지금</span>
-    <span class="to" style="left:62%;top:26%"></span><span class="lb" style="left:52%;top:3%;color:var(--red)">비어 있는 자리</span>
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M41 70 C 48 55, 52 42, 58 32" stroke="#c8361d" stroke-width=".5" fill="none" stroke-dasharray="1.5 1.5" vector-effect="non-scaling-stroke"/></svg>
-   </div>
-   <div class="strat">
-    <div><span>지금 자리</span><b>스펙 경쟁 한가운데. 경쟁 제품 7개와 같은 말을 합니다.</b></div>
-    <div><span>비어 있는 자리</span><b>'쓰는 순간'을 약속하는 중간 가격대</b></div>
-    <div class="key"><span>그래서</span><b>출퇴근 직장인에게, "셔츠가 젖지 않는 15분"을 팝니다.</b></div>
-   </div>
+ <div class="mail">
+  <div class="mrow"><span>보낸 사람</span><b>피크스튜디오 &lt;help@peakstudio.co.kr&gt;</b></div>
+  <div class="mrow"><span>제목</span><b>[진단 결과] 휴대용 넥밴드 선풍기 상세페이지</b></div>
+  <div class="mrow"><span>첨부</span><b class="att"><i>PDF</i>peak_진단보고서_넥밴드선풍기.pdf <small>3쪽 · 1.2MB</small></b></div>
+ </div>
+ <div class="desk" id="desk">
+  <div class="pages">
+   <!-- page 1 -->
+   <div class="pgw"><article class="a4">
+    <div class="dh"><span><img src="peak_logo.svg" alt="">peak studio</span><span>DIAGNOSIS · No.2612-014</span></div>
+    <p class="dk">상세페이지 데이터 진단 보고서</p>
+    <h4 class="dt">휴대용 넥밴드 선풍기</h4>
+    <p class="dm">카테고리 생활가전 · 비교 기준 같은 카테고리 상위 120개 · 진단일 2026.12.01</p>
+    <div class="dtot"><b>64</b><span>/100</span><p>상위 평균 <em>81</em><br>가장 큰 차이 <em>살 이유 −9</em></p></div>
+    <table class="dtb">
+     <tr><td>첫 화면 3초<small>인지</small></td><td><u><i style="width:70%"></i><s style="left:83%"></s></u></td><td>14/20</td></tr>
+     <tr class="lo"><td>살 이유<small>설득</small></td><td><u><i style="width:48%"></i><s style="left:84%"></s></u></td><td>12/25</td></tr>
+     <tr><td>증거·신뢰<small>신뢰</small></td><td><u><i style="width:75%"></i><s style="left:80%"></s></u></td><td>15/20</td></tr>
+     <tr><td>흐름·구조<small>설득</small></td><td><u><i style="width:65%"></i><s style="left:78%"></s></u></td><td>13/20</td></tr>
+     <tr><td>구매 장벽<small>구매</small></td><td><u><i style="width:67%"></i><s style="left:80%"></s></u></td><td>10/15</td></tr>
+    </table>
+    <p class="dsub">상위 페이지에는 있고, 여기엔 없는 구간</p>
+    <ol class="dl"><li>사용 장면 첫 화면</li><li>경쟁 제품 비교표</li><li>실측 수치와 측정 조건</li></ol>
+    <div class="df"><span>예시 보고서 · 가상 제품</span><span>1 / 3</span></div>
+   </article></div>
+   <!-- page 2 -->
+   <div class="pgw"><article class="a4">
+    <div class="dh"><span><img src="peak_logo.svg" alt="">peak studio</span><span>DIAGNOSIS · No.2612-014</span></div>
+    <p class="dk">02 판매전략 · 포지셔닝</p>
+    <h4 class="dt">지금은 스펙 경쟁 한가운데에<br>서 있습니다.</h4>
+    <div class="dmap">
+     <svg viewBox="0 0 100 80"><line x1="8" y1="72" x2="96" y2="72"/><line x1="8" y1="72" x2="8" y2="4"/>
+      <g class="c"><circle cx="20" cy="56" r="1.8"/><circle cx="28" cy="62" r="1.8"/><circle cx="34" cy="52" r="1.8"/><circle cx="52" cy="60" r="1.8"/><circle cx="62" cy="56" r="1.8"/><circle cx="74" cy="62" r="1.8"/><circle cx="44" cy="66" r="1.8"/></g>
+      <circle cx="40" cy="57" r="2.6" fill="#111"/><path d="M42 54 C 50 40, 56 30, 64 24" fill="none" stroke="#c8361d" stroke-width=".6" stroke-dasharray="1.4 1.2"/><circle cx="70" cy="20" r="10" fill="rgba(200,54,29,.06)" stroke="#c8361d" stroke-width=".6" stroke-dasharray="1.6 1.2"/>
+      <text x="10" y="8">'쓰는 순간'을 약속</text><text x="10" y="78">스펙을 약속</text><text x="96" y="78" text-anchor="end">가격 높음 →</text><text x="37" y="64" class="b">지금</text><text x="70" y="9" text-anchor="middle" class="r">비어 있는 자리</text></svg>
+    </div>
+    <dl class="dd">
+     <div><dt>지금 자리</dt><dd>경쟁 제품 7개와 같은 말(풍속·배터리)을 합니다.</dd></div>
+     <div><dt>비어 있는 자리</dt><dd>'쓰는 순간'을 약속하는 중간 가격대</dd></div>
+     <div class="k"><dt>그래서</dt><dd>출퇴근 직장인에게 "셔츠가 젖지 않는 15분"을 팝니다.</dd></div>
+    </dl>
+    <div class="df"><span>예시 보고서 · 가상 제품</span><span>2 / 3</span></div>
+   </article></div>
+   <!-- page 3 -->
+   <div class="pgw"><article class="a4">
+    <div class="dh"><span><img src="peak_logo.svg" alt="">peak studio</span><span>DIAGNOSIS · No.2612-014</span></div>
+    <p class="dk">03 판매전략 1장</p>
+    <h4 class="dt">"출근길 15분,<br>셔츠가 젖지 않습니다."</h4>
+    <table class="dplan">
+     <tr><th>누구에게</th><td>대중교통으로 출퇴근하는 25–39세 직장인</td></tr>
+     <tr><th>비교 대상</th><td>손선풍기, 다른 넥밴드 (스펙 경쟁)</td></tr>
+     <tr><th>왜 이 제품</th><td>210g 무게, 직접 잰 풍량을 첫 화면 아래 증명</td></tr>
+     <tr><th>가격·구성</th><td>1개 / 커플 2개 세트를 기본으로</td></tr>
+     <tr><th>런칭 일정</th><td>D-21 촬영 → D-14 오픈예정 → D-day 펀딩 → D+30 스토어</td></tr>
+     <tr><th>볼 숫자</th><td>인지 3초 시청률 · 설득 체류 시간 · 구매 전환율</td></tr>
+    </table>
+    <p class="dnote">설계 미팅에서 이 한 장을 같이 다듬고, 원하시면 이대로 촬영과 제작까지 이어갑니다.</p>
+    <div class="df"><span>예시 보고서 · 가상 제품</span><span>3 / 3</span></div>
+   </article></div>
   </div>
  </div>
-
- <div class="op">
-  <div class="lbl"><b>설계 미팅 후 받는 판매전략 1장</b><span>예시 · 사업계획서 한 페이지 형식</span></div>
-  <div class="sheet2">
-   <div class="sh-top"><h3><small>판매전략 · LAUNCH PLAN</small>휴대용 넥밴드 선풍기, 와디즈 첫 런칭</h3><div class="meta">peak studio · v1<br>근거: 같은 카테고리 상위 120개 · 리뷰 1,840개</div></div>
-   <div class="oneline"><span>한 문장 전략</span><b>"출근길 15분, 셔츠가 젖지 않습니다."</b></div>
-   <div class="grid4">
-    <div><span>01 누구에게</span><b>대중교통 출퇴근 직장인</b><p>셔츠 땀자국을 신경 쓰는 25–39세. 손이 자유로워야 하는 사람.</p></div>
-    <div><span>02 무엇과 비교되나</span><b>손선풍기, 다른 넥밴드</b><p>경쟁 제품은 풍속·배터리 숫자로 경쟁. 장면을 말하는 곳이 없음.</p></div>
-    <div><span>03 왜 이 제품</span><b>210g, 실측 풍량</b><p>목에 건 줄 모르는 무게와 직접 잰 풍량을 첫 화면 아래 바로 증명.</p></div>
-    <div><span>04 가격과 구성</span><b>1개 / 커플 2개 세트</b><p>2개 세트를 기본 구성으로. 선물 수요를 같이 잡음.</p></div>
-   </div>
-   <div class="row2">
-    <div><h4>런칭 일정</h4><div class="tl"><div><b>D-21</b>촬영 · 상세페이지</div><div><b>D-14</b>오픈예정 · 알림신청 광고</div><div><b>D-day</b>펀딩 오픈 · 첫날 집중</div><div><b>D+30</b>스토어 전환</div></div></div>
-    <div><h4>의도별로 볼 숫자</h4><div class="kpis"><div><span>인지</span>광고 3초 시청률 · 알림신청 수</div><div><span>설득</span>상세페이지 체류 · 50% 시청률</div><div><span>구매</span>전환율 · 2개 세트 비중</div></div></div>
-   </div>
-  </div>
-  <p class="disc">점수와 전략은 이해를 돕기 위한 가상의 예시입니다. 실제 진단은 받은 페이지와 같은 카테고리의 공개 데이터로 만들며, 매출을 보장하지 않습니다. 비교에 쓴 다른 브랜드 페이지는 공개하지 않습니다.</p>
- </div>
+ <p class="disc">보고서는 이해를 돕기 위한 가상의 예시입니다. 실제 진단은 받은 페이지와 같은 카테고리의 공개 데이터로 만들며, 매출을 보장하지 않습니다. 비교에 쓴 다른 브랜드 페이지는 공개하지 않습니다.</p>
 </div></section>
 
-<!-- 04 CASE -->
+<!-- 04 CASE : before -> after for the customer -->
 <section class="sec" id="case"><div class="wrap">
  <div class="head">
-  <div><div class="tag">04 — 기록 · 아몬드앤코 홈 스킨부스터</div><h2>디자인을 바꾸기 전에<br>비교 대상을 바꿨습니다.</h2></div>
-  <p class="lead">같은 150만 원짜리 기기였습니다. 바뀐 것은 고객이 <b>무엇과 비교하며 읽느냐</b>였습니다. 이 결정을 먼저 하고, 그다음에 촬영하고 페이지를 만들었습니다.</p>
+  <div><div class="tag">04 — 기록</div><h2>내 제품이라면,<br>이렇게 바뀝니다.</h2></div>
+  <p class="lead">피크를 찾아오는 브랜드는 대개 셋 중 하나의 상태입니다. 지금 가장 가까운 상태를 찾아보세요. <b>무엇이 바뀌고, 실제로 어떻게 됐는지</b> 적어 두었습니다.</p>
  </div>
- <div class="case2">
-  <div class="col"><div class="lb2"><b>전</b></div>
-   <div class="row"><span>고객이 비교한 것</span><p>다른 홈케어 기기들</p></div>
-   <div class="row"><span>150만 원이 읽힌 방식</span><p class="neg">"가장 비싼 기기"</p></div></div>
-  <div class="arrow">→</div>
-  <div class="col"><div class="lb2"><b>후</b></div>
-   <div class="row"><span>고객이 비교한 것</span><p>클리닉에서 받는 관리</p></div>
-   <div class="row"><span>150만 원이 읽힌 방식</span><p class="pos">"클리닉을 집으로 가져오는 기기"</p></div></div>
+ <div class="ba">
+  <article class="bac">
+   <p class="st0">지금 이런 상태라면</p>
+   <p class="now">"좋은 제품인데,<br>비싸 보인다는 말을 듣는다."</p>
+   <div class="arrow2">↓</div>
+   <p class="st1">피크와 하면</p>
+   <p class="then">비교 대상을 바꿔서,<br>같은 가격이 합리적으로<br>읽히게 합니다.</p>
+   <div class="proof">
+    <div class="th"><img src="work/w_almond.jpg" alt="아몬드앤코 홈 스킨부스터"></div>
+    <p class="pf"><b>아몬드앤코 홈 스킨부스터</b>150만 원 기기를 '홈케어 기기 중 가장 비싼 것' 대신 '클리닉을 집으로 가져오는 것'으로</p>
+    <p class="num">1.04<small>억 원</small><span>서포터 483명</span></p>
+   </div>
+  </article>
+  <article class="bac">
+   <p class="st0">지금 이런 상태라면</p>
+   <p class="now">"사람은 들어오는데,<br>의심만 하고 안 산다."</p>
+   <div class="arrow2">↓</div>
+   <p class="st1">피크와 하면</p>
+   <p class="then">고객이 의심하는 순서대로,<br>증거를 먼저 놓습니다.</p>
+   <div class="proof">
+    <div class="th"><img src="work/w_thermaHifu.jpg" alt="써마쎄라 HIFU 앵콜"></div>
+    <p class="pf"><b>써마쎄라 HIFU 앵콜</b>첫 화면에 '광고 말고 후기', 그다음 만족도 4.9점, 그다음 임상 17개 항목</p>
+    <p class="num">11.5<small>억 원</small><span>서포터 2,128명 · 써마쎄라 누적 30억+</span></p>
+   </div>
+  </article>
+  <article class="bac">
+   <p class="st0">지금 이런 상태라면</p>
+   <p class="now">"해외에선 팔렸는데,<br>한국에선 처음이다."</p>
+   <div class="arrow2">↓</div>
+   <p class="st1">피크와 하면</p>
+   <p class="then">한국 고객이 고르는 기준으로<br>첫 화면을 다시 씁니다.</p>
+   <div class="proof">
+    <div class="th"><img src="work/w_ikko.jpg" alt="iKKO Mind One K Pro"></div>
+    <p class="pf"><b>iKKO Mind One K Pro</b>'글로벌 100억'이라는 증거를 앞에 두고, 한국 첫 런칭으로 소개</p>
+    <p class="num">4.8<small>억 원</small><span>서포터 2,063명</span></p>
+   </div>
+  </article>
  </div>
- <div class="result"><div><b>1.04<small>억 원</small></b><span>와디즈 펀딩 모금액</span></div><div><b>483<small>명</small></b><span>서포터</span></div><div><b>4<small>가지</small></b><span>기획 · 촬영 · 상세페이지 · 광고를 한 팀이</span></div></div>
+ <p class="disc">금액과 서포터 수는 와디즈 공개 페이지 기준입니다.</p>
 </div></section>
 
 <!-- 05 SHOOT -->
@@ -580,6 +697,8 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 <script>
 function gsend(){ const q=document.getElementById('gq'); const v=q.value.trim(); if(!v){q.focus();return;} const body='진단받을 상세페이지 또는 제품:\n'+v+'\n\n결과를 받을 이메일 주소가 이 메일의 보낸 사람과 다르면 적어 주세요.'; location.href='mailto:help@peakstudio.co.kr?subject='+encodeURIComponent('[무료 진단 신청] '+v.slice(0,40))+'&body='+encodeURIComponent(body); document.getElementById('gdone').hidden=false; }
 const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWidth<600?'상세페이지 링크나 제품 설명':'상세페이지 링크를 붙여 넣거나, 제품을 한 줄로 설명해 주세요';}; setPh(); addEventListener('resize',setPh); gq.addEventListener('input',()=>{gq.style.height='auto'; gq.style.height=Math.min(gq.scrollHeight,160)+'px';}); gq.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();gsend();} });
+// scale A4 pages
+(()=>{const fit=()=>document.querySelectorAll('.pgw').forEach(w=>{const a=w.querySelector('.a4'); const sc=w.clientWidth/595; a.style.transform=`scale(${sc})`; w.style.height=(842*sc)+'px';}); fit(); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);})();
 // flow visuals
 (()=>{ const svg=document.querySelector('.bee'); if(svg){ let seed=11; const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280;}; let out='';
   for(let i=0;i<170;i++){ const g=(r()+r()+r()+r())/4; const x=Math.max(3,Math.min(97,79+(g-.5)*46)); const y=37+(r()-.5)*60; out+=`<circle cx="${x}" cy="${y}" r="1.5" style="animation-delay:${(i*0.012).toFixed(3)}s"/>`; }
