@@ -238,6 +238,88 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 .num small{font-family:Pretendard;font-size:15px;font-weight:600;margin-left:3px}
 .num span{display:block;margin-top:8px;font-family:Pretendard;font-size:12.5px;color:var(--soft)}
 @media(max-width:900px){.ba{grid-template-columns:1fr}.now,.then{font-size:19px}.then{min-height:0}}
+/* logo wall + counters */
+.lw-h{margin-top:72px;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.lw-h b{font-size:15px;font-weight:600}.lw-h span{font-size:12.5px;color:var(--soft)}
+.lw{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-left:1px solid var(--hair)}
+.lw li{border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);aspect-ratio:2.1/1;display:grid;place-items:center;padding:10px 14px;background:#fff}
+.lw img{width:100%;height:100%;object-fit:contain;opacity:.82;transition:opacity .2s;mix-blend-mode:multiply}
+.lw li:hover img{opacity:1}
+.lw.ready li{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.lw.pre li{opacity:0}
+.kpi b .cnt{display:inline;margin:0;font-size:inherit;color:inherit;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.lw{grid-template-columns:repeat(4,minmax(0,1fr))}.lw li{padding:6px 8px}}
+/* compare */
+.cmpw{margin-top:56px;overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;min-width:860px}
+.cmp th,.cmp td{padding:18px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair);font-size:14.5px;line-height:1.6}
+.cmp thead th{font-size:13px;font-weight:600;color:var(--mid);border-bottom:1px solid var(--ink);padding-bottom:14px}
+.cmp tbody th{width:110px;font-size:13px;font-weight:500;color:var(--soft)}
+.cmp td{color:#666}
+.cmp .pk{background:#111;color:#fff;font-weight:600}
+.cmp thead .pk{color:#fff;font-size:14px}
+.cmp td.pk small{display:block;font-weight:400;color:#bbb;font-size:12.5px}
+.cmp tbody tr:last-child .pk{border-bottom-color:#111}
+/* gantt */
+.gantt{margin-top:56px;border-top:1px solid var(--ink)}
+.gh,.gr{display:grid;grid-template-columns:220px 1fr;align-items:center}
+.gh{padding:14px 0;border-bottom:1px solid var(--hair);font-size:12.5px;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(10,1fr)}
+.days i{font-style:normal;text-align:center;font:500 12px 'JetBrains Mono',monospace}
+.gr{border-bottom:1px solid var(--hair);height:58px}
+.gr span{font-size:15px;font-weight:600}
+.gr span em{display:inline-block;width:78px;font-style:normal;font-weight:400;font-size:12.5px;color:var(--soft)}
+.lane{position:relative;height:100%;background:repeating-linear-gradient(to right,transparent 0,transparent calc(10% - 1px),#f0f0f0 calc(10% - 1px),#f0f0f0 10%)}
+.lane b{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:7px;background:#9aa3ad;left:calc(var(--s)*10% + 6px);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.lane b.k{background:var(--ink)}.lane b.r{background:var(--red)}
+.gantt.run .lane b{width:calc((var(--e) - var(--s))*10% - 12px)}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start}
+.qa details{border-bottom:1px solid var(--hair)}
+.qa details:first-child{border-top:1px solid var(--ink)}
+.qa summary{list-style:none;cursor:pointer;padding:20px 36px 20px 0;font-size:16px;font-weight:600;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'+';position:absolute;right:4px;top:16px;font-size:22px;font-weight:300;color:var(--soft);transition:transform .2s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa p{padding:0 36px 22px 0;font-size:14.5px;line-height:1.85;color:#555}
+.qa a{border-bottom:1px solid #bbb}
+@media(max-width:900px){.gh,.gr{grid-template-columns:120px 1fr}.gr span{font-size:13px}.gr span em{display:block;width:auto;font-size:11px}.gr{height:62px}.fq{grid-template-columns:1fr;gap:36px}}
+/* estimate-style report */
+.a4.e{padding:40px 42px 32px;font-family:Pretendard;color:#111}
+.eh{display:flex;justify-content:space-between;align-items:flex-start}
+.lg2{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.02em}
+.lg2 img{width:18px}
+.no{text-align:right;font-size:10px;line-height:1.7;color:#888}.no b{color:#111;font-weight:700}
+.el{margin-top:22px;font-size:11px;color:#777}
+.et{margin-top:6px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.es{margin-top:6px;font-size:11px;color:#777;padding-bottom:14px;border-bottom:1.5px solid #111}
+.e3{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 0;border-bottom:1px solid #ddd}
+.e3 div{padding-right:10px}.e3 span{display:block;font-size:9.5px;color:#999}.e3 b{display:block;margin-top:4px;font-size:13px;font-weight:700}.e3 p{margin-top:4px;font-size:10.5px;color:#555}
+.esum{width:100%;border-collapse:collapse;margin-top:14px;border:1px solid #cfcfcf}
+.esum th{width:86px;background:#f4f4f4;font-size:11px;font-weight:600;text-align:left;padding:9px 12px;border:1px solid #dcdcdc;color:#333}
+.esum td{font-size:12px;padding:9px 12px;border:1px solid #dcdcdc;line-height:1.55}
+.esum td.big{font-size:22px;font-weight:800;text-align:right}.esum td.big small{font-size:12px;color:#999;font-weight:500}
+.esum td.r{font-size:16px;font-weight:700;text-align:right}
+.esum td.big2{font-size:15px;font-weight:700}
+.esum b{font-weight:700}
+.esec{display:grid;grid-template-columns:120px 1fr;margin-top:14px;border-top:1.5px solid #111;padding-top:10px}
+.en2 i{display:block;font-style:normal;font-size:20px;font-weight:300;color:#bbb}
+.en2 b{display:block;margin-top:2px;font-size:13px;font-weight:700}
+.en2 small{display:block;margin-top:2px;font-size:10px;color:#999}
+.eit .row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:6px 0;border-bottom:1px solid #eee}
+.eit .row:last-child{border-bottom:0}
+.eit b{font-size:12px;font-weight:700}.eit p{margin-top:2px;font-size:10px;color:#777;line-height:1.5}
+.eit span{font-size:12px;font-weight:700;white-space:nowrap}
+.eit .row.lo b,.eit .row.lo span{color:var(--red)}
+.eit.sch .row{grid-template-columns:1fr}.eit.sch .row div{display:grid;grid-template-columns:52px 1fr;align-items:baseline}.eit.sch p{margin:0;font-size:11px;color:#333}
+.emap{margin-top:14px;border:1px solid #e3e3e3;padding:10px 12px}
+.emap svg{width:100%;display:block}.emap line{stroke:#cfcfcf;stroke-width:.35}.emap .c circle{fill:#cfcfcf}
+.emap text{font-size:2.8px;fill:#999;font-family:Pretendard}.emap text.b{fill:#111;font-weight:700}.emap text.r{fill:#c8361d;font-weight:700}
+.eplan{width:100%;border-collapse:collapse;margin-top:12px}
+.eplan th{width:86px;text-align:left;font-size:11px;color:#888;font-weight:500;padding:8px 0;border-bottom:1px solid #eee}
+.eplan td{font-size:12px;font-weight:600;padding:8px 0;border-bottom:1px solid #eee}
+.esign{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:#555}.esign b{font-size:12px;color:#111}
+.ef{margin-top:auto;display:flex;justify-content:space-between;padding-top:10px;font-size:9px;color:#aaa}
 /* r1 real page crop */
 .crop{position:absolute;left:0;top:0;width:440px;height:440px;transform-origin:0 0}
 .crop img{position:absolute;width:740px;max-width:none}
@@ -442,7 +524,7 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 <header>
   <span class="l">intent design agency · seoul</span>
   <a class="logo" href="/"><img src="peak_logo.svg" alt="">peak studio</a>
-  <nav><a href="#read">분석</a><a href="#work">작업</a><a href="#process">일하는 방식</a><a href="#diag">무료 진단</a><a href="#price">가격</a><a class="cta" href="#top">무료 진단</a></nav>
+  <nav><a href="#case">사례</a><a href="#diag">무료 진단</a><a href="#work">작업</a><a href="#compare">비교</a><a href="#price">가격</a><a href="#faq">FAQ</a><a class="cta" href="#top">무료 진단</a></nav>
 </header>
 
 <!-- 00 HERO : google-like -->
@@ -487,119 +569,10 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
   <div class="scap"><span>피크가 만든 써마쎄라 HIFU 앵콜 펀딩 페이지를 분석하는 과정</span><span>써마쎄라 와디즈 누적 30억 원+</span></div></div>
 </div></section>
 
-<!-- 01 WORK -->
-<section class="sec" id="work"><div class="wrap">
- <div class="head">
-  <div><div class="tag">01 — 작업</div><h2>예쁘기만 한 상세페이지는<br>만들지 않았습니다.</h2></div>
-  <p class="lead">와디즈에서 누적 40억 원을 만들며 배운 것은 하나입니다. <b>팔린 페이지에는 의도가 있었습니다.</b> 제품마다 고객이 다르고, 고객마다 사야 할 이유가 다르기에 같은 페이지를 두 번 만든 적이 없습니다.</p>
- </div>
- <div class="kpi"><div><b>50<small>+</small></b><span>함께한 브랜드</span></div><div><b>40<small>억+</small></b><span>누적 펀딩 금액 · 와디즈 합산</span></div><div><b>9</b><span>카테고리</span></div></div>
- <div class="feat">
-  <figure class="wk"><div class="im"><img src="work/w_thermaHifu.jpg" alt="써마쎄라 HIFU 상세페이지"></div><figcaption><b>써마쎄라 HIFU</b><span>뷰티</span></figcaption><em>써마쎄라 와디즈 누적 30억 원+</em></figure>
-  <figure class="wk"><div class="im"><img src="work/w_ikko.jpg" alt="iKKO Mind One K Pro 상세페이지"></div><figcaption><b>iKKO Mind One K Pro</b><span>테크·가전</span></figcaption><em>4.8억 원 · 서포터 2,063명</em></figure>
- </div>
- <div class="pgrid">
-  <figure class="wk"><div class="im"><img src="work/w_almond.jpg" alt="아몬드앤코 홈 스킨부스터 상세페이지"></div><figcaption><b>아몬드앤코 홈 스킨부스터</b><span>뷰티</span></figcaption><em>1.04억 원 · 서포터 483명</em></figure>
-  <figure class="wk"><div class="im"><img src="work/w_thermaFace.jpg" alt="써마쎄라 고주파 페이스튠 상세페이지"></div><figcaption><b>써마쎄라 고주파 페이스튠</b><span>뷰티</span></figcaption></figure>
-  <figure class="wk"><div class="im"><img src="work/w_badenigo.jpg" alt="바데니고 버터스틱 상세페이지"></div><figcaption><b>바데니고 버터스틱 고데기</b><span>뷰티</span></figcaption></figure>
-  <figure class="wk"><div class="im"><img src="work/w_hansamin.jpg" alt="한삼인 천작환 상세페이지"></div><figcaption><b>한삼인 천작환</b><span>푸드</span></figcaption></figure>
-  <figure class="wk"><div class="im"><img src="work/w_tempur.jpg" alt="템퍼 인솔 상세페이지"></div><figcaption><b>TEMPUR 인솔</b><span>패션·잡화</span></figcaption></figure>
-  <figure class="wk"><div class="im"><img src="work/w_como.jpg" alt="코모바이크 울트라9 상세페이지"></div><figcaption><b>코모바이크 울트라9</b><span>모빌리티</span></figcaption></figure>
- </div>
- <p class="logos">VADENIGO · 써마쎄라 · DR.TREE · iKKO · 아몬드앤코 · 농협홍삼 한삼인 · TEMPUR · 휴고코리아 · CAMP365 · REBOX · CORAL REEF · COMO BIKE · 리플 부티크 호텔</p>
- <p class="disc">금액은 와디즈 공개 페이지 기준입니다.</p>
-</div></section>
-
-<!-- 02 PROCESS (animated, short) -->
-<section class="sec" id="process"><div class="wrap center">
- <div class="tag">02 — 일하는 방식</div>
- <h2>읽고, 비교하고, 정하고, 만듭니다.</h2>
- <div class="flow" id="flow">
-  <div class="track"><i id="fbar"></i></div>
-  <div class="st4">
-   <div class="f on"><div class="vz r1"><div class="crop" data-cw="440"><img src="case/therma_story.jpg" alt="" style="left:-150px;top:-2580px"><i class="ob" style="left:94px;top:29px;width:252px;height:57px"><em>TXT · 신뢰</em></i><i class="ob o2" style="left:112px;top:338px;width:218px;height:102px"><em>TXT · 구매</em></i><b class="scanl"></b></div></div><em>01</em><h3>읽기</h3><p>리뷰와 경쟁 페이지에서<br>고객의 의심을 찾고</p></div>
-   <div class="f"><div class="vz r2"><svg class="bee" viewBox="0 0 100 74" preserveAspectRatio="none"></svg><span class="ax0">0</span><span class="ax100">100</span><span class="avg"><b>상위 평균 81</b></span><span class="mine"><b>이 페이지 64</b></span></div><em>02</em><h3>비교</h3><p>상세페이지 2,536개 옆에<br>나란히 놓고</p></div>
-   <div class="f"><div class="vz r3"><svg viewBox="0 0 100 100" class="mapsvg"><line x1="12" y1="88" x2="94" y2="88"/><line x1="12" y1="88" x2="12" y2="8"/><g class="cmp"><circle cx="26" cy="70" r="2.2"/><circle cx="34" cy="78" r="2.2"/><circle cx="40" cy="64" r="2.2"/><circle cx="56" cy="74" r="2.2"/><circle cx="66" cy="68" r="2.2"/><circle cx="78" cy="76" r="2.2"/><circle cx="48" cy="82" r="2.2"/></g><circle class="me" cx="44" cy="70" r="3"/><path class="arr" d="M46 67 C 54 52, 60 42, 66 34"/><circle class="spot" cx="72" cy="28" r="12"/></svg><span class="lb l1">'쓰는 순간'을 약속</span><span class="lb l2">스펙을 약속</span><span class="lb l3">가격 →</span><span class="lb l4">지금</span><span class="lb l5">비어 있는 자리</span></div><em>03</em><h3>전략</h3><p>비어 있는 자리를<br>판매전략으로 정하고</p></div>
-   <div class="f"><div class="vz r4"><img class="raw" src="shoot/hands.jpg" alt=""><img class="out" src="work/w_thermaHifu.jpg" alt=""><span class="fl"></span><span class="cap c1">촬영 원본</span><span class="cap c2">완성 페이지</span></div><em>04</em><h3>만들기</h3><p>그 장면을 직접 찍어<br>페이지로 만듭니다</p></div>
-  </div>
-  <div class="brk"><span>무료 진단 · 01–03</span><span>런칭 실행 · 04</span></div>
- </div>
-</div></section>
-
-<!-- 03 DIAGNOSIS -->
-<section class="sec" id="diag"><div class="wrap">
- <div class="head">
-  <div><div class="tag">03 — 무료 진단</div><h2>24시간 안에,<br>보고서 파일 한 부가 도착합니다.</h2></div>
-  <p class="lead">세 쪽짜리 PDF입니다. 1쪽은 지금 페이지가 몇 점인지, 2쪽은 그래서 <b>어디에 서서 어떻게 팔아야 하는지</b>, 3쪽은 그 판매전략을 한 장으로 정리한 것입니다. 대표가 직접 읽고 메일로 보냅니다.</p>
- </div>
- <div class="mail">
-  <div class="mrow"><span>보낸 사람</span><b>피크스튜디오 &lt;help@peakstudio.co.kr&gt;</b></div>
-  <div class="mrow"><span>제목</span><b>[진단 결과] 휴대용 넥밴드 선풍기 상세페이지</b></div>
-  <div class="mrow"><span>첨부</span><b class="att"><i>PDF</i>peak_진단보고서_넥밴드선풍기.pdf <small>3쪽 · 1.2MB</small></b></div>
- </div>
- <div class="desk" id="desk">
-  <div class="pages">
-   <!-- page 1 -->
-   <div class="pgw"><article class="a4">
-    <div class="dh"><span><img src="peak_logo.svg" alt="">peak studio</span><span>DIAGNOSIS · No.2612-014</span></div>
-    <p class="dk">상세페이지 데이터 진단 보고서</p>
-    <h4 class="dt">휴대용 넥밴드 선풍기</h4>
-    <p class="dm">카테고리 생활가전 · 비교 기준 같은 카테고리 상위 120개 · 진단일 2026.12.01</p>
-    <div class="dtot"><b>64</b><span>/100</span><p>상위 평균 <em>81</em><br>가장 큰 차이 <em>살 이유 −9</em></p></div>
-    <table class="dtb">
-     <tr><td>첫 화면 3초<small>인지</small></td><td><u><i style="width:70%"></i><s style="left:83%"></s></u></td><td>14/20</td></tr>
-     <tr class="lo"><td>살 이유<small>설득</small></td><td><u><i style="width:48%"></i><s style="left:84%"></s></u></td><td>12/25</td></tr>
-     <tr><td>증거·신뢰<small>신뢰</small></td><td><u><i style="width:75%"></i><s style="left:80%"></s></u></td><td>15/20</td></tr>
-     <tr><td>흐름·구조<small>설득</small></td><td><u><i style="width:65%"></i><s style="left:78%"></s></u></td><td>13/20</td></tr>
-     <tr><td>구매 장벽<small>구매</small></td><td><u><i style="width:67%"></i><s style="left:80%"></s></u></td><td>10/15</td></tr>
-    </table>
-    <p class="dsub">상위 페이지에는 있고, 여기엔 없는 구간</p>
-    <ol class="dl"><li>사용 장면 첫 화면</li><li>경쟁 제품 비교표</li><li>실측 수치와 측정 조건</li></ol>
-    <div class="df"><span>예시 보고서 · 가상 제품</span><span>1 / 3</span></div>
-   </article></div>
-   <!-- page 2 -->
-   <div class="pgw"><article class="a4">
-    <div class="dh"><span><img src="peak_logo.svg" alt="">peak studio</span><span>DIAGNOSIS · No.2612-014</span></div>
-    <p class="dk">02 판매전략 · 포지셔닝</p>
-    <h4 class="dt">지금은 스펙 경쟁 한가운데에<br>서 있습니다.</h4>
-    <div class="dmap">
-     <svg viewBox="0 0 100 80"><line x1="8" y1="72" x2="96" y2="72"/><line x1="8" y1="72" x2="8" y2="4"/>
-      <g class="c"><circle cx="20" cy="56" r="1.8"/><circle cx="28" cy="62" r="1.8"/><circle cx="34" cy="52" r="1.8"/><circle cx="52" cy="60" r="1.8"/><circle cx="62" cy="56" r="1.8"/><circle cx="74" cy="62" r="1.8"/><circle cx="44" cy="66" r="1.8"/></g>
-      <circle cx="40" cy="57" r="2.6" fill="#111"/><path d="M42 54 C 50 40, 56 30, 64 24" fill="none" stroke="#c8361d" stroke-width=".6" stroke-dasharray="1.4 1.2"/><circle cx="70" cy="20" r="10" fill="rgba(200,54,29,.06)" stroke="#c8361d" stroke-width=".6" stroke-dasharray="1.6 1.2"/>
-      <text x="10" y="8">'쓰는 순간'을 약속</text><text x="10" y="78">스펙을 약속</text><text x="96" y="78" text-anchor="end">가격 높음 →</text><text x="37" y="64" class="b">지금</text><text x="70" y="9" text-anchor="middle" class="r">비어 있는 자리</text></svg>
-    </div>
-    <dl class="dd">
-     <div><dt>지금 자리</dt><dd>경쟁 제품 7개와 같은 말(풍속·배터리)을 합니다.</dd></div>
-     <div><dt>비어 있는 자리</dt><dd>'쓰는 순간'을 약속하는 중간 가격대</dd></div>
-     <div class="k"><dt>그래서</dt><dd>출퇴근 직장인에게 "셔츠가 젖지 않는 15분"을 팝니다.</dd></div>
-    </dl>
-    <div class="df"><span>예시 보고서 · 가상 제품</span><span>2 / 3</span></div>
-   </article></div>
-   <!-- page 3 -->
-   <div class="pgw"><article class="a4">
-    <div class="dh"><span><img src="peak_logo.svg" alt="">peak studio</span><span>DIAGNOSIS · No.2612-014</span></div>
-    <p class="dk">03 판매전략 1장</p>
-    <h4 class="dt">"출근길 15분,<br>셔츠가 젖지 않습니다."</h4>
-    <table class="dplan">
-     <tr><th>누구에게</th><td>대중교통으로 출퇴근하는 25–39세 직장인</td></tr>
-     <tr><th>비교 대상</th><td>손선풍기, 다른 넥밴드 (스펙 경쟁)</td></tr>
-     <tr><th>왜 이 제품</th><td>210g 무게, 직접 잰 풍량을 첫 화면 아래 증명</td></tr>
-     <tr><th>가격·구성</th><td>1개 / 커플 2개 세트를 기본으로</td></tr>
-     <tr><th>런칭 일정</th><td>D-21 촬영 → D-14 오픈예정 → D-day 펀딩 → D+30 스토어</td></tr>
-     <tr><th>볼 숫자</th><td>인지 3초 시청률 · 설득 체류 시간 · 구매 전환율</td></tr>
-    </table>
-    <p class="dnote">설계 미팅에서 이 한 장을 같이 다듬고, 원하시면 이대로 촬영과 제작까지 이어갑니다.</p>
-    <div class="df"><span>예시 보고서 · 가상 제품</span><span>3 / 3</span></div>
-   </article></div>
-  </div>
- </div>
- <p class="disc">보고서는 이해를 돕기 위한 가상의 예시입니다. 실제 진단은 받은 페이지와 같은 카테고리의 공개 데이터로 만들며, 매출을 보장하지 않습니다. 비교에 쓴 다른 브랜드 페이지는 공개하지 않습니다.</p>
-</div></section>
-
 <!-- 04 CASE : before -> after for the customer -->
 <section class="sec" id="case"><div class="wrap">
  <div class="head">
-  <div><div class="tag">04 — 기록</div><h2>내 제품이라면,<br>이렇게 바뀝니다.</h2></div>
+  <div><div class="tag">01 — 내 제품이라면</div><h2>내 제품이라면,<br>이렇게 바뀝니다.</h2></div>
   <p class="lead">피크를 찾아오는 브랜드는 대개 셋 중 하나의 상태입니다. 지금 가장 가까운 상태를 찾아보세요. <b>무엇이 바뀌고, 실제로 어떻게 됐는지</b> 적어 두었습니다.</p>
  </div>
  <div class="ba">
@@ -643,10 +616,134 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
  <p class="disc">금액과 서포터 수는 와디즈 공개 페이지 기준입니다.</p>
 </div></section>
 
+<!-- 02 PROCESS (animated, short) -->
+<section class="sec" id="process"><div class="wrap center">
+ <div class="tag">02 — 일하는 방식</div>
+ <h2>읽고, 비교하고, 정하고, 만듭니다.</h2>
+ <div class="flow" id="flow">
+  <div class="track"><i id="fbar"></i></div>
+  <div class="st4">
+   <div class="f on"><div class="vz r1"><div class="crop" data-cw="440"><img src="case/therma_story.jpg" alt="" style="left:-150px;top:-2580px"><i class="ob" style="left:94px;top:29px;width:252px;height:57px"><em>TXT · 신뢰</em></i><i class="ob o2" style="left:112px;top:338px;width:218px;height:102px"><em>TXT · 구매</em></i><b class="scanl"></b></div></div><em>01</em><h3>읽기</h3><p>리뷰와 경쟁 페이지에서<br>고객의 의심을 찾고</p></div>
+   <div class="f"><div class="vz r2"><svg class="bee" viewBox="0 0 100 74" preserveAspectRatio="none"></svg><span class="ax0">0</span><span class="ax100">100</span><span class="avg"><b>상위 평균 81</b></span><span class="mine"><b>이 페이지 64</b></span></div><em>02</em><h3>비교</h3><p>상세페이지 2,536개 옆에<br>나란히 놓고</p></div>
+   <div class="f"><div class="vz r3"><svg viewBox="0 0 100 100" class="mapsvg"><line x1="12" y1="88" x2="94" y2="88"/><line x1="12" y1="88" x2="12" y2="8"/><g class="cmp"><circle cx="26" cy="70" r="2.2"/><circle cx="34" cy="78" r="2.2"/><circle cx="40" cy="64" r="2.2"/><circle cx="56" cy="74" r="2.2"/><circle cx="66" cy="68" r="2.2"/><circle cx="78" cy="76" r="2.2"/><circle cx="48" cy="82" r="2.2"/></g><circle class="me" cx="44" cy="70" r="3"/><path class="arr" d="M46 67 C 54 52, 60 42, 66 34"/><circle class="spot" cx="72" cy="28" r="12"/></svg><span class="lb l1">'쓰는 순간'을 약속</span><span class="lb l2">스펙을 약속</span><span class="lb l3">가격 →</span><span class="lb l4">지금</span><span class="lb l5">비어 있는 자리</span></div><em>03</em><h3>전략</h3><p>비어 있는 자리를<br>판매전략으로 정하고</p></div>
+   <div class="f"><div class="vz r4"><img class="raw" src="shoot/hands.jpg" alt=""><img class="out" src="work/w_thermaHifu.jpg" alt=""><span class="fl"></span><span class="cap c1">촬영 원본</span><span class="cap c2">완성 페이지</span></div><em>04</em><h3>만들기</h3><p>그 장면을 직접 찍어<br>페이지로 만듭니다</p></div>
+  </div>
+  <div class="brk"><span>무료 진단 · 01–03</span><span>런칭 실행 · 04</span></div>
+ </div>
+</div></section>
+
+<!-- 03 DIAGNOSIS -->
+<section class="sec" id="diag"><div class="wrap">
+ <div class="head">
+  <div><div class="tag">03 — 무료 진단</div><h2>24시간 안에,<br>보고서 파일 한 부가 도착합니다.</h2></div>
+  <p class="lead">세 쪽짜리 PDF입니다. 1쪽은 지금 페이지가 몇 점인지, 2쪽은 그래서 <b>어디에 서서 어떻게 팔아야 하는지</b>, 3쪽은 그 판매전략을 한 장으로 정리한 것입니다. 대표가 직접 읽고 메일로 보냅니다.</p>
+ </div>
+ <div class="mail">
+  <div class="mrow"><span>보낸 사람</span><b>피크스튜디오 &lt;help@peakstudio.co.kr&gt;</b></div>
+  <div class="mrow"><span>제목</span><b>[진단 결과] 휴대용 넥밴드 선풍기 상세페이지</b></div>
+  <div class="mrow"><span>첨부</span><b class="att"><i>PDF</i>peak_진단보고서_넥밴드선풍기.pdf <small>3쪽 · 1.2MB</small></b></div>
+ </div>
+ <div class="desk" id="desk">
+  <div class="pages">
+   <div class="pgw"><article class="a4 e"><div class="eh"><span class="lg2"><img src="peak_logo.svg" alt="">PEAK STUDIO</span><span class="no">진단번호 <b>PD-2612-014</b><br>진단일 <b>2026.12.01</b> · 발송 <b>2026.12.02</b></span></div>
+    <p class="el">진단 보고서</p><h4 class="et">상세페이지 데이터 진단</h4><p class="es">휴대용 넥밴드 선풍기 · 와디즈 오픈 예정 · 같은 카테고리 상위 120개와 비교</p>
+    <div class="e3"><div><span>수신</span><b>브랜드 A</b><p>담당자님 귀하</p></div><div><span>진단</span><b>피크스튜디오</b><p>상세페이지 2,536개 기준</p></div><div><span>문의</span><b>피크스튜디오</b><p>help@peakstudio.co.kr</p></div></div>
+    <table class="esum"><tr><th>종합 점수</th><td class="big">64 <small>/ 100</small></td><th>상위 평균</th><td class="r">81</td></tr><tr><th>한 줄 판단</th><td colspan="3"><b>스펙은 충분합니다. 살 이유가 비어 있습니다.</b></td></tr></table>
+    <div class="esec"><div class="en2"><i>01</i><b>항목별 점수</b><small>100점 만점</small></div><div class="eit">
+     <div class="row"><div><b>첫 화면 3초</b><p>무엇을, 누구에게 파는지 3초 안에 읽히는가</p></div><span>14 / 20</span></div>
+     <div class="row lo"><div><b>살 이유</b><p>경쟁 제품 대비 차별점이 한 문장으로 있는가</p></div><span>12 / 25</span></div>
+     <div class="row"><div><b>증거 · 신뢰</b><p>실사 원본, 실측 수치, 후기가 있는가</p></div><span>15 / 20</span></div>
+     <div class="row"><div><b>흐름 · 구조</b><p>구간 순서와 길이가 결정까지 이어지는가</p></div><span>13 / 20</span></div>
+     <div class="row"><div><b>구매 장벽</b><p>가격, 구성, FAQ가 망설임을 지우는가</p></div><span>10 / 15</span></div>
+    </div></div>
+    <div class="esec"><div class="en2"><i>02</i><b>비어 있는 구간</b><small>상위 페이지에는 있음</small></div><div class="eit">
+     <div class="row"><div><b>사용 장면 첫 화면</b><p>상위 다수가 스펙보다 '쓰는 순간'을 먼저 보여줍니다</p></div><span>추가</span></div>
+     <div class="row"><div><b>경쟁 제품 비교표</b><p>왜 이 제품이어야 하는지 한눈에</p></div><span>추가</span></div>
+    </div></div>
+    <div class="ef"><span>PEAK STUDIO · help@peakstudio.co.kr</span><span>1 / 3</span></div></article></div>
+   <div class="pgw"><article class="a4 e"><div class="eh"><span class="lg2"><img src="peak_logo.svg" alt="">PEAK STUDIO</span><span class="no">진단번호 <b>PD-2612-014</b><br>진단일 <b>2026.12.01</b> · 발송 <b>2026.12.02</b></span></div>
+    <p class="el">진단 보고서</p><h4 class="et">판매전략 · 포지셔닝</h4><p class="es">지금 어디에 서 있고, 어디로 옮기면 덜 싸우고 더 팔리는가</p>
+    <div class="emap"><svg viewBox="0 0 100 62"><line x1="8" y1="56" x2="96" y2="56"/><line x1="8" y1="56" x2="8" y2="3"/>
+      <g class="c"><circle cx="20" cy="44" r="1.5"/><circle cx="28" cy="49" r="1.5"/><circle cx="34" cy="41" r="1.5"/><circle cx="52" cy="47" r="1.5"/><circle cx="62" cy="44" r="1.5"/><circle cx="74" cy="49" r="1.5"/><circle cx="44" cy="52" r="1.5"/></g>
+      <circle cx="40" cy="45" r="2.2" fill="#111"/><path d="M42 43 C 50 32, 56 24, 63 19" fill="none" stroke="#111" stroke-width=".4" stroke-dasharray="1.2 1"/><circle cx="69" cy="15" r="8" fill="none" stroke="#c8361d" stroke-width=".5" stroke-dasharray="1.4 1"/>
+      <text x="10" y="6">'쓰는 순간'을 약속</text><text x="10" y="61">스펙을 약속</text><text x="96" y="61" text-anchor="end">가격 높음 →</text><text x="37" y="51" class="b">지금</text><text x="69" y="5" text-anchor="middle" class="r">비어 있는 자리</text></svg></div>
+    <table class="esum"><tr><th>지금 자리</th><td>스펙 경쟁 한가운데. 경쟁 제품 7개와 같은 말(풍속, 배터리)을 합니다.</td></tr><tr><th>비어 있는 자리</th><td>'쓰는 순간'을 약속하는 중간 가격대</td></tr><tr><th>판매전략</th><td><b>출퇴근 직장인에게, "셔츠가 젖지 않는 15분"을 팝니다.</b></td></tr></table>
+    <div class="esec"><div class="en2"><i>03</i><b>바로 할 일</b><small>우선순위 순</small></div><div class="eit">
+     <div class="row"><div><b>첫 화면 문장 교체</b><p>스펙 나열 대신 쓰는 장면 한 문장</p></div><span>1순위</span></div>
+     <div class="row"><div><b>실측 풍량 촬영</b><p>직접 잰 숫자와 측정 조건을 사진으로</p></div><span>2순위</span></div>
+     <div class="row"><div><b>2개 세트 구성</b><p>커플·선물 수요를 같이 잡는 기본 구성</p></div><span>3순위</span></div>
+    </div></div>
+    <div class="ef"><span>PEAK STUDIO · help@peakstudio.co.kr</span><span>2 / 3</span></div></article></div>
+   <div class="pgw"><article class="a4 e"><div class="eh"><span class="lg2"><img src="peak_logo.svg" alt="">PEAK STUDIO</span><span class="no">진단번호 <b>PD-2612-014</b><br>진단일 <b>2026.12.01</b> · 발송 <b>2026.12.02</b></span></div>
+    <p class="el">진단 보고서</p><h4 class="et">판매전략 1장</h4><p class="es">설계 미팅에서 함께 다듬는 런칭 설계 요약</p>
+    <table class="esum"><tr><th>한 문장</th><td class="big2">"출근길 15분, 셔츠가 젖지 않습니다."</td></tr></table>
+    <table class="eplan">
+     <tr><th>누구에게</th><td>대중교통으로 출퇴근하는 25–39세 직장인</td></tr>
+     <tr><th>비교 대상</th><td>손선풍기, 다른 넥밴드</td></tr>
+     <tr><th>왜 이 제품</th><td>210g 무게, 직접 잰 풍량</td></tr>
+     <tr><th>가격 · 구성</th><td>1개 / 커플 2개 세트</td></tr>
+     <tr><th>볼 숫자</th><td>광고 3초 시청률 · 상세 체류 · 전환율</td></tr>
+    </table>
+    <div class="esec"><div class="en2"><i>04</i><b>런칭 일정</b><small>예시</small></div><div class="eit sch">
+     <div class="row"><div><b>D-21</b><p>촬영 · 상세페이지 제작</p></div><span></span></div>
+     <div class="row"><div><b>D-14</b><p>오픈예정 · 알림신청 광고</p></div><span></span></div>
+     <div class="row"><div><b>D-day</b><p>펀딩 오픈</p></div><span></span></div>
+     <div class="row"><div><b>D+30</b><p>스토어 전환</p></div><span></span></div>
+    </div></div>
+    <div class="esign"><span>위와 같이 진단합니다.</span><b>2026년 12월 2일 · 피크스튜디오</b></div>
+    <div class="ef"><span>PEAK STUDIO · help@peakstudio.co.kr</span><span>3 / 3</span></div></article></div>
+  </div>
+ </div>
+ <p class="disc">보고서는 이해를 돕기 위한 가상의 예시입니다. 실제 진단은 받은 페이지와 같은 카테고리의 공개 데이터로 만들며, 매출을 보장하지 않습니다. 비교에 쓴 다른 브랜드 페이지는 공개하지 않습니다.</p>
+</div></section>
+
+<!-- 01 WORK -->
+<section class="sec" id="work"><div class="wrap">
+ <div class="head">
+  <div><div class="tag">04 — 작업</div><h2>예쁘기만 한 상세페이지는<br>만들지 않았습니다.</h2></div>
+  <p class="lead">와디즈에서 누적 40억 원을 만들며 배운 것은 하나입니다. <b>팔린 페이지에는 의도가 있었습니다.</b> 제품마다 고객이 다르고, 고객마다 사야 할 이유가 다르기에 같은 페이지를 두 번 만든 적이 없습니다.</p>
+ </div>
+ <div class="kpi" id="kpi"><div><b><span class="cnt" data-to="50">0</span><small>+</small></b><span>함께한 브랜드</span></div><div><b><span class="cnt" data-to="40">0</span><small>억 원+</small></b><span>누적 펀딩 금액 · 와디즈 합산</span></div><div><b><span class="cnt" data-to="9">0</span><small>개</small></b><span>카테고리</span></div></div>
+ <div class="feat">
+  <figure class="wk"><div class="im"><img src="work/w_thermaHifu.jpg" alt="써마쎄라 HIFU 상세페이지"></div><figcaption><b>써마쎄라 HIFU</b><span>뷰티</span></figcaption><em>써마쎄라 와디즈 누적 30억 원+</em></figure>
+  <figure class="wk"><div class="im"><img src="work/w_ikko.jpg" alt="iKKO Mind One K Pro 상세페이지"></div><figcaption><b>iKKO Mind One K Pro</b><span>테크·가전</span></figcaption><em>4.8억 원 · 서포터 2,063명</em></figure>
+ </div>
+ <div class="pgrid">
+  <figure class="wk"><div class="im"><img src="work/w_almond.jpg" alt="아몬드앤코 홈 스킨부스터 상세페이지"></div><figcaption><b>아몬드앤코 홈 스킨부스터</b><span>뷰티</span></figcaption><em>1.04억 원 · 서포터 483명</em></figure>
+  <figure class="wk"><div class="im"><img src="work/w_thermaFace.jpg" alt="써마쎄라 고주파 페이스튠 상세페이지"></div><figcaption><b>써마쎄라 고주파 페이스튠</b><span>뷰티</span></figcaption></figure>
+  <figure class="wk"><div class="im"><img src="work/w_badenigo.jpg" alt="바데니고 버터스틱 상세페이지"></div><figcaption><b>바데니고 버터스틱 고데기</b><span>뷰티</span></figcaption></figure>
+  <figure class="wk"><div class="im"><img src="work/w_hansamin.jpg" alt="한삼인 천작환 상세페이지"></div><figcaption><b>한삼인 천작환</b><span>푸드</span></figcaption></figure>
+  <figure class="wk"><div class="im"><img src="work/w_tempur.jpg" alt="템퍼 인솔 상세페이지"></div><figcaption><b>TEMPUR 인솔</b><span>패션·잡화</span></figcaption></figure>
+  <figure class="wk"><div class="im"><img src="work/w_como.jpg" alt="코모바이크 울트라9 상세페이지"></div><figcaption><b>코모바이크 울트라9</b><span>모빌리티</span></figcaption></figure>
+ </div>
+ <div class="lw-h"><b>함께한 브랜드</b><span>식품 · 가전 · 뷰티 · 레저 · 모빌리티</span></div><ul class="lw" id="lw"><li><img src="logos/l00.png" alt="wadiz" loading="lazy"></li><li><img src="logos/l01.png" alt="농협홍삼 한삼인" loading="lazy"></li><li><img src="logos/l02.png" alt="PASECO" loading="lazy"></li><li><img src="logos/l03.png" alt="부자" loading="lazy"></li><li><img src="logos/l04.png" alt="paldo" loading="lazy"></li><li><img src="logos/l05.png" alt="YOUNG TOYS" loading="lazy"></li><li><img src="logos/l06.png" alt="TEMPUR" loading="lazy"></li><li><img src="logos/l07.png" alt="NEMO" loading="lazy"></li><li><img src="logos/l08.png" alt="FINEDRIVE" loading="lazy"></li><li><img src="logos/l09.png" alt="Britz" loading="lazy"></li><li><img src="logos/l10.png" alt="THERMATHERA" loading="lazy"></li><li><img src="logos/l11.png" alt="MOVON" loading="lazy"></li><li><img src="logos/l12.png" alt="dualit" loading="lazy"></li><li><img src="logos/l13.png" alt="우리메카트로닉스" loading="lazy"></li><li><img src="logos/l14.png" alt="Camp365" loading="lazy"></li><li><img src="logos/l15.png" alt="HUGO" loading="lazy"></li><li><img src="logos/l16.png" alt="Korea Mobility" loading="lazy"></li><li><img src="logos/l17.png" alt="iKKO" loading="lazy"></li><li><img src="logos/l18.png" alt="bulbee" loading="lazy"></li><li><img src="logos/l19.png" alt="MIRACLE HEALTH CARE" loading="lazy"></li><li><img src="logos/l20.png" alt="alka-9" loading="lazy"></li><li><img src="logos/l21.png" alt="MOGEN" loading="lazy"></li><li><img src="logos/l22.png" alt="NEXPA" loading="lazy"></li><li><img src="logos/l23.png" alt="TANDA" loading="lazy"></li><li><img src="logos/l24.png" alt="Thank Q Camping" loading="lazy"></li><li><img src="logos/l25.png" alt="ECOREA" loading="lazy"></li><li><img src="logos/l26.png" alt="Ripple Boutique Hotel" loading="lazy"></li><li><img src="logos/l27.png" alt="CORAL REEF" loading="lazy"></li><li><img src="logos/l28.png" alt="MICROFLO" loading="lazy"></li><li><img src="logos/l29.png" alt="endovision" loading="lazy"></li><li><img src="logos/l30.png" alt="Lekio" loading="lazy"></li><li><img src="logos/l31.png" alt="feelmorys" loading="lazy"></li><li><img src="logos/l32.png" alt="Better Habit" loading="lazy"></li><li><img src="logos/l33.png" alt="SONOPEAK" loading="lazy"></li><li><img src="logos/l34.png" alt="BORNTREE" loading="lazy"></li><li><img src="logos/l35.png" alt="Healing camp" loading="lazy"></li><li><img src="logos/l36.png" alt="FEELY" loading="lazy"></li><li><img src="logos/l37.png" alt="POD GENERATION" loading="lazy"></li></ul>
+ <p class="disc">금액은 와디즈 공개 페이지 기준입니다.</p>
+</div></section>
+
+<!-- COMPARE -->
+<section class="sec" id="compare"><div class="wrap">
+ <div class="head">
+  <div><div class="tag">05 — 비교</div><h2>어디에 맡겨도 페이지는 나옵니다.<br>차이는 시작점에 있습니다.</h2></div>
+  <p class="lead">디자인 에이전시, 프리랜서, AI 생성 툴 모두 상세페이지를 만듭니다. 피크는 <b>무엇을 만들지 정하는 일</b>부터 시작합니다.</p>
+ </div>
+ <div class="cmpw"><table class="cmp">
+  <thead><tr><th></th><th class="pk">피크스튜디오</th><th>디자인 에이전시</th><th>프리랜서 · 재능마켓</th><th>AI 생성 툴</th></tr></thead>
+  <tbody>
+   <tr><th>시작점</th><td class="pk">판매전략<br><small>누구에게, 무엇을, 왜</small></td><td>디자인 요청서</td><td>받은 원고</td><td>프롬프트 한 줄</td></tr>
+   <tr><th>근거</th><td class="pk">상세페이지 2,536개와 비교</td><td>경험과 레퍼런스</td><td>개인의 감각</td><td>학습된 평균</td></tr>
+   <tr><th>촬영</th><td class="pk">자체 스튜디오 고해상도 원본</td><td>외부 스튜디오 별도 진행</td><td>보내 준 사진 사용</td><td>원본 없이 생성</td></tr>
+   <tr><th>와디즈</th><td class="pk">공식 파트너 · 심사 기준 사전 반영</td><td>곳에 따라 다름</td><td>곳에 따라 다름</td><td>—</td></tr>
+   <tr><th>기간</th><td class="pk">기획부터 완성까지 10일</td><td>촬영과 디자인을 따로 조율</td><td>작업자 일정에 따라</td><td>즉시, 대신 수정 반복</td></tr>
+   <tr><th>받는 것</th><td class="pk">상세페이지 + 판매전략 1장 + 점수표</td><td>디자인 파일</td><td>디자인 파일</td><td>이미지</td></tr>
+   <tr><th>시작 전</th><td class="pk">무료 진단으로 먼저 확인</td><td>견적 상담</td><td>견적 상담</td><td>—</td></tr>
+  </tbody></table></div>
+ <p class="disc">일반적인 진행 방식을 비교한 것으로, 업체마다 다를 수 있습니다.</p>
+</div></section>
+
 <!-- 05 SHOOT -->
 <section class="sec shoot" id="shoot"><div class="wrap">
  <div class="head">
-  <div><div class="tag">05 — 촬영</div><h2>AI 성과의 차이는<br>초고화질 실물 촬영에서 납니다.</h2></div>
+  <div><div class="tag">06 — 촬영</div><h2>AI 성과의 차이는<br>초고화질 실물 촬영에서 납니다.</h2></div>
   <p class="lead">AI는 원본보다 좋은 연출컷을 만들지 못합니다. 질감, 빛, 손에 쥐었을 때의 크기까지 원본에 담겨 있어야 AI 연출컷도 진짜처럼 보입니다. 그래서 피크는 <b>원본을 직접, 고해상도로</b> 찍습니다.</p>
  </div>
  <div class="vs">
@@ -667,10 +764,28 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
  </div>
 </div></section>
 
+<!-- TIMELINE -->
+<section class="sec" id="time"><div class="wrap">
+ <div class="head">
+  <div><div class="tag">07 — 제작 기간</div><h2>기획부터 완성까지,<br>10일이면 됩니다.</h2></div>
+  <p class="lead">기획, 촬영, 디자인을 <b>한 팀이 한 공간에서</b> 하기 때문에 외주를 이어 붙이는 시간이 없습니다. 기본 상세페이지 기준이며, 촬영 컷이 많거나 범위가 넓어지면 일정이 늘어납니다.</p>
+ </div>
+ <div class="gantt" id="gantt">
+  <div class="gh"><span>제작 단계</span><div class="days"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+  <div class="gr"><span><em>1일차</em>제품 정보 전달</span><div class="lane"><b style="--s:0;--e:1"></b></div></div>
+  <div class="gr"><span><em>2–3일차</em>상세페이지 기획</span><div class="lane"><b class="k" style="--s:1;--e:3"></b></div></div>
+  <div class="gr"><span><em>4–5일차</em>제품 촬영</span><div class="lane"><b class="k" style="--s:3;--e:5"></b></div></div>
+  <div class="gr"><span><em>6–7일차</em>디자인 1차 시안</span><div class="lane"><b class="k" style="--s:5;--e:7"></b></div></div>
+  <div class="gr"><span><em>8일차</em>시안 검수</span><div class="lane"><b style="--s:7;--e:8"></b></div></div>
+  <div class="gr"><span><em>9일차</em>수정 의견 반영</span><div class="lane"><b class="k" style="--s:8;--e:9"></b></div></div>
+  <div class="gr"><span><em>10일차</em>상세페이지 완성</span><div class="lane"><b class="r" style="--s:9;--e:10"></b></div></div>
+ </div>
+</div></section>
+
 <!-- 06 PRICE -->
 <section class="sec" id="price"><div class="wrap">
  <div class="head">
-  <div><div class="tag">06 — 진행 절차와 가격</div><h2>진단에서 시작해서<br>필요한 만큼만 합니다.</h2></div>
+  <div><div class="tag">08 — 진행 절차와 가격</div><h2>진단에서 시작해서<br>필요한 만큼만 합니다.</h2></div>
   <p class="lead">진단만 받고 직접 고치셔도 됩니다. 전략이 필요하면 전략까지, 촬영과 제작이 필요하면 한 팀이 끝까지 갑니다.</p>
  </div>
  <div class="steps2">
@@ -681,9 +796,24 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
  </div>
 </div></section>
 
+<!-- FAQ -->
+<section class="sec" id="faq"><div class="wrap fq">
+ <div><div class="tag">09 — 자주 묻는 질문</div><h2>시작하기 전에<br>많이 물어보시는 것.</h2></div>
+ <div class="qa">
+  <details open><summary>무료 진단은 정말 무료인가요?</summary><p>네. 링크 하나로 점수표와 판매전략 요약이 담긴 보고서를 24시간 안에 메일로 보내드립니다. 대표가 직접 보기 때문에 하루 5건까지만 받습니다. 진단을 받았다고 계약할 필요는 없습니다.</p></details>
+  <details><summary>제작 기간은 얼마나 걸리나요?</summary><p>기본 상세페이지는 기획부터 완성까지 10일입니다. 촬영 컷 수나 범위가 늘어나면 일정도 늘어나며, 정확한 일정은 상담에서 확정합니다.</p></details>
+  <details><summary>견적은 어떻게 정해지나요?</summary><p>서비스 항목 조합에 따라 정해집니다. <a href="https://estimate.peakstudio.co.kr">견적 계산기</a>에서 1분 안에 예상 금액을 볼 수 있고, 견적 유효기간은 2주입니다.</p></details>
+  <details><summary>수정은 몇 번까지 되나요?</summary><p>디자인 등급에 따라 2회 또는 5회 수정이 포함됩니다. 그 이상은 따로 협의합니다.</p></details>
+  <details><summary>제품은 어떻게 보내고, 돌려받나요?</summary><p>택배로 보내 주시면 서울 마포 스튜디오에서 촬영하고 안전하게 반송합니다. 지방 브랜드도 상담과 시안 확인은 온라인으로 진행합니다.</p></details>
+  <details><summary>결과물 저작권은 누구에게 있나요?</summary><p>납품한 결과물의 저작권은 모두 고객사에 있습니다. 원본 파일도 함께 넘겨드립니다.</p></details>
+  <details><summary>와디즈 말고 자사몰이나 스마트스토어도 되나요?</summary><p>네. 자사몰, 쿠팡, 네이버 스마트스토어 등 커머스 채널용 상세페이지와 광고 소재도 만듭니다.</p></details>
+  <details><summary>진단에 쓰는 다른 브랜드 페이지는 공개되나요?</summary><p>아니요. 다른 브랜드의 페이지는 숫자와 구조로만 비교에 쓰고, 이미지나 문구는 공개하지 않습니다.</p></details>
+ </div>
+</div></section>
+
 <!-- 07 START -->
 <section class="final" id="start"><div class="wrap">
- <p class="tag" style="text-align:center">07 — 시작하기</p>
+ <p class="tag" style="text-align:center">10 — 시작하기</p>
  <h2>지금 상황에 맞는 곳을 누르세요.</h2>
  <div class="rt3">
   <a class="main" href="#top" data-open="a"><span class="who">상세페이지가 이미 있다면</span><span class="st">어디서 고객을 놓치는지<br>알고 싶어요</span><span class="what">링크 하나로 점수와 판매전략 요약을 받습니다. 24시간 안에 이메일로.</span><span class="btn">무료 진단 받기 <span>→</span></span></a>
@@ -697,6 +827,18 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 <script>
 function gsend(){ const q=document.getElementById('gq'); const v=q.value.trim(); if(!v){q.focus();return;} const body='진단받을 상세페이지 또는 제품:\n'+v+'\n\n결과를 받을 이메일 주소가 이 메일의 보낸 사람과 다르면 적어 주세요.'; location.href='mailto:help@peakstudio.co.kr?subject='+encodeURIComponent('[무료 진단 신청] '+v.slice(0,40))+'&body='+encodeURIComponent(body); document.getElementById('gdone').hidden=false; }
 const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWidth<600?'상세페이지 링크나 제품 설명':'상세페이지 링크를 붙여 넣거나, 제품을 한 줄로 설명해 주세요';}; setPh(); addEventListener('resize',setPh); gq.addEventListener('input',()=>{gq.style.height='auto'; gq.style.height=Math.min(gq.scrollHeight,160)+'px';}); gq.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();gsend();} });
+// counters + logo spread
+(()=>{ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target);
+  if(e.target.id==='kpi'){ e.target.querySelectorAll('.cnt').forEach(c=>{ const to=+c.dataset.to, t0=performance.now(), D=1800; const tick=n=>{ const p=Math.min((n-t0)/D,1); c.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }); }
+  if(e.target.id==='lw'){ const W=e.target.getBoundingClientRect(); const cx=W.left+W.width/2, cy=W.top+W.height/2; const lis=[...e.target.children];
+   lis.forEach(li=>{ const r=li.getBoundingClientRect(); const dx=cx-(r.left+r.width/2), dy=cy-(r.top+r.height/2); li.dataset.d=Math.hypot(dx,dy); li.style.transform=`translate(${dx}px,${dy}px) scale(.35)`; li.style.opacity='0'; });
+   e.target.classList.remove('pre'); void e.target.offsetWidth; e.target.classList.add('ready');
+   lis.forEach(li=>{ li.style.transitionDelay=(li.dataset.d/1400).toFixed(2)+'s'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ li.style.transform='none'; li.style.opacity='1'; })); }); }
+ }),{threshold:.25});
+ const g=document.getElementById('gantt'); if(g){ const go=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ g.querySelectorAll('.lane b').forEach((b,i)=>b.style.transitionDelay=(i*0.18)+'s'); g.classList.add('run'); go.disconnect(); } }),{threshold:.3}); go.observe(g); }
+ const k=document.getElementById('kpi'), l=document.getElementById('lw'); if(k) io.observe(k); if(l){ l.classList.add('pre'); io.observe(l); }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){ document.querySelectorAll('.cnt').forEach(c=>c.textContent=c.dataset.to); l&&l.classList.remove('pre'); }
+})();
 // scale A4 pages
 (()=>{const fit=()=>document.querySelectorAll('.pgw').forEach(w=>{const a=w.querySelector('.a4'); const sc=w.clientWidth/595; a.style.transform=`scale(${sc})`; w.style.height=(842*sc)+'px';}); fit(); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);})();
 // flow visuals
