@@ -691,6 +691,20 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
 .g-ex button:hover{border-bottom-color:var(--ink)}
 .g-hero.asking .g-ex{display:none}
 .g-chips{margin-top:18px!important}
+.gs-st{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gs-st>span{font-size:13px;color:#555}.gs-st em{font-style:normal;color:var(--soft)}
+#gstage{display:flex;gap:6px;flex-wrap:wrap}
+#gstage button{height:32px;padding:0 12px;border-radius:999px;border:1px solid #dfe1e5;background:#fff;font-size:13px;color:#444}
+#gstage button:hover{border-color:#999}
+#gstage button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.g-hero.done .g-ex,.g-hero.done .g-chips,.g-hero.done .g-peek,.g-hero.done .g-sub{display:none}
+.ok-st{list-style:none;margin:6px 0 2px;display:grid;gap:10px}
+.ok-st li{display:flex;gap:12px;align-items:flex-start}
+.ok-st i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid #ccc;font-style:normal;font-size:12px;display:grid;place-items:center;color:#888}
+.ok-st li.on i{background:var(--ink);border-color:var(--ink);color:#fff}
+.ok-st div{display:grid;gap:1px}.ok-st div b{font-size:13px;font-weight:700;color:var(--ink)}.ok-st div span{font-size:13.5px;color:#555;line-height:1.5}
+.ok-st em{font-style:normal;font-weight:600;color:var(--ink)}
+.ok-f{margin-top:6px;font-size:13px;color:var(--soft)}.ok-f a{color:#555;text-decoration:underline}
 .rprog{position:fixed;left:0;top:0;height:2px;background:var(--red);z-index:70;width:0;transition:width .3s}
 .stk{position:fixed;right:22px;bottom:22px;z-index:65;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
 .stk.on{opacity:1;transform:none;pointer-events:auto}
@@ -734,12 +748,15 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
   <p class="gs-t">진단 보고서를 받을 이메일만 알려 주세요</p>
   <p class="gs-n" id="gnote" hidden>페이지는 피크가 찾아서 진단합니다. 후보가 여러 개면 메일로 먼저 여쭤볼게요.</p>
   <div class="gs-row"><input id="gemail" type="email" autocomplete="email" inputmode="email" placeholder="이메일 주소" aria-label="이메일 주소"><input id="gphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="연락처 (선택)" aria-label="연락처 (선택)"></div>
+  <div class="gs-st"><span>지금 어떤 상황인가요? <em>(선택)</em></span><div id="gstage"><button type="button">런칭 준비 중</button><button type="button">판매 중</button><button type="button">판매 중인데 아쉬워요</button></div></div>
   <label class="gs-c"><input type="checkbox" id="gconsent"><span>진단 보고서 발송을 위한 개인정보(이메일, 연락처) 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">자세히</a></span></label>
   <input type="text" id="gweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="gs-hp">
   <button type="button" class="gs-go" id="ggo">무료 진단 신청</button>
   <p class="gs-err" id="gerr" hidden></p>
  </div>
- <div class="g-ok" id="gdone" hidden><b>신청이 접수됐습니다.</b><span>24시간 안에 <em id="gdmail"></em>로 진단 보고서를 보내드립니다. 접수 확인 메일도 방금 보냈어요.</span><a href="#" id="gagain">다른 페이지도 진단받기</a></div>
+ <div class="g-ok" id="gdone" hidden><b>신청이 접수됐습니다.</b>
+  <ol class="ok-st"><li class="on"><i>1</i><div><b>지금</b><span><em id="gdmail"></em>로 접수 확인 메일을 보냈어요</span></div></li><li><i>2</i><div><b>24시간 안에</b><span>대표가 직접 읽고 진단 보고서(PDF)를 보내드려요</span></div></li><li><i>3</i><div><b>원하시면</b><span>보고서를 같이 읽는 30분 설계 미팅 (무료)</span></div></li></ol>
+  <p class="ok-f">급하신가요? <a href="http://pf.kakao.com/_ZrTbX/chat" target="_blank" rel="noopener">카카오톡으로 바로 상담</a> · <a href="#" id="gagain">다른 페이지도 진단받기</a></p></div>
  <div class="g-chips">
   <button type="button" class="chip on" onclick="document.getElementById('gq').focus()">무료 진단</button>
   <a class="chip" href="https://estimate.peakstudio.co.kr">견적 문의</a>
@@ -863,6 +880,7 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
   <details><summary>와디즈 말고 자사몰이나 스마트스토어도 되나요?</summary><p>네. 자사몰, 쿠팡, 네이버 스마트스토어 등 커머스 채널용 상세페이지와 광고 소재도 만듭니다.</p></details>
   <details><summary>진단에 쓰는 다른 브랜드 페이지는 공개되나요?</summary><p>아니요. 다른 브랜드의 페이지는 숫자와 구조로만 비교에 쓰고, 이미지나 문구는 공개하지 않습니다.</p></details>
  </div></div><ol class="notes3" id="notes"><li>김난도 외, 『트렌드 코리아 2026』, 미래의창, 「왜 근본으로 돌아가는가」.</li><li>같은 책. 에르메스 5대 회장 장 루이 뒤마의 구호.</li></ol></div></div><footer class="ft"><div class="wrap ftg"><div>피크스튜디오 · 대표 정재욱 · 사업자등록번호 562-09-03454<br>서울시 마포구 월드컵북로6길 92, 3층 · help@peakstudio.co.kr</div><div><a href="/privacy">개인정보처리방침</a> · 와디즈 공식 파트너<br>© 2026 peak studio</div></div></footer></section></main><script>
+let gStage=''; document.addEventListener('DOMContentLoaded',()=>{ const w=document.getElementById('gstage'); w&&w.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ const on=!b.classList.contains('on'); w.querySelectorAll('button').forEach(x=>x.classList.remove('on')); if(on){b.classList.add('on'); gStage=b.textContent;} else gStage=''; })); });
 const DIAG_API='https://estimate.peakstudio.co.kr/api/diagnosis';
 function gsend(){ const q=document.getElementById('gq'); const v=q.value.trim(); if(!v){q.focus();return;} document.getElementById('gnote').hidden=/https?:\/\/|www\.|\.(com|kr|io|net|co)\b/i.test(v); const st=document.getElementById('gstep'); st.hidden=false; requestAnimationFrame(()=>st.classList.add('on')); document.getElementById('top').classList.add('asking'); setTimeout(()=>document.getElementById('gemail').focus({preventScroll:true}),60); }
 async function gsubmit(){
@@ -875,11 +893,11 @@ async function gsubmit(){
  if(!cs.checked){ cs.focus(); return fail('개인정보 수집·이용에 동의해 주세요. 보고서 발송에만 씁니다.'); }
  go.disabled=true; go.textContent='보내는 중…';
  try{
-  const r=await fetch(DIAG_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({target,email,phone:ph.value.trim(),consent:true,website:document.getElementById('gweb').value,page:location.href,utm:location.search})});
+  const r=await fetch(DIAG_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({target,email,phone:ph.value.trim(),stage:gStage,consent:true,website:document.getElementById('gweb').value,page:location.href,utm:location.search})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.success) throw new Error(j.error||('HTTP '+r.status));
   document.getElementById('gdmail').textContent=email;
-  document.getElementById('gstep').hidden=true; document.getElementById('top').classList.remove('asking'); document.getElementById('gbox').classList.add('sent'); document.getElementById('gdone').hidden=false;
+  document.getElementById('gstep').hidden=true; document.getElementById('top').classList.remove('asking'); document.getElementById('top').classList.add('done'); document.getElementById('gbox').classList.add('sent'); document.getElementById('gdone').hidden=false;
   try{ window.fbq&&fbq('track','Lead',{content_name:'free_diagnosis'}); }catch(_){}
  }catch(e){
   fail('전송이 잠시 안 되고 있어요. <a href="mailto:help@peakstudio.co.kr?subject='+encodeURIComponent('[무료 진단 신청] '+target.slice(0,40))+'&body='+encodeURIComponent('진단받을 상세페이지 또는 제품:\n'+target+'\n\n받을 이메일: '+email)+'">메일로 보내기</a>나 <a href="http://pf.kakao.com/_ZrTbX/chat" target="_blank" rel="noopener">카카오톡</a>으로 남겨 주세요.');
@@ -894,7 +912,7 @@ async function gsubmit(){
 document.querySelectorAll('#gex [data-ex]').forEach(b=>b.addEventListener('click',()=>{ const q=document.getElementById('gq'); q.value=b.dataset.ex; q.dispatchEvent(new Event('input')); q.focus(); }));
 document.getElementById('ggo').addEventListener('click',gsubmit);
 ['gemail','gphone'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();gsubmit();} }));
-document.getElementById('gagain').addEventListener('click',e=>{ e.preventDefault(); const q=document.getElementById('gq'); q.value=''; q.style.height='auto'; document.getElementById('gdone').hidden=true; document.getElementById('gbox').classList.remove('sent'); q.focus(); });
+document.getElementById('gagain').addEventListener('click',e=>{ e.preventDefault(); const q=document.getElementById('gq'); q.value=''; q.style.height='auto'; document.getElementById('gdone').hidden=true; document.getElementById('top').classList.remove('done'); document.getElementById('gbox').classList.remove('sent'); q.focus(); });
 const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWidth<600?'상세페이지 링크나 제품명':'상세페이지 링크나 제품명을 적어 주세요';}; setPh(); addEventListener('resize',setPh); gq.addEventListener('input',()=>{gq.style.height='auto'; gq.style.height=Math.min(gq.scrollHeight,160)+'px';}); gq.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();gsend();} });
 // counters + logo spread
 (()=>{ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target);
