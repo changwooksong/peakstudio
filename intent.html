@@ -642,6 +642,26 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
 .kpi2.two b{font-size:clamp(30px,3vw,38px)!important}
 .fab .f2:not(.k){padding:0 18px}
 @media(max-width:700px){.won b{font-size:clamp(30px,9.6vw,44px)}.fab{gap:6px}.fab a{font-size:13px;padding:0 6px;gap:5px}}
+.g-step{max-width:720px;margin:14px auto 0;text-align:left;border:1px solid #dfe1e5;border-radius:22px;padding:20px 20px 18px;background:#fff;box-shadow:0 2px 14px rgba(32,33,36,.10);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}
+.g-step.on{opacity:1;transform:none}
+.gs-t{font-size:14.5px;font-weight:600;color:var(--ink)}
+.gs-row{margin-top:12px;display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.gs-row input{height:46px;border:1px solid #dfe1e5;border-radius:12px;padding:0 14px;font:inherit;font-size:15px;outline:0;background:#fff;color:var(--ink)}
+.gs-row input:focus{border-color:var(--ink)}
+.gs-c{margin-top:12px;display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:#666;cursor:pointer}
+.gs-c input{margin-top:2px;width:16px;height:16px;accent-color:var(--ink);flex:none}
+.gs-c a{text-decoration:underline;color:#666}
+.gs-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.gs-go{margin-top:14px;width:100%;height:50px;border-radius:14px;background:var(--ink);color:#fff;font-size:15.5px;font-weight:600;transition:opacity .2s}
+.gs-go:disabled{opacity:.55}
+.gs-err{margin-top:10px;font-size:13px;color:var(--red)}.gs-err a{text-decoration:underline;color:var(--red)}
+.g-step[hidden],.g-ok[hidden]{display:none!important}
+.g-hero.asking .g-chips,.g-hero.asking .g-fine,.g-hero.asking .g-down{display:none}
+.g-box.sent{opacity:.5}
+.g-ok{max-width:720px;margin:16px auto 0;text-align:left;border:1px solid var(--ink);border-radius:18px;padding:18px 20px;display:grid;gap:6px;background:#fff}
+.g-ok b{font-size:16px;font-weight:700}.g-ok span{font-size:14px;color:#444;line-height:1.6}.g-ok em{font-style:normal;font-weight:600;color:var(--ink)}
+.g-ok a{justify-self:start;margin-top:4px;font-size:13px;text-decoration:underline;color:#666}
+@media(max-width:700px){.gs-row{grid-template-columns:1fr}.g-step{padding:16px}}
 .rprog{position:fixed;left:0;top:0;height:2px;background:var(--red);z-index:70;width:0;transition:width .3s}
 .stk{position:fixed;right:22px;bottom:22px;z-index:65;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
 .stk.on{opacity:1;transform:none;pointer-events:auto}
@@ -661,7 +681,8 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
  .three li{grid-template-columns:70px 1fr}
  .stk{right:14px;bottom:54px;padding:11px 16px;font-size:13px}
 }
-</style></head><body>
+</style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1551908136673130');fbq('track','PageView');</script>
+</head><body>
 <header>
   <span class="l">intent design agency · seoul</span>
   <a class="logo" href="#top"><img src="peak_logo.svg" alt="">peak studio</a>
@@ -677,13 +698,22 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
   <textarea id="gq" rows="1" placeholder="상세페이지 링크를 붙여 넣거나, 제품을 한 줄로 설명해 주세요"></textarea>
   <button class="g-go" aria-label="진단 요청"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </form>
+ <div class="g-step" id="gstep" hidden>
+  <p class="gs-t">진단 보고서를 받을 이메일만 알려 주세요</p>
+  <div class="gs-row"><input id="gemail" type="email" autocomplete="email" inputmode="email" placeholder="이메일 주소" aria-label="이메일 주소"><input id="gphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="연락처 (선택)" aria-label="연락처 (선택)"></div>
+  <label class="gs-c"><input type="checkbox" id="gconsent"><span>진단 보고서 발송을 위한 개인정보(이메일, 연락처) 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">자세히</a></span></label>
+  <input type="text" id="gweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="gs-hp">
+  <button type="button" class="gs-go" id="ggo">무료 진단 신청</button>
+  <p class="gs-err" id="gerr" hidden></p>
+ </div>
+ <div class="g-ok" id="gdone" hidden><b>신청이 접수됐습니다.</b><span>24시간 안에 <em id="gdmail"></em>로 진단 보고서를 보내드립니다. 접수 확인 메일도 방금 보냈어요.</span><a href="#" id="gagain">다른 페이지도 진단받기</a></div>
  <div class="g-chips">
   <button type="button" class="chip on" onclick="document.getElementById('gq').focus()">무료 진단</button>
   <a class="chip" href="https://estimate.peakstudio.co.kr">견적 문의</a>
   <a class="chip" href="http://pf.kakao.com/_ZrTbX/chat">상담하기</a>
  </div>
  <p class="g-fine">상세페이지 2,536개와 비교해 점수와 판매전략을 24시간 안에 이메일로 보내드립니다 · 하루 5건</p>
- <p class="g-done" id="gdone" hidden>메일 창이 열렸습니다. 그대로 보내 주시면 대표가 직접 읽고 24시간 안에 답장드립니다.</p>
+ 
 </div>
 <a class="g-down" href="#about">아래로 넘겨 보세요 ↓</a>
 </section><section class="pg " id="about"><div class="pin"><div class="tw"><p class="chl">피크스튜디오는</p><h2 class="h2b">의도를 설계하는<br>브랜드 에이전시입니다.</h2><p class="lead">팔리는 이유를 데이터로 찾고,<br>직접 찍고, 상세페이지로 완성합니다.</p>
@@ -789,7 +819,31 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
   <details><summary>와디즈 말고 자사몰이나 스마트스토어도 되나요?</summary><p>네. 자사몰, 쿠팡, 네이버 스마트스토어 등 커머스 채널용 상세페이지와 광고 소재도 만듭니다.</p></details>
   <details><summary>진단에 쓰는 다른 브랜드 페이지는 공개되나요?</summary><p>아니요. 다른 브랜드의 페이지는 숫자와 구조로만 비교에 쓰고, 이미지나 문구는 공개하지 않습니다.</p></details>
  </div></div><ol class="notes3" id="notes"><li>김난도 외, 『트렌드 코리아 2026』, 미래의창, 「왜 근본으로 돌아가는가」.</li><li>같은 책. 에르메스 5대 회장 장 루이 뒤마의 구호.</li></ol></div></div><footer class="ft"><div class="wrap ftg"><div>피크스튜디오 · 대표 정재욱 · 사업자등록번호 562-09-03454<br>서울시 마포구 월드컵북로6길 92, 3층 · help@peakstudio.co.kr</div><div><a href="/privacy">개인정보처리방침</a> · 와디즈 공식 파트너<br>© 2026 peak studio</div></div></footer></section></main><script>
-function gsend(){ const q=document.getElementById('gq'); const v=q.value.trim(); if(!v){q.focus();return;} const body='진단받을 상세페이지 또는 제품:\n'+v+'\n\n결과를 받을 이메일 주소가 이 메일의 보낸 사람과 다르면 적어 주세요.'; location.href='mailto:help@peakstudio.co.kr?subject='+encodeURIComponent('[무료 진단 신청] '+v.slice(0,40))+'&body='+encodeURIComponent(body); document.getElementById('gdone').hidden=false; }
+const DIAG_API='https://estimate.peakstudio.co.kr/api/diagnosis';
+function gsend(){ const q=document.getElementById('gq'); const v=q.value.trim(); if(!v){q.focus();return;} const st=document.getElementById('gstep'); st.hidden=false; requestAnimationFrame(()=>st.classList.add('on')); document.getElementById('top').classList.add('asking'); setTimeout(()=>document.getElementById('gemail').focus({preventScroll:true}),60); }
+async function gsubmit(){
+ const q=document.getElementById('gq'), em=document.getElementById('gemail'), ph=document.getElementById('gphone'), cs=document.getElementById('gconsent'), err=document.getElementById('gerr'), go=document.getElementById('ggo');
+ const target=q.value.trim(), email=em.value.trim();
+ const fail=(m)=>{ err.innerHTML=m; err.hidden=false; };
+ err.hidden=true;
+ if(!target){ q.focus(); return fail('진단받을 상세페이지 링크나 제품을 먼저 적어 주세요.'); }
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ em.focus(); return fail('이메일 주소를 확인해 주세요.'); }
+ if(!cs.checked){ cs.focus(); return fail('개인정보 수집·이용에 동의해 주세요. 보고서 발송에만 씁니다.'); }
+ go.disabled=true; go.textContent='보내는 중…';
+ try{
+  const r=await fetch(DIAG_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({target,email,phone:ph.value.trim(),consent:true,website:document.getElementById('gweb').value,page:location.href,utm:location.search})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.success) throw new Error(j.error||('HTTP '+r.status));
+  document.getElementById('gdmail').textContent=email;
+  document.getElementById('gstep').hidden=true; document.getElementById('top').classList.remove('asking'); document.getElementById('gbox').classList.add('sent'); document.getElementById('gdone').hidden=false;
+  try{ window.fbq&&fbq('track','Lead',{content_name:'free_diagnosis'}); }catch(_){}
+ }catch(e){
+  fail('전송이 잠시 안 되고 있어요. <a href="mailto:help@peakstudio.co.kr?subject='+encodeURIComponent('[무료 진단 신청] '+target.slice(0,40))+'&body='+encodeURIComponent('진단받을 상세페이지 또는 제품:\n'+target+'\n\n받을 이메일: '+email)+'">메일로 보내기</a>나 <a href="http://pf.kakao.com/_ZrTbX/chat" target="_blank" rel="noopener">카카오톡</a>으로 남겨 주세요.');
+ }finally{ go.disabled=false; go.textContent='무료 진단 신청'; }
+}
+document.getElementById('ggo').addEventListener('click',gsubmit);
+['gemail','gphone'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();gsubmit();} }));
+document.getElementById('gagain').addEventListener('click',e=>{ e.preventDefault(); const q=document.getElementById('gq'); q.value=''; q.style.height='auto'; document.getElementById('gdone').hidden=true; document.getElementById('gbox').classList.remove('sent'); q.focus(); });
 const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWidth<600?'상세페이지 링크나 제품 설명':'상세페이지 링크를 붙여 넣거나, 제품을 한 줄로 설명해 주세요';}; setPh(); addEventListener('resize',setPh); gq.addEventListener('input',()=>{gq.style.height='auto'; gq.style.height=Math.min(gq.scrollHeight,160)+'px';}); gq.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();gsend();} });
 // counters + logo spread
 (()=>{ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target);
