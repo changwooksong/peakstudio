@@ -742,7 +742,68 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
  .stk{right:14px;bottom:54px;padding:11px 16px;font-size:13px}
 }
 </style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1551908136673130');fbq('track','PageView');</script>
-</head><body>
+<style>
+@media(max-width:700px){
+ html.snapon{scroll-snap-type:none}
+ body{padding-bottom:76px}
+ .stack .pg{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;box-shadow:none!important;transform:none!important;z-index:auto!important;background:#fff}
+ .stack .pg+.pg{border-top:1px solid #eee}
+ .stack .pg>.pin{position:relative!important;inset:auto!important;width:calc(100% - 40px)!important;margin:0 auto!important;padding:64px 0 52px!important;transform:none!important;opacity:1!important;display:block!important}
+ .stack .pg:not(.mv)>.pin{opacity:0!important;transform:translateY(22px)!important}
+ .stack .pg.mv>.pin{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+ .stack .pg#top>.pin{opacity:1!important;transform:none!important}
+ .pfoot,.snap{display:none!important}
+ .evw{height:auto!important;padding:0!important;display:block!important}
+ .fitbox{height:auto!important;flex:none!important}
+ .fitin{position:relative!important;left:0!important;top:0!important;transform:none!important;width:100%!important}
+ .tw{zoom:1!important}
+ .rcap{margin-bottom:16px}
+ /* hero */
+ .g-hero.pg{display:block!important;min-height:auto!important;padding:84px 20px 34px!important}
+ .g-hero .g-in{width:100%}
+ .g-eye{margin-bottom:14px;font-size:12.5px}
+ .g-hero h1{font-size:29px!important;line-height:1.38}
+ .g-sub{font-size:14.5px;margin-top:12px}
+ .g-box{margin-top:24px!important}
+ .g-peek{margin-top:18px;border:1px solid #eee;background:#fafafa}
+ .g-tease{position:static!important;transform:none!important;margin:26px auto 0;width:100%!important;justify-content:center}
+ .g-proof{position:static!important;margin-top:16px}
+ .gp-t{font-size:12.5px}
+ /* 대표 작업: 세로 카드 */
+ .feat3{gap:26px}.feat3 figure{grid-template-columns:1fr!important;gap:10px}.feat3 b{font-size:30px!important}.feat3 span{font-size:13.5px!important}
+ /* 근거 자료 원래 크기 */
+ #c2e .mail{display:block!important}
+ #c2e .desk{padding:14px!important}
+ #c1e .pair{gap:10px}
+ .case2{display:grid;gap:8px}
+ /* 비교표 → 카드 */
+ .cmpw{overflow:visible!important}
+ .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:auto!important}
+ .cmp thead{display:none}
+ .cmp tr{border:1px solid #e6e6e6;border-radius:12px;padding:14px 14px 8px;margin-bottom:10px;background:#fff}
+ .cmp tbody th{font-size:12px!important;color:var(--red);font-weight:700;padding:0 0 8px!important;border:0!important;text-align:left}
+ .cmp td{padding:6px 0!important;border:0!important;border-top:1px solid #f2f2f2!important;font-size:14px!important;text-align:left!important;display:grid;grid-template-columns:96px 1fr;gap:8px;background:none!important;box-shadow:none!important}
+ .cmp td::before{content:attr(data-h);font-family:Pretendard,sans-serif;font-size:12px;color:var(--soft)}
+ .cmp td.pk{font-weight:600;color:var(--ink)}.cmp td.pk::before{color:var(--red);font-weight:700}
+ /* 가격 단계 */
+ .steps2{grid-template-columns:1fr!important;padding:0!important}
+ /* 시작하기 */
+ #start .rt3 a{padding:18px!important}
+ .fab{bottom:calc(10px + env(safe-area-inset-bottom))}.fab a{height:46px}
+ .lastpg>.pin{padding-top:64px!important}
+ .case2{margin-top:8px!important;gap:0!important;display:block!important;border-top:0!important}
+ .case2 .arrow{display:block;text-align:center;transform:none!important;padding:14px 0 0!important;font-size:22px}
+ .case2 .arrow::before{content:'↓'}.case2 .arrow{font-size:0}.case2 .arrow::before{font-size:22px}
+ .case2 .col{padding-top:14px}.case2 .row{margin-top:12px;padding-bottom:12px}.case2 .row p{font-size:19px!important;margin-top:6px}
+ .result{margin-top:24px}
+ .hud{display:none!important}
+ .stack .pg.evp{border-top:0!important}
+ .stack .pg.evp>.pin{padding-top:4px!important}
+ .stack .pg.chap>.pin{padding-bottom:28px!important}
+ .g-ex{font-size:12.5px}
+ .g-ex .gx-l{display:none}
+}
+</style></head><body>
 <header>
   <span class="l">intent design agency · seoul</span>
   <a class="logo" href="#top"><img src="peak_logo.svg" alt="">peak studio</a>
@@ -760,7 +821,7 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
   <button type="button" class="g-paste" id="gpaste" hidden>붙여넣기</button>
   <button class="g-go" aria-label="진단 요청"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </form>
- <p class="g-ex" id="gex">예: <span>와디즈 · 스마트스토어 · 자사몰 링크</span> 또는 <button type="button" data-ex="휴대용 넥밴드 선풍기">휴대용 넥밴드 선풍기</button></p>
+ <p class="g-ex" id="gex">예: <span><b class="gx-l" style="font-weight:400">와디즈 · 스마트스토어 · 자사몰 </b>링크</span> 또는 <button type="button" data-ex="휴대용 넥밴드 선풍기">휴대용 넥밴드 선풍기</button></p>
  <div class="g-step" id="gstep" hidden>
   <p class="gs-t">진단 보고서를 받을 이메일만 알려 주세요</p>
   <p class="gs-n" id="gnote" hidden>페이지는 피크가 찾아서 진단합니다. 후보가 여러 개면 메일로 먼저 여쭤볼게요.</p>
@@ -1018,14 +1079,14 @@ window.__seek=function(t){ start=performance.now()-t*1000; };
  const lay=()=>{ mk.forEach((m,i)=>m.style.top=(i*pgs[0].offsetHeight)+'px'); };
  pgs.forEach((p,i)=>p.style.zIndex=i+1); lay(); document.documentElement.classList.add('snapon');
  // fit evidence + overflowing text
- const fit=()=>{ document.querySelectorAll('.pgw').forEach(w=>{const a=w.querySelector('.a4'); const sc=w.clientWidth/595; a.style.transform=`scale(${sc})`; w.style.height=(842*sc)+'px';}); document.querySelectorAll('.fitbox').forEach(b=>{ const i=b.firstElementChild; i.style.transform='translate(-50%,-50%)'; const sc=Math.min(b.clientWidth/i.offsetWidth, b.clientHeight/i.offsetHeight, 1.15); i.style.transform=`translate(-50%,-50%) scale(${sc})`; });
+ const fit=()=>{ document.querySelectorAll('.pgw').forEach(w=>{const a=w.querySelector('.a4'); const sc=w.clientWidth/595; a.style.transform=`scale(${sc})`; w.style.height=(842*sc)+'px';}); if(innerWidth<=700){ document.querySelectorAll('.fitin').forEach(i=>i.style.transform='none'); document.querySelectorAll('.tw').forEach(t=>t.style.zoom=1); return; } document.querySelectorAll('.fitbox').forEach(b=>{ const i=b.firstElementChild; i.style.transform='translate(-50%,-50%)'; const sc=Math.min(b.clientWidth/i.offsetWidth, b.clientHeight/i.offsetHeight, 1.15); i.style.transform=`translate(-50%,-50%) scale(${sc})`; });
   document.querySelectorAll('.pg:not(.lastpg)>.pin>.tw').forEach(t=>{ t.style.zoom=1; const box=t.parentElement.clientHeight; const h=t.scrollHeight; if(h>box) t.style.zoom=(box/h).toFixed(3); }); lay(); };
  addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(()=>setTimeout(fit,50)); setTimeout(fit,700); setTimeout(fit,2200);
  // parallax
  const bar=document.createElement('i'); bar.className='rprog'; document.body.appendChild(bar);
  const k=document.createElement('a'); k.className='stk'; k.href='#top'; k.textContent='무료 진단 받기'; document.body.appendChild(k);
  k.addEventListener('click',e=>{e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>document.getElementById('gq').focus(),800);});
- let raf=0; const upd=()=>{ raf=0; const h=pgs[0].offsetHeight, y=scrollY;
+ let raf=0; const upd=()=>{ raf=0; if(innerWidth<=700){ const mx=document.documentElement.scrollHeight-innerHeight; bar.style.width=(mx>0?scrollY/mx*100:0)+'%'; k.classList.toggle('on',scrollY>innerHeight*.6); return; } const h=pgs[0].offsetHeight, y=scrollY;
   pgs.forEach((p,i)=>{ const cov=Math.min(Math.max((y-i*h)/h,0),1); const ent=Math.min(Math.max((i*h-y)/h,0),1);
    if(i<n-1){ p.style.setProperty('--p',cov.toFixed(3));  }
    const pin=p.querySelector(':scope>.pin'); if(pin && !p.classList.contains('lastpg')) pin.style.setProperty('--q',ent.toFixed(3)); });
@@ -1034,7 +1095,7 @@ window.__seek=function(t){ start=performance.now()-t*1000; };
  };
  addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(upd); },{passive:true}); upd();
  // anchors: jump by page index
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href').slice(1); const t=document.getElementById(id); if(!t||a.classList.contains('stk')) return; const i=pgs.indexOf(t.closest('.pg')); if(i<0) return; e.preventDefault(); scrollTo({top:i*pgs[0].offsetHeight,behavior:'smooth'}); if(id==='top') setTimeout(()=>document.getElementById('gq').focus(),800); }));
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href').slice(1); const t=document.getElementById(id); if(!t||a.classList.contains('stk')) return; const i=pgs.indexOf(t.closest('.pg')); if(i<0) return; e.preventDefault(); if(innerWidth<=700){ (id==='top'?document.getElementById('top'):t.closest('.pg')).scrollIntoView({behavior:'smooth'}); } else scrollTo({top:i*pgs[0].offsetHeight,behavior:'smooth'}); if(id==='top') setTimeout(()=>document.getElementById('gq').focus(),800); }));
  const side=document.getElementById('side'); const sli=[...side.querySelectorAll('li')]; const keyOf=id=>({work:'rec',logos:'rec',a2:'a1',a3:'a1'}[id]||id.replace(/e$/,''));
  const sideUpd=()=>{ const h=pgs[0].offsetHeight; const ci=Math.min(Math.round(scrollY/h),n-1); const key=keyOf(pgs[ci].id); side.classList.toggle('on',ci>0); let hit=false; sli.forEach(li=>{ const on=li.dataset.s===key; li.classList.toggle('cur',on); if(on) hit=true; li.classList.toggle('done',!hit); }); if(!hit) sli.forEach(li=>li.classList.remove('done')); };
  addEventListener('scroll',()=>requestAnimationFrame(sideUpd),{passive:true}); sideUpd();
@@ -1052,4 +1113,13 @@ window.__seek=function(t){ start=performance.now()-t*1000; };
  addEventListener('keydown',e=>{ if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return; const h=pgs[0].offsetHeight, cur=Math.round(scrollY/h); if(['ArrowDown','PageDown',' '].includes(e.key)){ if(cur>=n-1) return; e.preventDefault(); scrollTo({top:(cur+1)*h,behavior:'smooth'});} if(['ArrowUp','PageUp'].includes(e.key)){ if(cur>n-1) return; e.preventDefault(); scrollTo({top:Math.max(cur-1,0)*h,behavior:'smooth'});} });
 })();
 </script>
-</body></html>
+<script>
+(()=>{ // 모바일 전용: 장이 들어올 때 살짝 떠오르기 + 기록 숫자 시작
+ const mob=()=>innerWidth<=700;
+ const startWon=()=>{ const w=document.getElementById('won'); if(!w||w.dataset.go) return; w.dataset.go=1; const T=4482563920,t0=performance.now(),D=1800; const f=n=>{const p=Math.min((n-t0)/D,1),e=1-Math.pow(1-p,3); w.textContent=(p>=1?T:Math.round(T*e)).toLocaleString('ko-KR'); if(p<1) requestAnimationFrame(f);}; requestAnimationFrame(f); };
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('mv'); if(e.target.id==='rec') startWon(); }),{threshold:.18});
+ document.querySelectorAll('.pg').forEach(p=>io.observe(p));
+ // 비교표 → 모바일 카드용 라벨
+ const t=document.querySelector('.cmp'); if(t){ const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim()); t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((c,i)=>{ if(c.tagName==='TD') c.setAttribute('data-h',hs[i]||''); })); }
+})();
+</script></body></html>
