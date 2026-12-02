@@ -32,6 +32,21 @@ const portfolioData = [
   },
   {
     category: "뷰티",
+    title: "2개 니들을 하나에 담은 MTS 혁명｜흡수율 종결 2in1 무통증 니들",
+    desc: "듀얼릿 디바이스에 ACTIVE·CALM 니들, 리셋앰플, 하이드로겔 마스크까지 한 번에 담은 2in1 홈케어 디바이스",
+    img: "https://cdn-funding-public.wadiz.io/studio/images/2026/11/23/95f266fa-10d6-4de1-b335-8e4020de0b2f.jpeg",
+    url: "https://www.wadiz.io/web/wcomingsoon/rwd/425126",
+    funding: "오픈 예정",
+    rating: "5.0",
+    rank: "알림신청 1,000명+ 돌파",
+    strategy: [
+      "ACTIVE·CALM 2in1 듀얼 니들 핵심 메커니즘 시각화",
+      "무통증 고효율 유효성분 흡수 원리 3D 및 인포그래픽 연출",
+      "디바이스·리셋앰플·하이드로겔 마스크 올인원 루틴 스토리텔링"
+    ]
+  },
+  {
+    category: "뷰티",
     title: "[최초공개] 엠보·통증 걱정없이 피부 속 타격! 스킨부스터를 집에서",
     desc: "바늘과 통증 걱정 없이 피부 속 깊이 침투하는 초정밀 타격 샷! 8MHz 고주파와 EP 흡수 기술",
     img: "https://cdn-funding-public.wadiz.io/studio/images/2026/10/06/3cc7a61b-b0a9-4938-b466-3eae22296a67.jpeg",
