@@ -521,84 +521,129 @@ h2{margin-top:22px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:c
 }
 @media (prefers-reduced-motion: reduce){ .bx{transition:none} }
 </style><style>
-/* ===== book v2 ===== */
-html,body{overflow-x:hidden}
-.pbar{position:fixed;left:0;top:0;height:2px;background:var(--red);width:0;z-index:60}
-.chl{font-size:13px;font-weight:600;color:var(--red);letter-spacing:.04em}
-.prose{max-width:660px;margin:0 auto;font-family:'Noto Serif KR',serif;font-size:18px;line-height:2;color:#222}
-.prose p+p{margin-top:1.1em}
-.prose b{font-weight:500;background:linear-gradient(transparent 62%,#f3dcd6 62%)}
-.lead1{margin-top:14px;font-size:25px;line-height:1.7;color:var(--ink)}
-.prose blockquote{margin:1.8em 0;padding:2px 0 2px 24px;border-left:2px solid var(--red)}
-.prose blockquote p{font-size:21px;line-height:1.8;color:var(--ink)}
-.fn{font-family:Pretendard;font-size:11px;margin-left:3px;vertical-align:super}.fn a{color:var(--red)}
-/* intro */
-.intro{padding:130px 24px 110px;border-top:1px solid var(--hair)}
-.ig{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 440px;gap:72px;align-items:start}
-.ig .prose{margin:0}
-.toc2{list-style:none;border-top:1px solid var(--ink);counter-reset:t}
-.toc2 a{display:grid;grid-template-columns:60px 1fr;padding:13px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.toc2 span{font-size:12px;font-weight:600;color:var(--red)}
-.toc2 s{font-family:'Noto Serif KR',serif;font-size:17px;color:#888;text-decoration-color:var(--red)}
-.toc2 a:hover s{color:var(--ink)}
-/* shared book section header */
-.bkh{max-width:660px;margin:0 auto 56px;text-align:left}
-.bkh h2,.chh h2{margin-top:12px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.4;letter-spacing:-.02em}
-.bks{margin-top:14px;font-family:'Noto Serif KR',serif;font-size:18px;line-height:1.85;color:#444}
+/* ===== book v3: page-by-page ===== */
+html{scroll-snap-type:y mandatory;overflow-x:hidden}
+body{overflow-x:hidden}
+header{position:fixed!important;left:0;right:0;top:0}
+.pg{min-height:100vh;height:100vh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;padding-top:76px}
+.g-hero.pg{display:flex;min-height:100vh}
+.chl{font-size:12.5px;font-weight:600;color:var(--red);letter-spacing:.05em}
+/* spread */
+.spread{background:#f4f3f1}
+.sp2{height:calc(100vh - 76px - 40px);margin:20px auto;max-width:1400px;width:calc(100% - 64px);display:grid;grid-template-columns:44fr 56fr;background:#fff;box-shadow:0 30px 60px -40px rgba(0,0,0,.35);position:relative}
+.sp2::after{content:'';position:absolute;top:0;bottom:0;left:44%;width:40px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.05) 45%,rgba(0,0,0,.08) 50%,rgba(0,0,0,.05) 55%,rgba(0,0,0,0));pointer-events:none}
+.lp,.rp{position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.lp{padding:56px 64px 56px 80px}
+.rp{padding:48px 64px 48px 56px}
+.lpin{max-width:470px}
+.pno{position:absolute;bottom:22px;font-family:'Cormorant Garamond',serif;font-size:14px;color:#aaa}
+.lp .pno{left:80px}.rp .pno{right:64px}
+.myth{margin-top:16px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:clamp(22px,2vw,30px);line-height:1.45;color:#a3a3a3}
+.myth s{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.truth{margin-top:14px;font-family:'Noto Serif KR',serif;font-size:clamp(26px,2.5vw,38px);line-height:1.45;color:var(--ink);letter-spacing:-.02em}
+.txt{margin-top:28px;font-family:'Noto Serif KR',serif;font-size:16.5px;line-height:2;color:#333}
+.txt p+p{margin-top:.9em}
+.txt b{font-weight:500;background:linear-gradient(transparent 62%,#f3dcd6 62%)}
+.big1{margin-top:18px;font-family:'Noto Serif KR',serif;font-size:clamp(24px,2.3vw,34px);line-height:1.6;color:var(--ink)}
+.h2b{margin-top:14px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1.4}
+.mini{display:inline-block;margin-top:30px;font-size:13.5px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.fn{font-family:Pretendard;font-size:10.5px;margin-left:2px;vertical-align:super}.fn a{color:var(--red)}
+.note{margin-top:18px;font-size:11.5px;color:var(--soft)}
+.rcap{font-family:'Noto Serif KR',serif;font-size:13px;color:var(--soft);margin-bottom:16px}
+.rnote{margin-top:14px;font-family:'Noto Serif KR',serif;font-size:12.5px;color:var(--soft)}
+.fitbox{position:relative;flex:1;min-height:0;width:100%}
+.fitin{position:absolute;left:50%;top:0;transform-origin:top center}
+#c3 .pages{grid-template-columns:1fr 1fr}
+#c3 .pgw:nth-child(2){margin-top:0}
+/* toc */
+.toc3{list-style:none;margin-top:18px;border-top:1px solid var(--ink)}
+.toc3 a{display:grid;grid-template-columns:80px 1fr;padding:15px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.toc3 span{font-size:12px;font-weight:600;color:var(--red)}
+.toc3 s{font-family:'Noto Serif KR',serif;font-size:19px;color:#888;text-decoration-color:var(--red)}
+.toc3 b{font-family:'Noto Serif KR',serif;font-weight:400;font-size:17px}
+.toc3 a:hover s{color:var(--ink)}
 /* record */
-.record{padding:130px 0 120px;border-top:1px solid var(--hair);background:#fafafa}
-.record .kpi{margin-top:0}
-.feat3{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.feat3 figure{margin:0}
-.feat3 .im{aspect-ratio:16/9;overflow:hidden;background:#eee}.feat3 img{width:100%;height:100%;object-fit:cover;display:block}
-.feat3 figcaption{margin-top:14px}
-.feat3 b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:40px;line-height:1;color:var(--red)}
-.feat3 span{display:block;margin-top:8px;font-family:'Noto Serif KR',serif;font-size:14.5px;color:#444}
-.record .lw-h{margin-top:72px}
-.record .lw li{background:#fafafa}
-/* chapters */
-.ch{padding:130px 24px 90px;border-top:1px solid var(--hair)}
-.chh{max-width:660px;margin:0 auto 44px}
-.chh h2{color:#9a9a9a}.chh h2 s{text-decoration-color:var(--red);text-decoration-thickness:2px}
-.cht{margin-top:12px;font-family:'Noto Serif KR',serif;font-size:clamp(22px,2.1vw,29px);line-height:1.5;color:var(--ink)}
-.fig{max-width:1200px;margin:64px auto 0;overflow:hidden}
-.fig>figcaption{margin-top:16px;font-family:'Noto Serif KR',serif;font-size:13px;color:var(--soft);text-align:center}
-.fig-gap{height:56px}
-.chcta{max-width:660px;margin:56px auto 0;text-align:center}
-.chcta a{font-size:14px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px}
-.kpi.solo{margin-top:0}
+.kpi2{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.kpi2 div{padding-top:16px}
+.kpi2 b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:58px;line-height:1}
+.kpi2 b .cnt{display:inline;font-size:inherit;color:inherit;margin:0}
+.kpi2 b small{font-family:Pretendard;font-size:17px;font-weight:600;margin-left:2px}
+.kpi2>div>span{display:block;margin-top:8px;font-size:12.5px;color:var(--soft)}
+.feat4{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.feat4 figure{margin:0}
+.feat4 .im{aspect-ratio:16/9;overflow:hidden;background:#eee}.feat4 img{width:100%;height:100%;object-fit:cover;display:block}
+.feat4 figcaption{margin-top:10px}
+.feat4 b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;line-height:1;color:var(--red)}
+.feat4 span{display:block;margin-top:6px;font-family:'Noto Serif KR',serif;font-size:13px;color:#555}
+/* logos page */
+.logos3{background:#f4f3f1;display:flex;align-items:center;justify-content:center}
+.lwwrap{width:min(1200px,calc(100% - 64px));background:#fff;padding:44px 48px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.lwwrap .lw{margin-top:22px}
+.lwwrap .lw li{aspect-ratio:2.4/1}
+/* quote page */
+.qpage{margin:0;display:flex;flex-direction:column;justify-content:center;height:100%}
+.qpage blockquote{font-family:'Noto Serif KR',serif;font-size:clamp(26px,2.4vw,38px);line-height:1.65;color:var(--ink);border-left:2px solid var(--red);padding-left:32px}
+.qpage em{font-style:normal;color:var(--red)}
+.qpage figcaption{margin-top:22px;padding-left:34px;font-family:'Noto Serif KR',serif;font-size:13px;color:var(--soft)}
+/* pair */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair figure{margin:0}.pair img{width:100%;aspect-ratio:4/5.2;object-fit:cover;display:block}
+.pair figcaption{margin-top:10px;font-family:'Noto Serif KR',serif;font-size:14px;color:#555}.pair b{color:var(--ink);font-weight:500}
+.pair figure:last-child b{color:var(--red)}
 /* ending */
-.ending{padding:140px 0 130px;border-top:1px solid var(--hair)}
-.endh{text-align:center;margin:12px 0 10px;font-family:'Noto Serif KR',serif;font-weight:400;font-size:clamp(30px,3vw,44px)}
-.ending .prose blockquote{text-align:left}
-.ending .rt3{margin-top:72px}
-/* appendix in book style */
-.appx{padding:130px 0;border-top:1px solid var(--hair);background:#fafafa}
-.bksec+.bksec{margin-top:130px}
-.appx .cmpw{margin-top:0}
-.appx .cmp{background:#fff}
-.appx .cmp th,.appx .cmp td{font-family:'Noto Serif KR',serif;font-size:15px}
-.appx .cmp thead th{font-family:Pretendard;font-size:12.5px}
-.appx .cmp tbody th{font-family:Pretendard;font-size:12.5px}
-.appx .cmp .pk{background:#fff;color:var(--ink);font-weight:500;box-shadow:inset 3px 0 0 var(--red)}
-.appx .cmp thead .pk{color:var(--red);font-weight:700}
-.appx .cmp td.pk small{color:#888}
-.appx .steps2{margin-top:0;background:#fff;padding:0 24px 26px}
-.appx .pgrid{margin-top:0}
-.appx .wk figcaption b{font-family:'Noto Serif KR',serif;font-weight:400}
-.fq1{max-width:860px}
-.appx .qa summary{font-family:'Noto Serif KR',serif;font-weight:400;font-size:17px}
-.appx .qa p{font-family:'Noto Serif KR',serif;font-size:15px}
-.notes2{margin-top:110px;padding-top:20px;border-top:1px solid var(--hair);font-family:'Noto Serif KR',serif;font-size:12.5px;line-height:1.9;color:var(--soft);padding-left:18px}
+.ending3{display:flex;align-items:center;justify-content:center}
+.endin{width:min(1200px,calc(100% - 64px))}
+.hq{text-align:center;font-family:'Noto Serif KR',serif;font-size:clamp(30px,3vw,46px);line-height:1.55;margin-top:18px}
+.endt{margin-top:22px;text-align:center;font-family:'Noto Serif KR',serif;font-size:16.5px;line-height:1.9;color:#444}
+.ending3 .rt3{margin-top:44px}.ending3 .rt3 a{min-height:220px}
+/* appendix pages */
+.appx3{background:#fafafa;display:flex;align-items:center;justify-content:center}
+.apin{width:min(1200px,calc(100% - 64px))}
+.appx3 .cmpw,.appx3 .steps2{margin-top:32px}
+.appx3 .cmp{background:#fff}
+.appx3 .cmp th,.appx3 .cmp td{font-family:'Noto Serif KR',serif;font-size:14.5px;padding:14px}
+.appx3 .cmp thead th,.appx3 .cmp tbody th{font-family:Pretendard;font-size:12.5px}
+.appx3 .cmp .pk{background:#fff;color:var(--ink);font-weight:500;box-shadow:inset 3px 0 0 var(--red)}
+.appx3 .cmp thead .pk{color:var(--red);font-weight:700}.appx3 .cmp td.pk small{color:#888}
+.appx3 .steps2{background:#fff;padding:0 24px 24px}
+.appx3.last{height:auto;min-height:100vh;display:block;padding-bottom:0}
+.appx3.last .apin{margin:60px auto 0}
+.fq1{margin-top:24px;max-width:860px}
+.appx3 .qa summary{font-family:'Noto Serif KR',serif;font-weight:400;font-size:16.5px;padding:16px 36px 16px 0}
+.appx3 .qa p{font-family:'Noto Serif KR',serif;font-size:14.5px}
+.notes3{margin:40px 0 60px;font-family:'Noto Serif KR',serif;font-size:12px;line-height:1.9;color:var(--soft);padding-left:18px}
+/* page turn animation */
+.pg .lpin,.pg .rpin,.pg .lwwrap,.pg .endin,.pg .apin{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.pg:not(.in) .lpin{opacity:0;transform:translateY(24px)}
+.pg:not(.in) .rpin{opacity:0;transform:translateY(40px)}
+.pg:not(.in) .lwwrap,.pg:not(.in) .endin,.pg:not(.in) .apin{opacity:0;transform:translateY(30px)}
+.pg.in .rpin{transition-delay:.12s}
+.rpin{display:flex;flex-direction:column;height:100%;min-height:0}
+.rpin>.qpage{flex:1}
+/* page indicator */
+.pind{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:8px}
+.pind a{width:6px;height:6px;border-radius:50%;background:#ccc;transition:.2s}
+.pind a.on{background:var(--red);transform:scale(1.4)}
 .stk{position:fixed;right:24px;bottom:24px;z-index:50;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
 .stk.on{opacity:1;transform:none;pointer-events:auto}
-@media(max-width:900px){.ig{grid-template-columns:1fr;gap:44px}.intro{padding:90px 20px 80px}.prose{font-size:16.5px}.prose blockquote p{font-size:18px}.lead1{font-size:21px}.ch{padding:90px 20px 70px}.feat3{grid-template-columns:1fr}.fig{margin-left:-20px;margin-right:-20px;padding:0 20px}.bkh{margin-bottom:36px}.record{padding:90px 0}.appx{padding:90px 0}.bksec+.bksec{margin-top:90px}.stk{right:14px;bottom:14px}}
+@media(max-width:900px){
+ html{scroll-snap-type:none}
+ .pg{height:auto;min-height:0;padding-top:64px}.g-hero.pg{min-height:100svh}
+ .sp2{height:auto;grid-template-columns:1fr;width:100%;margin:0;box-shadow:none}.sp2::after{display:none}
+ .lp{padding:56px 22px 20px}.rp{padding:10px 22px 56px}.pno{display:none}
+ .fitbox{flex:none;height:auto!important}.fitin{position:relative;left:0;transform:none!important;width:100%!important}
+ .spread{background:#fff;border-top:1px solid var(--hair)}
+ .feat4{grid-template-columns:1fr 1fr}
+ .lwwrap,.endin,.apin{width:calc(100% - 40px)}.lwwrap{padding:24px 16px}.lwwrap .lw{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .logos3,.ending3,.appx3{padding:80px 0;display:block}.logos3 .lwwrap,.ending3 .endin,.appx3 .apin{margin:0 auto}
+ .pind{display:none}.pg:not(.in) .lpin,.pg:not(.in) .rpin{opacity:1;transform:none}
+}
 </style></head><body>
 <header>
   <span class="l">intent design agency · seoul</span>
-  <a class="logo" href="/"><img src="peak_logo.svg" alt="">peak studio</a>
-  <nav><a href="#intro">목차</a><a href="#record">기록</a><a href="#c3">무료 진단</a><a href="#price">가격</a><a href="#faq1">FAQ</a><a class="cta" href="#top">무료 진단</a></nav>
-</header><section class="g-hero" id="top"><div class="g-in">
+  <a class="logo" href="#top"><img src="peak_logo.svg" alt="">peak studio</a>
+  <nav><a href="#p2">목차</a><a href="#p3">기록</a><a href="#c3">무료 진단</a><a href="#a2">가격</a><a href="#a3">FAQ</a><a class="cta" href="#top">무료 진단</a></nav>
+</header><section class="g-hero pg" id="top"><div class="g-in">
  <h1>모든 페이지에는<br class="mb"> 의도가 있어야 합니다.</h1>
  <form class="g-box" id="gbox" onsubmit="event.preventDefault();gsend()">
   <span class="g-ic" aria-hidden="true"><img src="peak_logo.svg" alt=""></span>
@@ -613,45 +658,27 @@ html,body{overflow-x:hidden}
  <p class="g-fine">상세페이지 2,536개와 비교해 점수와 판매전략을 24시간 안에 이메일로 보내드립니다 · 하루 5건</p>
  <p class="g-done" id="gdone" hidden>메일 창이 열렸습니다. 그대로 보내 주시면 대표가 직접 읽고 24시간 안에 답장드립니다.</p>
 </div>
-<a class="g-down" href="#intro">의도에 관하여 · 상세페이지에 대한 일곱 가지 착각 ↓</a>
-</section><section class="intro" id="intro"><div class="ig">
- <div class="prose"><p class="chl">서문</p><p class="lead1">살아남고, 기억되기를 원하면서 딸깍 한 번으로 된다고 생각한다면, 그건 커다란 착각입니다.</p><p>피크스튜디오가 현장에서 가장 자주 마주친 일곱 가지 착각을 짧게 적었습니다. 읽는 데 5분이면 됩니다.</p></div>
- <ol class="toc2"><li><a href="#c1"><span>하나</span><s>그럴싸하면 팔린다</s></a></li><li><a href="#c2"><span>둘</span><s>빠를수록 이긴다</s></a></li><li><a href="#c3"><span>셋</span><s>스펙을 다 보여주면 산다</s></a></li><li><a href="#c4"><span>넷</span><s>비싸 보이면 가격을 내려야 한다</s></a></li><li><a href="#c5"><span>다섯</span><s>잘 설득하면 산다</s></a></li><li><a href="#c6"><span>여섯</span><s>AI가 원본을 대신한다</s></a></li><li><a href="#c7"><span>일곱</span><s>데이터가 답을 준다</s></a></li></ol>
-</div></section><section class="record" id="record"><div class="wrap">
- <div class="bkh"><p class="chl">기록</p><h2>말보다 먼저, 결과부터.</h2><p class="bks">와디즈에서 누적 40억 원을 만들며 배운 것은 하나입니다. 팔린 페이지에는 의도가 있었습니다.</p></div>
- <div class="kpi" id="kpi"><div><b><span class="cnt" data-to="50">0</span><small>+</small></b><span>함께한 브랜드</span></div><div><b><span class="cnt" data-to="40">0</span><small>억 원+</small></b><span>누적 펀딩 금액 · 와디즈 합산</span></div><div><b><span class="cnt" data-to="9">0</span><small>개</small></b><span>카테고리</span></div></div>
- <div class="feat3">
- <figure><div class="im"><img src="work/w_thermaHifu.jpg" alt="써마쎄라 HIFU"></div><figcaption><b>30억 원+</b><span>써마쎄라 · 와디즈 누적</span></figcaption></figure>
- <figure><div class="im"><img src="work/w_ikko.jpg" alt="iKKO Mind One K Pro"></div><figcaption><b>4.8억 원</b><span>iKKO Mind One K Pro · 서포터 2,063명</span></figcaption></figure>
- <figure><div class="im"><img src="work/w_almond.jpg" alt="아몬드앤코 홈 스킨부스터"></div><figcaption><b>1.04억 원</b><span>아몬드앤코 홈 스킨부스터 · 서포터 483명</span></figcaption></figure>
-</div>
- <div class="lw-h"><b>함께한 브랜드</b><span>식품 · 가전 · 뷰티 · 레저 · 모빌리티</span></div><ul class="lw" id="lw"><li><img src="logos/l00.png" alt="wadiz" loading="lazy"></li><li><img src="logos/l01.png" alt="농협홍삼 한삼인" loading="lazy"></li><li><img src="logos/l02.png" alt="PASECO" loading="lazy"></li><li><img src="logos/l03.png" alt="부자" loading="lazy"></li><li><img src="logos/l04.png" alt="paldo" loading="lazy"></li><li><img src="logos/l05.png" alt="YOUNG TOYS" loading="lazy"></li><li><img src="logos/l06.png" alt="TEMPUR" loading="lazy"></li><li><img src="logos/l07.png" alt="NEMO" loading="lazy"></li><li><img src="logos/l08.png" alt="FINEDRIVE" loading="lazy"></li><li><img src="logos/l09.png" alt="Britz" loading="lazy"></li><li><img src="logos/l10.png" alt="THERMATHERA" loading="lazy"></li><li><img src="logos/l11.png" alt="MOVON" loading="lazy"></li><li><img src="logos/l12.png" alt="dualit" loading="lazy"></li><li><img src="logos/l13.png" alt="우리메카트로닉스" loading="lazy"></li><li><img src="logos/l14.png" alt="Camp365" loading="lazy"></li><li><img src="logos/l15.png" alt="HUGO" loading="lazy"></li><li><img src="logos/l16.png" alt="Korea Mobility" loading="lazy"></li><li><img src="logos/l17.png" alt="iKKO" loading="lazy"></li><li><img src="logos/l18.png" alt="bulbee" loading="lazy"></li><li><img src="logos/l19.png" alt="MIRACLE HEALTH CARE" loading="lazy"></li><li><img src="logos/l20.png" alt="alka-9" loading="lazy"></li><li><img src="logos/l21.png" alt="MOGEN" loading="lazy"></li><li><img src="logos/l22.png" alt="NEXPA" loading="lazy"></li><li><img src="logos/l23.png" alt="TANDA" loading="lazy"></li><li><img src="logos/l24.png" alt="Thank Q Camping" loading="lazy"></li><li><img src="logos/l25.png" alt="ECOREA" loading="lazy"></li><li><img src="logos/l26.png" alt="Ripple Boutique Hotel" loading="lazy"></li><li><img src="logos/l27.png" alt="CORAL REEF" loading="lazy"></li><li><img src="logos/l28.png" alt="MICROFLO" loading="lazy"></li><li><img src="logos/l29.png" alt="endovision" loading="lazy"></li><li><img src="logos/l30.png" alt="Lekio" loading="lazy"></li><li><img src="logos/l31.png" alt="feelmorys" loading="lazy"></li><li><img src="logos/l32.png" alt="Better Habit" loading="lazy"></li><li><img src="logos/l33.png" alt="SONOPEAK" loading="lazy"></li><li><img src="logos/l34.png" alt="BORNTREE" loading="lazy"></li><li><img src="logos/l35.png" alt="Healing camp" loading="lazy"></li><li><img src="logos/l36.png" alt="FEELY" loading="lazy"></li><li><img src="logos/l37.png" alt="POD GENERATION" loading="lazy"></li></ul>
- <p class="disc">금액과 서포터 수는 와디즈 공개 페이지 기준입니다.</p>
-</div></section><article class="ch" id="c1"><div class="chh"><p class="chl">착각 하나</p><h2><s>그럴싸하면 팔린다</s></h2><p class="cht">그럴싸함은 흔해졌습니다. 남는 차이는 의도입니다.</p></div><div class="prose"><p>상세페이지는 이제 하루에도 수백 장씩 만들어집니다. 매끄럽고 그럴싸하지만, 어디서 본 듯합니다. 열 번째로 본 그럴싸한 페이지 앞에서 고객은 멈추지 않습니다.</p><blockquote><p>골동품과 왕릉 앞에 선 방문객의 마음이 향하는 곳은 과거 그 자체가 아니라, 알고리즘이 흔들 수 없는 진짜다.<sup class="fn"><a href="#fn1">1</a></sup></p></blockquote><p>진짜는 디자인이 아니라 <b>의도</b>에서 나옵니다. 누구에게, 무엇을, 왜. 피크는 만들기 전에 그것부터 읽습니다.</p></div><figure class="fig"><div class="scan">
-   <div class="sw" id="sw">
-    <div class="hud">ANALYZING · wadiz 317733</div>
-    <div class="sp" id="sp"><img src="case/therma_story.jpg" alt="써마쎄라 HIFU 앵콜 펀딩 상세페이지"></div>
-    <div class="sl" id="sl"><span>SCAN</span></div>
-   </div>
-   <div class="lg">
-    <div class="lt"><b>분석 로그</b><span id="clock">00:00</span></div>
-    <ol id="log"></ol>
-    <div class="dist" id="dist"></div>
-   </div>
-  </div>
-  <div class="scap"><span>피크가 만든 써마쎄라 HIFU 앵콜 펀딩 페이지를 분석하는 과정</span><span>써마쎄라 와디즈 누적 30억 원+</span></div><figcaption>도판 1. 피크가 만든 써마쎄라 앵콜 페이지를 구간별로 읽는 과정</figcaption></figure><p class="chcta"><a href="#top" data-open="a">내 페이지는 어떤 상태일까? 무료 진단 →</a></p></article>
-<article class="ch" id="c2"><div class="chh"><p class="chl">착각 둘</p><h2><s>빠를수록 이긴다</s></h2><p class="cht">고속은 저속 위에서 오래 달립니다.</p></div><div class="prose"><blockquote><p>이렇게 우리 시대는 고속과 저속, 두 개의 시계를 차고 있다.<sup class="fn"><a href="#fn2">2</a></sup></p></blockquote><p>광고 소재와 AI 연출컷은 빠르게 바꿉니다. 판매전략과 첫 문장, 실물 원본은 깊게 정합니다. <b>깊게 정해 둔 것이 있어야, 빠르게 바꿔도 흔들리지 않습니다.</b></p></div><figure class="fig"><div class="flow" id="flow">
-  <div class="track"><i id="fbar"></i></div>
-  <div class="st4">
-   <div class="f on"><div class="vz r1"><div class="crop" data-cw="440"><img src="case/therma_story.jpg" alt="" style="left:-150px;top:-2580px"><i class="ob" style="left:94px;top:29px;width:252px;height:57px"><em>TXT · 신뢰</em></i><i class="ob o2" style="left:112px;top:338px;width:218px;height:102px"><em>TXT · 구매</em></i><b class="scanl"></b></div></div><em>01</em><h3>읽기</h3><p>리뷰와 경쟁 페이지에서<br>고객의 의심을 찾고</p></div>
-   <div class="f"><div class="vz r2"><svg class="bee" viewBox="0 0 100 74" preserveAspectRatio="none"></svg><span class="ax0">0</span><span class="ax100">100</span><span class="avg"><b>상위 평균 81</b></span><span class="mine"><b>이 페이지 64</b></span></div><em>02</em><h3>비교</h3><p>상세페이지 2,536개 옆에<br>나란히 놓고</p></div>
-   <div class="f"><div class="vz r3"><svg viewBox="0 0 100 100" class="mapsvg"><line x1="12" y1="88" x2="94" y2="88"/><line x1="12" y1="88" x2="12" y2="8"/><g class="cmp"><circle cx="26" cy="70" r="2.2"/><circle cx="34" cy="78" r="2.2"/><circle cx="40" cy="64" r="2.2"/><circle cx="56" cy="74" r="2.2"/><circle cx="66" cy="68" r="2.2"/><circle cx="78" cy="76" r="2.2"/><circle cx="48" cy="82" r="2.2"/></g><circle class="me" cx="44" cy="70" r="3"/><path class="arr" d="M46 67 C 54 52, 60 42, 66 34"/><circle class="spot" cx="72" cy="28" r="12"/></svg><span class="lb l1">'쓰는 순간'을 약속</span><span class="lb l2">스펙을 약속</span><span class="lb l3">가격 →</span><span class="lb l4">지금</span><span class="lb l5">비어 있는 자리</span></div><em>03</em><h3>전략</h3><p>비어 있는 자리를<br>판매전략으로 정하고</p></div>
-   <div class="f"><div class="vz r4"><img class="raw" src="shoot/hands.jpg" alt=""><img class="out" src="work/w_thermaHifu.jpg" alt=""><span class="fl"></span><span class="cap c1">촬영 원본</span><span class="cap c2">완성 페이지</span></div><em>04</em><h3>만들기</h3><p>그 장면을 직접 찍어<br>페이지로 만듭니다</p></div>
-  </div>
-  <div class="brk"><span>무료 진단 · 01–03</span><span>런칭 실행 · 04</span></div>
+<a class="g-down" href="#p2">의도에 관하여 · 한 장씩 넘겨 보세요 ↓</a>
+</section><section class="pg spread " id="p2"><div class="sp2"><div class="lp"><div class="lpin"><p class="chl">서문</p><p class="big1">살아남고, 기억되기를 원하면서 딸깍 한 번으로 된다고 생각한다면, 그건 커다란 착각입니다.</p><div class="txt"><p>피크스튜디오가 현장에서 가장 자주 마주친 여섯 가지 착각을 적었습니다. 한 장씩 넘기면 5분이면 됩니다.</p></div></div><span class="pno">i</span></div><div class="rp"><div class="rpin"><p class="chl">목차</p><ol class="toc3"><li><a href="#c1"><span>착각 하나</span><s>그럴싸하면 팔린다</s></a></li><li><a href="#c2"><span>착각 둘</span><s>빠를수록 이긴다</s></a></li><li><a href="#c3"><span>착각 셋</span><s>스펙을 다 보여주면 산다</s></a></li><li><a href="#c4"><span>착각 넷</span><s>비싸 보이면 가격을 내려야 한다</s></a></li><li><a href="#c5"><span>착각 다섯</span><s>잘 설득하면 산다</s></a></li><li><a href="#c6"><span>착각 여섯</span><s>AI가 원본을 대신한다</s></a></li><li><a href="#a1"><span>부록</span><b>비교 · 가격 · 자주 묻는 질문</b></a></li></ol></div><span class="pno">ii</span></div></div></section>
+<section class="pg spread " id="p3"><div class="sp2"><div class="lp"><div class="lpin"><p class="chl">기록</p><h2 class="h2b">말보다 먼저,<br>결과부터.</h2><div class="txt"><p>와디즈에서 누적 40억 원을 만들며 배운 것은 하나입니다. 팔린 페이지에는 의도가 있었습니다.</p></div><div class="kpi2" id="kpi"><div><b><span class="cnt" data-to="50">0</span><small>+</small></b><span>함께한 브랜드</span></div><div><b><span class="cnt" data-to="40">0</span><small>억 원+</small></b><span>누적 펀딩 금액</span></div></div><p class="note">금액은 와디즈 공개 페이지 기준</p></div><span class="pno">1</span></div><div class="rp"><div class="rpin"><div class="feat4">
+ <figure><div class="im"><img src="work/w_thermaHifu.jpg" alt=""></div><figcaption><b>30억 원+</b><span>써마쎄라 · 와디즈 누적</span></figcaption></figure>
+ <figure><div class="im"><img src="work/w_ikko.jpg" alt=""></div><figcaption><b>4.8억 원</b><span>iKKO Mind One K Pro</span></figcaption></figure>
+ <figure><div class="im"><img src="work/w_almond.jpg" alt=""></div><figcaption><b>1.04억 원</b><span>아몬드앤코 홈 스킨부스터</span></figcaption></figure>
+ <figure><div class="im"><img src="work/w_badenigo.jpg" alt=""></div><figcaption><b>9개</b><span>카테고리 · 뷰티부터 모빌리티까지</span></figcaption></figure>
+</div></div><span class="pno">2</span></div></div></section>
+<section class="pg logos3" id="p4"><div class="lwwrap"><p class="chl" style="text-align:center">함께한 브랜드</p><ul class="lw" id="lw"><li><img src="logos/l00.png" alt="wadiz" loading="lazy"></li><li><img src="logos/l01.png" alt="농협홍삼 한삼인" loading="lazy"></li><li><img src="logos/l02.png" alt="PASECO" loading="lazy"></li><li><img src="logos/l03.png" alt="부자" loading="lazy"></li><li><img src="logos/l04.png" alt="paldo" loading="lazy"></li><li><img src="logos/l05.png" alt="YOUNG TOYS" loading="lazy"></li><li><img src="logos/l06.png" alt="TEMPUR" loading="lazy"></li><li><img src="logos/l07.png" alt="NEMO" loading="lazy"></li><li><img src="logos/l08.png" alt="FINEDRIVE" loading="lazy"></li><li><img src="logos/l09.png" alt="Britz" loading="lazy"></li><li><img src="logos/l10.png" alt="THERMATHERA" loading="lazy"></li><li><img src="logos/l11.png" alt="MOVON" loading="lazy"></li><li><img src="logos/l12.png" alt="dualit" loading="lazy"></li><li><img src="logos/l13.png" alt="우리메카트로닉스" loading="lazy"></li><li><img src="logos/l14.png" alt="Camp365" loading="lazy"></li><li><img src="logos/l15.png" alt="HUGO" loading="lazy"></li><li><img src="logos/l16.png" alt="Korea Mobility" loading="lazy"></li><li><img src="logos/l17.png" alt="iKKO" loading="lazy"></li><li><img src="logos/l18.png" alt="bulbee" loading="lazy"></li><li><img src="logos/l19.png" alt="MIRACLE HEALTH CARE" loading="lazy"></li><li><img src="logos/l20.png" alt="alka-9" loading="lazy"></li><li><img src="logos/l21.png" alt="MOGEN" loading="lazy"></li><li><img src="logos/l22.png" alt="NEXPA" loading="lazy"></li><li><img src="logos/l23.png" alt="TANDA" loading="lazy"></li><li><img src="logos/l24.png" alt="Thank Q Camping" loading="lazy"></li><li><img src="logos/l25.png" alt="ECOREA" loading="lazy"></li><li><img src="logos/l26.png" alt="Ripple Boutique Hotel" loading="lazy"></li><li><img src="logos/l27.png" alt="CORAL REEF" loading="lazy"></li><li><img src="logos/l28.png" alt="MICROFLO" loading="lazy"></li><li><img src="logos/l29.png" alt="endovision" loading="lazy"></li><li><img src="logos/l30.png" alt="Lekio" loading="lazy"></li><li><img src="logos/l31.png" alt="feelmorys" loading="lazy"></li><li><img src="logos/l32.png" alt="Better Habit" loading="lazy"></li><li><img src="logos/l33.png" alt="SONOPEAK" loading="lazy"></li><li><img src="logos/l34.png" alt="BORNTREE" loading="lazy"></li><li><img src="logos/l35.png" alt="Healing camp" loading="lazy"></li><li><img src="logos/l36.png" alt="FEELY" loading="lazy"></li><li><img src="logos/l37.png" alt="POD GENERATION" loading="lazy"></li></ul></div></section><section class="pg spread " id="c1"><div class="sp2"><div class="lp"><div class="lpin"><p class="chl">착각 하나</p><h2 class="myth"><s>그럴싸하면 팔린다</s></h2><p class="truth">그럴싸함은 흔해졌습니다.<br>남는 차이는 의도입니다.</p><div class="txt"><p>상세페이지는 이제 하루에도 수백 장씩 만들어집니다. 매끄럽지만 어디서 본 듯합니다. 그래서 사람들은 오히려 복제할 수 없는 진짜를 찾기 시작했습니다.</p><p>상세페이지에서 진짜는 디자인이 아니라, 누구에게 무엇을 왜 말하는지에서 나옵니다.</p></div><a class="mini" href="#top" data-open="a">내 페이지는? 무료 진단 →</a></div><span class="pno">3</span></div><div class="rp"><div class="rpin"><figure class="qpage"><blockquote>골동품과 왕릉 앞에 선 방문객의 마음이 향하는 곳은 과거 그 자체가 아니라, <em>알고리즘이 흔들 수 없는 진짜</em>다.<sup class="fn"><a href="#notes">1</a></sup></blockquote><figcaption>2026년, 한 트렌드 연구가 본 소비자</figcaption></figure></div><span class="pno">4</span></div></div></section>
+<section class="pg spread " id="c2"><div class="sp2"><div class="lp"><div class="lpin"><p class="chl">착각 둘</p><h2 class="myth"><s>빠를수록 이긴다</s></h2><p class="truth">깊게 정한 것이 있어야<br>빠르게 만들 수 있습니다.</p><div class="txt"><p>광고 소재는 일주일이면 낡습니다. 하지만 고객이 사는 이유는 그렇게 빨리 바뀌지 않습니다. <b>고속은 저속 위에서 오래 달립니다.</b><sup class="fn"><a href="#notes">2</a></sup></p><p>그래서 피크는 판매전략을 먼저 깊게 정하고, 그다음 촬영과 디자인을 빠르게 끝냅니다. 그래서 10일이면 됩니다.</p></div><a class="mini" href="#top" data-open="a">내 페이지는? 무료 진단 →</a></div><span class="pno">5</span></div><div class="rp"><div class="rpin"><p class="rcap">근거 · 피크의 10일 제작 일정</p><div class="fitbox"><div class="fitin" style="width:980px"><div class="gantt" id="gantt">
+  <div class="gh"><span>제작 단계</span><div class="days"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
+  <div class="gr"><span><em>1일차</em>제품 정보 전달</span><div class="lane"><b style="--s:0;--e:1"></b></div></div>
+  <div class="gr"><span><em>2–3일차</em>상세페이지 기획</span><div class="lane"><b class="k" style="--s:1;--e:3"></b></div></div>
+  <div class="gr"><span><em>4–5일차</em>제품 촬영</span><div class="lane"><b class="k" style="--s:3;--e:5"></b></div></div>
+  <div class="gr"><span><em>6–7일차</em>디자인 1차 시안</span><div class="lane"><b class="k" style="--s:5;--e:7"></b></div></div>
+  <div class="gr"><span><em>8일차</em>시안 검수</span><div class="lane"><b style="--s:7;--e:8"></b></div></div>
+  <div class="gr"><span><em>9일차</em>수정 의견 반영</span><div class="lane"><b class="k" style="--s:8;--e:9"></b></div></div>
+  <div class="gr"><span><em>10일차</em>상세페이지 완성</span><div class="lane"><b class="r" style="--s:9;--e:10"></b></div></div>
  </div>
-<figcaption>도판 2. 읽고, 비교하고, 정하는 일은 깊게. 만드는 일은 빠르게.</figcaption></figure><p class="chcta"><a href="#top" data-open="a">내 페이지는 어떤 상태일까? 무료 진단 →</a></p></article>
-<article class="ch" id="c3"><div class="chh"><p class="chl">착각 셋</p><h2><s>스펙을 다 보여주면 산다</s></h2><p class="cht">고객은 스펙이 아니라 순간을 삽니다.</p></div><div class="prose"><p>'초경량, 고성능.' 경쟁 제품 일곱 개가 같은 말을 합니다. 넥밴드 선풍기를 사는 사람이 원하는 건 풍속 3단이 아니라 <b>출근길 15분, 젖지 않는 셔츠</b>입니다.</p><p>무료 진단은 이 차이를 점수와 판매전략으로 보여줍니다. 링크 하나면 24시간 안에 메일로 도착합니다.</p></div><figure class="fig"><div class="mail">
+</div></div><p class="rnote">전략을 정하는 1~3일이 먼저이고, 나머지는 그 결정을 따라 빠르게 진행됩니다.</p></div><span class="pno">6</span></div></div></section>
+<section class="pg spread " id="c3"><div class="sp2"><div class="lp"><div class="lpin"><p class="chl">착각 셋</p><h2 class="myth"><s>스펙을 다 보여주면 산다</s></h2><p class="truth">스펙은 비교되고,<br>살 이유는 기억됩니다.</p><div class="txt"><p>"초경량, 고성능." 경쟁 제품 일곱 개가 같은 말을 하면 고객은 가격만 비교합니다. 살 이유가 비어 있기 때문입니다.</p><p>피크의 무료 진단은 무엇이 비었는지 점수로 보여주고, 어디에 서서 무엇을 팔아야 하는지 판매전략으로 정리합니다. 숫자는 프로그램이 내고, 판단은 대표가 직접 합니다.</p></div><a class="mini" href="#top" data-open="a">내 페이지는? 무료 진단 →</a></div><span class="pno">7</span></div><div class="rp"><div class="rpin"><p class="rcap">근거 · 실제로 받는 진단 보고서 (예시)</p><div class="fitbox"><div class="fitin" style="width:860px"><div class="mail">
   <div class="mrow"><span>보낸 사람</span><b>피크스튜디오 &lt;help@peakstudio.co.kr&gt;</b></div>
   <div class="mrow"><span>제목</span><b>[진단 결과] 휴대용 넥밴드 선풍기 상세페이지</b></div>
   <div class="mrow"><span>첨부</span><b class="att"><i>PDF</i>peak_진단보고서_넥밴드선풍기.pdf <small>3쪽 · 1.2MB</small></b></div>
@@ -687,103 +714,32 @@ html,body{overflow-x:hidden}
      <div class="row"><div><b>2개 세트 구성</b><p>커플·선물 수요를 같이 잡는 기본 구성</p></div><span>3순위</span></div>
     </div></div>
     <div class="ef"><span>PEAK STUDIO · help@peakstudio.co.kr</span><span>2 / 3</span></div></article></div>
-   <div class="pgw"><article class="a4 e"><div class="eh"><span class="lg2"><img src="peak_logo.svg" alt="">PEAK STUDIO</span><span class="no">진단번호 <b>PD-2612-014</b><br>진단일 <b>2026.12.01</b> · 발송 <b>2026.12.02</b></span></div>
-    <p class="el">진단 보고서</p><h4 class="et">판매전략 1장</h4><p class="es">설계 미팅에서 함께 다듬는 런칭 설계 요약</p>
-    <table class="esum"><tr><th>한 문장</th><td class="big2">"출근길 15분, 셔츠가 젖지 않습니다."</td></tr></table>
-    <table class="eplan">
-     <tr><th>누구에게</th><td>대중교통으로 출퇴근하는 25–39세 직장인</td></tr>
-     <tr><th>비교 대상</th><td>손선풍기, 다른 넥밴드</td></tr>
-     <tr><th>왜 이 제품</th><td>210g 무게, 직접 잰 풍량</td></tr>
-     <tr><th>가격 · 구성</th><td>1개 / 커플 2개 세트</td></tr>
-     <tr><th>볼 숫자</th><td>광고 3초 시청률 · 상세 체류 · 전환율</td></tr>
-    </table>
-    <div class="esec"><div class="en2"><i>04</i><b>런칭 일정</b><small>예시</small></div><div class="eit sch">
-     <div class="row"><div><b>D-21</b><p>촬영 · 상세페이지 제작</p></div><span></span></div>
-     <div class="row"><div><b>D-14</b><p>오픈예정 · 알림신청 광고</p></div><span></span></div>
-     <div class="row"><div><b>D-day</b><p>펀딩 오픈</p></div><span></span></div>
-     <div class="row"><div><b>D+30</b><p>스토어 전환</p></div><span></span></div>
-    </div></div>
-    <div class="esign"><span>위와 같이 진단합니다.</span><b>2026년 12월 2일 · 피크스튜디오</b></div>
-    <div class="ef"><span>PEAK STUDIO · help@peakstudio.co.kr</span><span>3 / 3</span></div></article></div>
+   
   </div>
  </div>
- <figcaption>도판 3. 메일로 도착하는 진단 보고서 (예시 · 가상 제품)</figcaption></figure><p class="chcta"><a href="#top" data-open="a">내 페이지는 어떤 상태일까? 무료 진단 →</a></p></article>
-<article class="ch" id="c4"><div class="chh"><p class="chl">착각 넷</p><h2><s>비싸 보이면 가격을 내려야 한다</s></h2><p class="cht">가격은 비교 대상이 정합니다.</p></div><div class="prose"><p>150만 원짜리 기기가 홈케어 기기 사이에선 '가장 비싼 기기'였고, 클리닉 관리 옆에선 '클리닉을 집으로 가져오는 기기'였습니다. <b>가격은 그대로, 비교 대상만 바꿨습니다.</b></p></div><figure class="fig"><div class="case2"><div class="col"><div class="lb2"><b>전</b></div><div class="row"><span>고객이 비교한 것</span><p>다른 홈케어 기기들</p></div><div class="row"><span>150만 원이 읽힌 방식</span><p class="neg">"가장 비싼 기기"</p></div></div><div class="arrow">→</div><div class="col"><div class="lb2"><b>후</b></div><div class="row"><span>고객이 비교한 것</span><p>클리닉에서 받는 관리</p></div><div class="row"><span>150만 원이 읽힌 방식</span><p class="pos">"클리닉을 집으로 가져오는 기기"</p></div></div></div>
-<div class="result"><div><b>1.04<small>억 원</small></b><span>와디즈 펀딩 모금액</span></div><div><b>483<small>명</small></b><span>서포터</span></div><div><b>10<small>일</small></b><span>기획부터 상세페이지 완성까지</span></div></div><figcaption>도판 4. 아몬드앤코 홈 스킨부스터</figcaption></figure><p class="chcta"><a href="#top" data-open="a">내 페이지는 어떤 상태일까? 무료 진단 →</a></p></article>
-<article class="ch" id="c5"><div class="chh"><p class="chl">착각 다섯</p><h2><s>잘 설득하면 산다</s></h2><p class="cht">의심이 풀리는 순서를 설계합니다.</p></div><div class="prose"><p>써마쎄라 앵콜의 첫 화면은 "광고 말고 후기를 믿으셔야 합니다"로 시작해, 만족도 4.9점, 임상 17개 항목으로 이어집니다. <b>의심하는 순서대로 증거를 놓자</b> 11.5억 원이 모였습니다.</p></div><figure class="fig"><div class="ba">
-  <article class="bac">
-   <p class="st0">지금 이런 상태라면</p>
-   <p class="now">"좋은 제품인데,<br>비싸 보인다는 말을 듣는다."</p>
-   <div class="arrow2">↓</div>
-   <p class="st1">피크와 하면</p>
-   <p class="then">비교 대상을 바꿔서,<br>같은 가격이 합리적으로<br>읽히게 합니다.</p>
-   <div class="proof">
-    <div class="th"><img src="work/w_almond.jpg" alt="아몬드앤코 홈 스킨부스터"></div>
-    <p class="pf"><b>아몬드앤코 홈 스킨부스터</b>150만 원 기기를 '홈케어 기기 중 가장 비싼 것' 대신 '클리닉을 집으로 가져오는 것'으로</p>
-    <p class="num">1.04<small>억 원</small><span>서포터 483명</span></p>
+ </div></div><p class="rnote">예시 · 가상의 제품입니다. 24시간 안에 메일로, 하루 5건.</p></div><span class="pno">8</span></div></div></section>
+<section class="pg spread " id="c4"><div class="sp2"><div class="lp"><div class="lpin"><p class="chl">착각 넷</p><h2 class="myth"><s>비싸 보이면 가격을 내려야 한다</s></h2><p class="truth">가격을 바꾸기 전에,<br>비교 대상을 바꿉니다.</p><div class="txt"><p>고객은 가격표를 그대로 보지 않습니다. 옆에 무엇이 놓였는지 보고 비싼지 싼지 정합니다.</p><p>150만 원짜리 뷰티 디바이스를 홈케어 기기 대신 클리닉 관리 옆에 놓았습니다. 가격은 한 푼도 내리지 않았습니다.</p></div><a class="mini" href="#top" data-open="a">내 페이지는? 무료 진단 →</a></div><span class="pno">9</span></div><div class="rp"><div class="rpin"><p class="rcap">근거 · 아몬드앤코 홈 스킨부스터</p><div class="fitbox"><div class="fitin" style="width:980px"><div class="case2"><div class="col"><div class="lb2"><b>전</b></div><div class="row"><span>고객이 비교한 것</span><p>다른 홈케어 기기들</p></div><div class="row"><span>150만 원이 읽힌 방식</span><p class="neg">"가장 비싼 기기"</p></div></div><div class="arrow">→</div><div class="col"><div class="lb2"><b>후</b></div><div class="row"><span>고객이 비교한 것</span><p>클리닉에서 받는 관리</p></div><div class="row"><span>150만 원이 읽힌 방식</span><p class="pos">"클리닉을 집으로 가져오는 기기"</p></div></div></div>
+<div class="result"><div><b>1.04<small>억 원</small></b><span>와디즈 펀딩 모금액</span></div><div><b>483<small>명</small></b><span>서포터</span></div><div><b>0<small>원</small></b><span>가격 인하</span></div></div></div></div></div><span class="pno">10</span></div></div></section>
+<section class="pg spread " id="c5"><div class="sp2"><div class="lp"><div class="lpin"><p class="chl">착각 다섯</p><h2 class="myth"><s>잘 설득하면 산다</s></h2><p class="truth">설득하지 않고,<br>의심이 풀리는 순서를 짭니다.</p><div class="txt"><p>써마쎄라 HIFU는 1차 펀딩에서 효과를 의심받았습니다. 그래서 앵콜 페이지는 설득 대신 순서를 바꿨습니다.</p><p>첫 화면은 "광고 말고 후기를 믿으셔야 합니다". 그다음 만족도 4.9점, 그다음 임상 17개 항목. 이 앵콜은 11.5억 원을 모았습니다.</p></div><a class="mini" href="#top" data-open="a">내 페이지는? 무료 진단 →</a></div><span class="pno">11</span></div><div class="rp"><div class="rpin"><p class="rcap">근거 · 써마쎄라 앵콜 페이지를 구간별로 읽은 결과</p><div class="fitbox"><div class="fitin" style="width:900px"><div class="scan">
+   <div class="sw" id="sw">
+    <div class="hud">ANALYZING · wadiz 317733</div>
+    <div class="sp" id="sp"><img src="case/therma_story.jpg" alt="써마쎄라 HIFU 앵콜 펀딩 상세페이지"></div>
+    <div class="sl" id="sl"><span>SCAN</span></div>
    </div>
-  </article>
-  <article class="bac">
-   <p class="st0">지금 이런 상태라면</p>
-   <p class="now">"사람은 들어오는데,<br>의심만 하고 안 산다."</p>
-   <div class="arrow2">↓</div>
-   <p class="st1">피크와 하면</p>
-   <p class="then">고객이 의심하는 순서대로,<br>증거를 먼저 놓습니다.</p>
-   <div class="proof">
-    <div class="th"><img src="work/w_thermaHifu.jpg" alt="써마쎄라 HIFU 앵콜"></div>
-    <p class="pf"><b>써마쎄라 HIFU 앵콜</b>첫 화면에 '광고 말고 후기', 그다음 만족도 4.9점, 그다음 임상 17개 항목</p>
-    <p class="num">11.5<small>억 원</small><span>서포터 2,128명 · 써마쎄라 누적 30억+</span></p>
+   <div class="lg">
+    <div class="lt"><b>분석 로그</b><span id="clock">00:00</span></div>
+    <ol id="log"></ol>
+    <div class="dist" id="dist"></div>
    </div>
-  </article>
-  <article class="bac">
-   <p class="st0">지금 이런 상태라면</p>
-   <p class="now">"해외에선 팔렸는데,<br>한국에선 처음이다."</p>
-   <div class="arrow2">↓</div>
-   <p class="st1">피크와 하면</p>
-   <p class="then">한국 고객이 고르는 기준으로<br>첫 화면을 다시 씁니다.</p>
-   <div class="proof">
-    <div class="th"><img src="work/w_ikko.jpg" alt="iKKO Mind One K Pro"></div>
-    <p class="pf"><b>iKKO Mind One K Pro</b>'글로벌 100억'이라는 증거를 앞에 두고, 한국 첫 런칭으로 소개</p>
-    <p class="num">4.8<small>억 원</small><span>서포터 2,063명</span></p>
-   </div>
-  </article>
- </div>
- <figcaption>도판 5. 내 제품의 상태에 따라 바꿔야 할 것도 다릅니다</figcaption></figure><p class="chcta"><a href="#top" data-open="a">내 페이지는 어떤 상태일까? 무료 진단 →</a></p></article>
-<article class="ch" id="c6"><div class="chh"><p class="chl">착각 여섯</p><h2><s>AI가 원본을 대신한다</s></h2><p class="cht">AI는 원본을 넘지 못합니다.</p></div><div class="prose"><blockquote><p>빨리 내놓는 것이 능사가 아니라 오래 남을 것을 내놓는 것이 경쟁력<sup class="fn"><a href="#fn3">3</a></sup></p></blockquote><p>오래 남는 것은 원본입니다. 그래서 자체 스튜디오에서 고해상도로 직접 찍고, 그 원본으로 빠르게 확장합니다. <b>기획부터 완성까지 10일.</b></p></div><figure class="fig"><div class="vs">
-  <figure><div class="ph"><img src="shoot/orig.jpg" alt="촬영 원본"></div><figcaption><b>촬영 원본</b><span>자체 스튜디오</span></figcaption></figure>
-  <figure class="ai"><div class="ph"><img src="shoot/ai.jpg" alt="AI 연출컷"></div><figcaption><b>AI 연출컷</b><span>같은 원본에서</span></figcaption></figure>
-  <div class="note"><p>원본이 좋아야<br>AI도 삽니다.</p><small>같은 원본 한 장으로 상세페이지 컷, 광고 소재, 3D 연출까지 이어집니다. 원본이 흐리면 AI는 그 흐림까지 그럴싸하게 복제합니다.</small></div>
- </div>
- <div class="how4">
-  <div><span>01</span><b>고해상도 원본</b><p>제품의 질감과 마감, 작은 글씨까지 확대해도 무너지지 않게 찍습니다.</p></div>
-  <div><span>02</span><b>제품별 조명 설계</b><p>금속, 유리, 패브릭마다 빛을 다르게 짭니다. 반사와 그림자도 설계의 일부입니다.</p></div>
-  <div><span>03</span><b>사용 장면 연출</b><p>판매전략에서 정한 '쓰는 순간'을 모델과 손, 공간으로 재현합니다.</p></div>
-  <div><span>04</span><b>원본에서 AI로 확장</b><p>같은 원본으로 AI 연출컷과 광고 변형을 만들어 제작 기간과 비용을 줄입니다.</p></div>
- </div>
- <div class="strip">
-  <figure><img src="shoot/hands.jpg" alt=""><figcaption>세팅 · 서울 마포 스튜디오</figcaption></figure>
-  <figure><img src="shoot/model.jpg" alt=""><figcaption>연출</figcaption></figure>
-  <figure><img src="shoot/boom.jpg" alt=""><figcaption>조명</figcaption></figure>
- </div>
-<div class="fig-gap"></div><div class="gantt" id="gantt">
-  <div class="gh"><span>제작 단계</span><div class="days"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div></div>
-  <div class="gr"><span><em>1일차</em>제품 정보 전달</span><div class="lane"><b style="--s:0;--e:1"></b></div></div>
-  <div class="gr"><span><em>2–3일차</em>상세페이지 기획</span><div class="lane"><b class="k" style="--s:1;--e:3"></b></div></div>
-  <div class="gr"><span><em>4–5일차</em>제품 촬영</span><div class="lane"><b class="k" style="--s:3;--e:5"></b></div></div>
-  <div class="gr"><span><em>6–7일차</em>디자인 1차 시안</span><div class="lane"><b class="k" style="--s:5;--e:7"></b></div></div>
-  <div class="gr"><span><em>8일차</em>시안 검수</span><div class="lane"><b style="--s:7;--e:8"></b></div></div>
-  <div class="gr"><span><em>9일차</em>수정 의견 반영</span><div class="lane"><b class="k" style="--s:8;--e:9"></b></div></div>
-  <div class="gr"><span><em>10일차</em>상세페이지 완성</span><div class="lane"><b class="r" style="--s:9;--e:10"></b></div></div>
- </div>
-<figcaption>도판 6. 촬영 원본에서 AI 연출컷까지, 그리고 10일 제작 일정</figcaption></figure><p class="chcta"><a href="#top" data-open="a">내 페이지는 어떤 상태일까? 무료 진단 →</a></p></article>
-<article class="ch" id="c7"><div class="chh"><p class="chl">착각 일곱</p><h2><s>데이터가 답을 준다</s></h2><p class="cht">판단은 사람이 합니다.</p></div><div class="prose"><p>비교와 점수는 프로그램이 냅니다. '그래서 무엇을 팔 것인가'는 사람이 정합니다. <b>그래서 보고서는 대표가 직접 읽고, 하루 5건만 받습니다.</b></p></div><figure class="fig"><div class="kpi solo"><div><b>2,536</b><span>분석한 상세페이지</span></div><div><b>24<small>시간</small></b><span>보고서가 도착하는 시간</span></div><div><b>5<small>건</small></b><span>하루에 받는 진단 수</span></div></div><figcaption>도판 7. 진단은 이렇게 운영됩니다</figcaption></figure><p class="chcta"><a href="#top" data-open="a">내 페이지는 어떤 상태일까? 무료 진단 →</a></p></article>
-<section class="ending" id="end"><div class="prose"><p class="chl" style="text-align:center">맺음</p><h2 class="endh">모든 것은 변한다</h2><blockquote><p>모든 것은 변한다. 그러나 아무것도 변하지 않는다.<sup class="fn"><a href="#fn4">4</a></sup></p></blockquote><p style="text-align:center">채널과 도구는 바뀌어도, 고객이 사는 이유는 변하지 않습니다.<br>피크스튜디오는 그 변하지 않는 쪽을 먼저 설계합니다.</p></div><div class="wrap"><div class="rt3">
+  </div>
+  </div></div></div><span class="pno">12</span></div></div></section>
+<section class="pg spread " id="c6"><div class="sp2"><div class="lp"><div class="lpin"><p class="chl">착각 여섯</p><h2 class="myth"><s>AI가 원본을 대신한다</s></h2><p class="truth">AI는 원본을<br>넘지 못합니다.</p><div class="txt"><p>AI 연출컷은 원본에 담긴 질감과 빛, 손에 쥔 크기만큼만 진짜처럼 보입니다. <b>빨리 내놓는 것보다 오래 남을 것을 내놓는 쪽</b>이 이깁니다.<sup class="fn"><a href="#notes">3</a></sup></p><p>그래서 원본은 자체 스튜디오에서 고해상도로 직접 찍고, AI로는 그 원본을 빠르게 확장합니다.</p></div><a class="mini" href="#top" data-open="a">내 페이지는? 무료 진단 →</a></div><span class="pno">13</span></div><div class="rp"><div class="rpin"><p class="rcap">근거 · 같은 원본에서 나온 두 장</p><div class="fitbox"><div class="fitin" style="width:760px"><div class="pair"><figure><img src="shoot/orig.jpg" alt=""><figcaption><b>촬영 원본</b> · 서울 마포 스튜디오</figcaption></figure><figure><img src="shoot/ai.jpg" alt=""><figcaption><b>AI 연출컷</b> · 같은 원본에서</figcaption></figure></div></div></div></div><span class="pno">14</span></div></div></section>
+<section class="pg ending3" id="end"><div class="endin"><p class="chl" style="text-align:center">맺음</p><blockquote class="hq">모든 것은 변한다.<br>그러나 아무것도 변하지 않는다.<sup class="fn"><a href="#notes">4</a></sup></blockquote><p class="endt">채널과 도구는 바뀌어도, 고객이 사는 이유는 변하지 않습니다.<br>피크스튜디오는 그 변하지 않는 쪽을 먼저 설계합니다.</p><div class="rt3">
   <a class="main" href="#top" data-open="a"><span class="who">상세페이지가 이미 있다면</span><span class="st">어디서 고객을 놓치는지<br>알고 싶어요</span><span class="what">링크 하나로 점수와 판매전략 요약을 받습니다. 24시간 안에 이메일로.</span><span class="btn">무료 진단 받기 <span>→</span></span></a>
   <a href="https://estimate.peakstudio.co.kr"><span class="who">만들 범위가 정해졌다면</span><span class="st">가격과 일정이<br>궁금해요</span><span class="what">촬영 컷 수와 상세페이지 길이를 고르면 1분 만에 예상 견적이 나옵니다.</span><span class="btn">1분 견적 계산 <span>→</span></span></a>
   <a href="http://pf.kakao.com/_ZrTbX/chat"><span class="who">아직 정해진 게 없다면</span><span class="st">무엇부터 해야 할지<br>묻고 싶어요</span><span class="what">제품 사진 한 장이면 충분합니다. 영업일 24시간 안에 답해 드립니다.</span><span class="btn">카카오톡 상담 <span>→</span></span></a>
  </div>
-</div></section><section class="appx" id="appendix"><div class="wrap">
- <div class="bksec" ><div class="bkh"><p class="chl">부록 1</p><h2>다른 곳과 무엇이 다른가</h2></div><div class="cmpw"><table class="cmp">
+</div></section><section class="pg appx3" id="a1"><div class="apin"><p class="chl">부록 1</p><h2 class="h2b">다른 곳과 무엇이 다른가</h2><div class="cmpw"><table class="cmp">
   <thead><tr><th></th><th class="pk">피크스튜디오</th><th>디자인 에이전시</th><th>프리랜서 · 재능마켓</th><th>AI 생성 툴</th></tr></thead>
   <tbody>
    <tr><th>시작점</th><td class="pk">판매전략<br><small>누구에게, 무엇을, 왜</small></td><td>디자인 요청서</td><td>받은 원고</td><td>프롬프트 한 줄</td></tr>
@@ -795,21 +751,13 @@ html,body{overflow-x:hidden}
    <tr><th>시작 전</th><td class="pk">무료 진단으로 먼저 확인</td><td>견적 상담</td><td>견적 상담</td><td>—</td></tr>
   </tbody></table></div>
  <p class="disc">일반적인 진행 방식을 비교한 것으로, 업체마다 다를 수 있습니다.</p>
-</div>
- <div class="bksec" id=price><div class="bkh"><p class="chl">부록 2</p><h2>진행 절차와 가격</h2></div><div class="steps2">
+</div></section><section class="pg appx3" id="a2"><div class="apin"><p class="chl">부록 2</p><h2 class="h2b">진행 절차와 가격</h2><div class="steps2">
   <div><span>STEP 1</span><b>무료 진단</b><p>상세페이지 점수와 판매전략 요약. 24시간 안에 이메일로.</p><em>무료<small>하루 5건</small></em></div>
   <div><span>STEP 2</span><b>설계 미팅</b><p>진단 결과를 30분 동안 같이 읽고, 다음에 할 일을 정합니다.</p><em>무료<small>30분 · 화상 또는 방문</small></em></div>
   <div><span>STEP 3</span><b>판매전략 설계</b><p>판매전략 1장, 첫 화면 문장, 촬영 장면까지 설계도로 드립니다.</p><em>별도 견적<small>1–2주</small></em></div>
   <div><span>STEP 4</span><b>촬영과 제작</b><p>자체 스튜디오 촬영, 상세페이지, 광고 소재까지 같은 의도로.</p><em>99만 원부터<small>VAT 별도 · 견적 계산기로 바로 확인</small></em></div>
  </div>
-</div>
- <div class="bksec" ><div class="bkh"><p class="chl">부록 3</p><h2>더 많은 작업</h2></div><div class="pgrid">
-  <figure class="wk"><div class="im"><img src="work/w_thermaFace.jpg" alt="써마쎄라 고주파 페이스튠 상세페이지"></div><figcaption><b>써마쎄라 고주파 페이스튠</b><span>뷰티</span></figcaption></figure>
-  <figure class="wk"><div class="im"><img src="work/w_badenigo.jpg" alt="바데니고 버터스틱 상세페이지"></div><figcaption><b>바데니고 버터스틱 고데기</b><span>뷰티</span></figcaption></figure>
-  <figure class="wk"><div class="im"><img src="work/w_hansamin.jpg" alt="한삼인 천작환 상세페이지"></div><figcaption><b>한삼인 천작환</b><span>푸드</span></figcaption></figure>
-  <figure class="wk"><div class="im"><img src="work/w_tempur.jpg" alt="템퍼 인솔 상세페이지"></div><figcaption><b>TEMPUR 인솔</b><span>패션·잡화</span></figcaption></figure>
-  <figure class="wk"><div class="im"><img src="work/w_como.jpg" alt="코모바이크 울트라9 상세페이지"></div></div>
- <div class="bksec" id=faq1><div class="bkh"><p class="chl">부록 4</p><h2>자주 묻는 질문</h2></div><div class="fq1"><div class="qa">
+</div></section><section class="pg appx3 last" id="a3"><div class="apin"><p class="chl">부록 3</p><h2 class="h2b">자주 묻는 질문</h2><div class="fq1"><div class="qa">
   <details open><summary>무료 진단은 정말 무료인가요?</summary><p>네. 링크 하나로 점수표와 판매전략 요약이 담긴 보고서를 24시간 안에 메일로 보내드립니다. 대표가 직접 보기 때문에 하루 5건까지만 받습니다. 진단을 받았다고 계약할 필요는 없습니다.</p></details>
   <details><summary>제작 기간은 얼마나 걸리나요?</summary><p>기본 상세페이지는 기획부터 완성까지 10일입니다. 촬영 컷 수나 범위가 늘어나면 일정도 늘어나며, 정확한 일정은 상담에서 확정합니다.</p></details>
   <details><summary>견적은 어떻게 정해지나요?</summary><p>서비스 항목 조합에 따라 정해집니다. <a href="https://estimate.peakstudio.co.kr">견적 계산기</a>에서 1분 안에 예상 금액을 볼 수 있고, 견적 유효기간은 2주입니다.</p></details>
@@ -818,9 +766,8 @@ html,body{overflow-x:hidden}
   <details><summary>결과물 저작권은 누구에게 있나요?</summary><p>납품한 결과물의 저작권은 모두 고객사에 있습니다. 원본 파일도 함께 넘겨드립니다.</p></details>
   <details><summary>와디즈 말고 자사몰이나 스마트스토어도 되나요?</summary><p>네. 자사몰, 쿠팡, 네이버 스마트스토어 등 커머스 채널용 상세페이지와 광고 소재도 만듭니다.</p></details>
   <details><summary>진단에 쓰는 다른 브랜드 페이지는 공개되나요?</summary><p>아니요. 다른 브랜드의 페이지는 숫자와 구조로만 비교에 쓰고, 이미지나 문구는 공개하지 않습니다.</p></details>
- </div></div></div>
- <ol class="notes2" id="notes"><li id="fn1">김난도 외, 『트렌드 코리아 2026』, 미래의창, 「왜 근본으로 돌아가는가」.</li><li id="fn2">같은 책, 「고속 vs 저속 라이프」, 39쪽.</li><li id="fn3">같은 책, 39쪽.</li><li id="fn4">같은 책, 「무엇을 바꾸되, 무엇을 지킬 것인가」. 에르메스 5대 회장 장 루이 뒤마의 구호.</li></ol>
-</div></section><footer class="ft"><div class="wrap ftg"><div>피크스튜디오 · 대표 정재욱 · 사업자등록번호 562-09-03454<br>서울시 마포구 월드컵북로6길 92, 3층 · help@peakstudio.co.kr</div><div><a href="/privacy">개인정보처리방침</a> · 와디즈 공식 파트너<br>© 2026 peak studio</div></div></footer><script>
+ </div></div>
+<ol class="notes3" id="notes"><li>김난도 외, 『트렌드 코리아 2026』, 미래의창, 「왜 근본으로 돌아가는가」.</li><li>같은 책, 「무엇을 바꾸되, 무엇을 지킬 것인가」.</li><li>같은 책, 「고속 vs 저속 라이프」, 39쪽.</li><li>같은 책. 에르메스 5대 회장 장 루이 뒤마의 구호.</li></ol></div><footer class="ft"><div class="wrap ftg"><div>피크스튜디오 · 대표 정재욱 · 사업자등록번호 562-09-03454<br>서울시 마포구 월드컵북로6길 92, 3층 · help@peakstudio.co.kr</div><div><a href="/privacy">개인정보처리방침</a> · 와디즈 공식 파트너<br>© 2026 peak studio</div></div></footer></section><script>
 function gsend(){ const q=document.getElementById('gq'); const v=q.value.trim(); if(!v){q.focus();return;} const body='진단받을 상세페이지 또는 제품:\n'+v+'\n\n결과를 받을 이메일 주소가 이 메일의 보낸 사람과 다르면 적어 주세요.'; location.href='mailto:help@peakstudio.co.kr?subject='+encodeURIComponent('[무료 진단 신청] '+v.slice(0,40))+'&body='+encodeURIComponent(body); document.getElementById('gdone').hidden=false; }
 const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWidth<600?'상세페이지 링크나 제품 설명':'상세페이지 링크를 붙여 넣거나, 제품을 한 줄로 설명해 주세요';}; setPh(); addEventListener('resize',setPh); gq.addEventListener('input',()=>{gq.style.height='auto'; gq.style.height=Math.min(gq.scrollHeight,160)+'px';}); gq.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();gsend();} });
 // counters + logo spread
@@ -845,9 +792,9 @@ const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWid
 })();
 // flow stepper
 (()=>{const fs=[...document.querySelectorAll('#flow .f')], bar=document.getElementById('fbar'); let k=0;
- const go=i=>{k=i; fs.forEach((f,j)=>f.classList.toggle('on',j===i)); bar.style.width=((i+1)/fs.length*100)+'%';};
+ const go=i=>{k=i; fs.forEach((f,j)=>f.classList.toggle('on',j===i)); bar&&(bar.style.width=((i+1)/fs.length*100)+'%');};
  fs.forEach((f,j)=>f.addEventListener('mouseenter',()=>go(j)));
- go(0); setInterval(()=>go((k+1)%fs.length),3200);})();
+ if(fs.length){go(0); setInterval(()=>go((k+1)%fs.length),3200);}})();
 // route chooser
 document.querySelectorAll('[data-route] .opt').forEach(b=>b.addEventListener('click',()=>{
  const r=b.closest('[data-route]'); r.querySelectorAll('.opt,.panel').forEach(e=>e.classList.toggle('on',e.dataset.k===b.dataset.k));
@@ -895,8 +842,18 @@ else requestAnimationFrame(frame);
 window.__seek=function(t){ start=performance.now()-t*1000; };
 </script>
 <script>
-(()=>{const b=document.createElement('div'); b.className='pbar'; document.body.appendChild(b);
- const k=document.createElement('a'); k.className='stk'; k.href='#top'; k.textContent='무료 진단 받기'; k.addEventListener('click',e=>{e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>document.getElementById('gq').focus(),600);}); document.body.appendChild(k);
- const on=()=>{const h=document.documentElement; const p=scrollY/(h.scrollHeight-innerHeight); b.style.width=(p*100)+'%'; k.classList.toggle('on', scrollY>innerHeight*0.9 && scrollY < h.scrollHeight-innerHeight*1.6);}; addEventListener('scroll',on,{passive:true}); on();})();
+(()=>{ // fit figures to the right page
+ const fit=()=>{ if(innerWidth<=900) return; document.querySelectorAll('.fitbox').forEach(b=>{ const i=b.firstElementChild; i.style.transform='none'; const bw=b.clientWidth, bh=b.clientHeight; const iw=i.offsetWidth, ih=i.offsetHeight; const sc=Math.min(bw/iw, bh/ih, 1); i.style.transform=`translateX(-50%) scale(${sc})`; }); };
+ addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(()=>setTimeout(fit,50)); setTimeout(fit,600); setTimeout(fit,2000);
+ // page in/out + indicator
+ const pgs=[...document.querySelectorAll('.pg')]; const ind=document.createElement('nav'); ind.className='pind'; pgs.forEach(p=>{const a=document.createElement('a'); a.href='#'+p.id; ind.appendChild(a);}); document.body.appendChild(ind);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ const i=pgs.indexOf(e.target); if(e.isIntersecting){ e.target.classList.add('in'); ind.children[i]&&[...ind.children].forEach((a,j)=>a.classList.toggle('on',j===i)); } else e.target.classList.remove('in'); }),{threshold:.55});
+ pgs.forEach(p=>io.observe(p)); pgs[0].classList.add('in');
+ // keyboard page turn
+ addEventListener('keydown',e=>{ if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return; const cur=pgs.findIndex(p=>p.classList.contains('in')); if(e.key==='ArrowDown'||e.key==='PageDown'){ e.preventDefault(); pgs[Math.min(cur+1,pgs.length-1)].scrollIntoView({behavior:'smooth'}); } if(e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); pgs[Math.max(cur-1,0)].scrollIntoView({behavior:'smooth'}); } });
+ // sticky cta
+ const k=document.createElement('a'); k.className='stk'; k.href='#top'; k.textContent='무료 진단 받기'; k.addEventListener('click',e=>{e.preventDefault(); document.getElementById('top').scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('gq').focus(),700);}); document.body.appendChild(k);
+ addEventListener('scroll',()=>{ k.classList.toggle('on', scrollY>innerHeight*0.8); },{passive:true});
+})();
 </script>
 </body></html>
