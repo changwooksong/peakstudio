@@ -705,6 +705,23 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
 .ok-st div{display:grid;gap:1px}.ok-st div b{font-size:13px;font-weight:700;color:var(--ink)}.ok-st div span{font-size:13.5px;color:#555;line-height:1.5}
 .ok-st em{font-style:normal;font-weight:600;color:var(--ink)}
 .ok-f{margin-top:6px;font-size:13px;color:var(--soft)}.ok-f a{color:#555;text-decoration:underline}
+.g-tease{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;display:flex;align-items:baseline;gap:12px;white-space:nowrap;font-size:14px}
+.gt-l{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.03em}
+.gt-m{font-family:'Noto Serif KR',serif;font-size:18px;color:#777}
+.gt-m span{background:linear-gradient(var(--red),var(--red)) 0 58%/0% 2px no-repeat;transition:background-size .7s cubic-bezier(.6,0,.2,1),opacity .35s}
+.gt-m span.strike{background-size:100% 2px}
+.gt-m span.fade{opacity:0}
+.gt-a{font-size:12.5px;color:var(--soft)}
+.g-tease:hover .gt-a{color:var(--ink)}
+.g-hero.asking .g-tease,.g-hero.done .g-tease{display:none}
+.g-ok a.ok-next{justify-self:stretch;margin-top:12px;color:inherit}
+.g-ok .ok-next,.g-ok .ok-next *{text-decoration:none!important}
+.ok-next{margin-top:12px;display:grid;gap:3px;padding:14px 16px;border-radius:12px;background:#f6f6f6;text-decoration:none}
+.ok-next span{font-size:12px;font-weight:600;color:var(--red)}
+.ok-next b{font-family:'Noto Serif KR',serif;font-weight:500;font-size:16px;color:var(--ink)}
+.ok-next em{font-style:normal;font-size:13px;color:#555}
+.ok-next:hover{background:#efefef}.ok-next:hover em{color:var(--ink)}
+@media(max-width:700px){.g-tease{bottom:84px;flex-wrap:wrap;justify-content:center;gap:4px 10px;width:92%;white-space:normal;text-align:center}.gt-m{font-size:16px}.gt-a{display:none}}
 .rprog{position:fixed;left:0;top:0;height:2px;background:var(--red);z-index:70;width:0;transition:width .3s}
 .stk{position:fixed;right:22px;bottom:22px;z-index:65;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
 .stk.on{opacity:1;transform:none;pointer-events:auto}
@@ -756,7 +773,8 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
  </div>
  <div class="g-ok" id="gdone" hidden><b>신청이 접수됐습니다.</b>
   <ol class="ok-st"><li class="on"><i>1</i><div><b>지금</b><span><em id="gdmail"></em>로 접수 확인 메일을 보냈어요</span></div></li><li><i>2</i><div><b>24시간 안에</b><span>대표가 직접 읽고 진단 보고서(PDF)를 보내드려요</span></div></li><li><i>3</i><div><b>원하시면</b><span>보고서를 같이 읽는 30분 설계 미팅 (무료)</span></div></li></ol>
-  <p class="ok-f">급하신가요? <a href="http://pf.kakao.com/_ZrTbX/chat" target="_blank" rel="noopener">카카오톡으로 바로 상담</a> · <a href="#" id="gagain">다른 페이지도 진단받기</a></p></div>
+  <p class="ok-f">급하신가요? <a href="http://pf.kakao.com/_ZrTbX/chat" target="_blank" rel="noopener">카카오톡으로 바로 상담</a> · <a href="#" id="gagain">다른 페이지도 진단받기</a></p>
+  <a class="ok-next" href="#c1"><span>보고서를 기다리는 동안</span><b>대부분의 상세페이지가 빠지는 네 가지 착각 · 3분</b><em>내 페이지는 몇 개에 해당할까요? →</em></a></div>
  <div class="g-chips">
   <button type="button" class="chip on" onclick="document.getElementById('gq').focus()">무료 진단</button>
   <a class="chip" href="https://estimate.peakstudio.co.kr">견적 문의</a>
@@ -765,8 +783,15 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
  <a class="g-peek" href="#c2e"><span class="pk-th" id="pkth"></span><span class="pk-tx"><b>이런 진단 보고서가 옵니다</b><small>100점 점수표 · 같은 카테고리 상세페이지 2,536개와 비교 · 판매전략 1장 · 하루 5건</small></span><span class="pk-ar">예시 보기 →</span></a>
  
 </div>
-<div class="g-proof"><p class="gp-t">피크가 만든 와디즈 프로젝트 34개 · 모금액 <b>4,482,563,920원</b><small>2026.12.02 기준</small><a href="#about">넘겨 보기 ↓</a></p><div class="g-mq" aria-hidden="true"><div class="g-mqt"><img src="logos/l00.png" alt="wadiz"><img src="logos/l01.png" alt="농협홍삼 한삼인"><img src="logos/l02.png" alt="PASECO"><img src="logos/l03.png" alt="부자"><img src="logos/l04.png" alt="paldo"><img src="logos/l05.png" alt="YOUNG TOYS"><img src="logos/l06.png" alt="TEMPUR"><img src="logos/l07.png" alt="NEMO"><img src="logos/l08.png" alt="FINEDRIVE"><img src="logos/l09.png" alt="Britz"><img src="logos/l10.png" alt="THERMATHERA"><img src="logos/l11.png" alt="MOVON"><img src="logos/l12.png" alt="dualit"><img src="logos/l13.png" alt="우리메카트로닉스"><img src="logos/l14.png" alt="Camp365"><img src="logos/l15.png" alt="HUGO"><img src="logos/l16.png" alt="Korea Mobility"><img src="logos/l17.png" alt="iKKO"><img src="logos/l18.png" alt="bulbee"><img src="logos/l19.png" alt="MIRACLE HEALTH CARE"><img src="logos/l20.png" alt="alka-9"><img src="logos/l21.png" alt="MOGEN"><img src="logos/l22.png" alt="NEXPA"><img src="logos/l23.png" alt="TANDA"><img src="logos/l00.png" alt="wadiz"><img src="logos/l01.png" alt="농협홍삼 한삼인"><img src="logos/l02.png" alt="PASECO"><img src="logos/l03.png" alt="부자"><img src="logos/l04.png" alt="paldo"><img src="logos/l05.png" alt="YOUNG TOYS"><img src="logos/l06.png" alt="TEMPUR"><img src="logos/l07.png" alt="NEMO"><img src="logos/l08.png" alt="FINEDRIVE"><img src="logos/l09.png" alt="Britz"><img src="logos/l10.png" alt="THERMATHERA"><img src="logos/l11.png" alt="MOVON"><img src="logos/l12.png" alt="dualit"><img src="logos/l13.png" alt="우리메카트로닉스"><img src="logos/l14.png" alt="Camp365"><img src="logos/l15.png" alt="HUGO"><img src="logos/l16.png" alt="Korea Mobility"><img src="logos/l17.png" alt="iKKO"><img src="logos/l18.png" alt="bulbee"><img src="logos/l19.png" alt="MIRACLE HEALTH CARE"><img src="logos/l20.png" alt="alka-9"><img src="logos/l21.png" alt="MOGEN"><img src="logos/l22.png" alt="NEXPA"><img src="logos/l23.png" alt="TANDA"></div></div></div>
+<a class="g-tease" href="#c1"><span class="gt-l" id="gtl">많이 하는 착각 하나</span><span class="gt-m"><span id="gtm">그럴싸하면 팔린다</span></span><span class="gt-a">넘겨서 이유 보기 ↓</span></a>
+<div class="g-proof"><p class="gp-t">피크가 만든 와디즈 프로젝트 34개 · 모금액 <b>4,482,563,920원</b><small>2026.12.02 기준</small></p><div class="g-mq" aria-hidden="true"><div class="g-mqt"><img src="logos/l00.png" alt="wadiz"><img src="logos/l01.png" alt="농협홍삼 한삼인"><img src="logos/l02.png" alt="PASECO"><img src="logos/l03.png" alt="부자"><img src="logos/l04.png" alt="paldo"><img src="logos/l05.png" alt="YOUNG TOYS"><img src="logos/l06.png" alt="TEMPUR"><img src="logos/l07.png" alt="NEMO"><img src="logos/l08.png" alt="FINEDRIVE"><img src="logos/l09.png" alt="Britz"><img src="logos/l10.png" alt="THERMATHERA"><img src="logos/l11.png" alt="MOVON"><img src="logos/l12.png" alt="dualit"><img src="logos/l13.png" alt="우리메카트로닉스"><img src="logos/l14.png" alt="Camp365"><img src="logos/l15.png" alt="HUGO"><img src="logos/l16.png" alt="Korea Mobility"><img src="logos/l17.png" alt="iKKO"><img src="logos/l18.png" alt="bulbee"><img src="logos/l19.png" alt="MIRACLE HEALTH CARE"><img src="logos/l20.png" alt="alka-9"><img src="logos/l21.png" alt="MOGEN"><img src="logos/l22.png" alt="NEXPA"><img src="logos/l23.png" alt="TANDA"><img src="logos/l00.png" alt="wadiz"><img src="logos/l01.png" alt="농협홍삼 한삼인"><img src="logos/l02.png" alt="PASECO"><img src="logos/l03.png" alt="부자"><img src="logos/l04.png" alt="paldo"><img src="logos/l05.png" alt="YOUNG TOYS"><img src="logos/l06.png" alt="TEMPUR"><img src="logos/l07.png" alt="NEMO"><img src="logos/l08.png" alt="FINEDRIVE"><img src="logos/l09.png" alt="Britz"><img src="logos/l10.png" alt="THERMATHERA"><img src="logos/l11.png" alt="MOVON"><img src="logos/l12.png" alt="dualit"><img src="logos/l13.png" alt="우리메카트로닉스"><img src="logos/l14.png" alt="Camp365"><img src="logos/l15.png" alt="HUGO"><img src="logos/l16.png" alt="Korea Mobility"><img src="logos/l17.png" alt="iKKO"><img src="logos/l18.png" alt="bulbee"><img src="logos/l19.png" alt="MIRACLE HEALTH CARE"><img src="logos/l20.png" alt="alka-9"><img src="logos/l21.png" alt="MOGEN"><img src="logos/l22.png" alt="NEXPA"><img src="logos/l23.png" alt="TANDA"></div></div></div>
 </section><script>
+(()=>{ const L=['많이 하는 착각 하나','많이 하는 착각 둘','많이 하는 착각 셋','많이 하는 착각 넷'], M=['그럴싸하면 팔린다','스펙을 다 보여주면 산다','비싸 보이면 가격을 내려야 한다','잘 설득하면 산다'];
+ const l=document.getElementById('gtl'), m=document.getElementById('gtm'), a=l&&l.closest('a'); if(!m) return; let i=0;
+ const cycle=()=>{ m.classList.remove('strike'); setTimeout(()=>m.classList.add('strike'),900); };
+ cycle(); setInterval(()=>{ m.classList.add('fade'); setTimeout(()=>{ i=(i+1)%M.length; l.textContent=L[i]; m.textContent=M[i]; a.setAttribute('href','#c'+(i+1)); m.classList.remove('strike','fade'); setTimeout(()=>m.classList.add('strike'),700); },380); },3600);
+})();
+</script><script>
 (()=>{ // 광고 소재별 첫 화면 문구 (utm_content 또는 m)
  const p=new URLSearchParams(location.search); const k=(p.get('m')||p.get('utm_content')||'').toLowerCase();
  const V={
@@ -913,7 +938,7 @@ document.querySelectorAll('#gex [data-ex]').forEach(b=>b.addEventListener('click
 document.getElementById('ggo').addEventListener('click',gsubmit);
 ['gemail','gphone'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();gsubmit();} }));
 document.getElementById('gagain').addEventListener('click',e=>{ e.preventDefault(); const q=document.getElementById('gq'); q.value=''; q.style.height='auto'; document.getElementById('gdone').hidden=true; document.getElementById('top').classList.remove('done'); document.getElementById('gbox').classList.remove('sent'); q.focus(); });
-const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWidth<600?'상세페이지 링크나 제품명':'상세페이지 링크나 제품명을 적어 주세요';}; setPh(); addEventListener('resize',setPh); gq.addEventListener('input',()=>{gq.style.height='auto'; gq.style.height=Math.min(gq.scrollHeight,160)+'px';}); gq.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();gsend();} });
+const gq=document.getElementById('gq'); const setPh=()=>{gq.placeholder=innerWidth<600?'링크나 제품명':'상세페이지 링크나 제품명을 적어 주세요';}; setPh(); addEventListener('resize',setPh); gq.addEventListener('input',()=>{gq.style.height='auto'; gq.style.height=Math.min(gq.scrollHeight,160)+'px';}); gq.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();gsend();} });
 // counters + logo spread
 (()=>{ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target);
   if(e.target.id==='kpi'){ e.target.querySelectorAll('.cnt').forEach(c=>{ const to=+c.dataset.to, t0=performance.now(), D=1800; const tick=n=>{ const p=Math.min((n-t0)/D,1); c.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }); }
