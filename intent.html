@@ -611,6 +611,28 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
 .side li a:hover{color:var(--ink)}
 @media(max-width:1179px){.side{display:none}}
 @media(min-width:1180px){.pg.evp>.pin,#work>.pin,#a1>.pin,#a2>.pin{width:min(940px,calc(100% - 540px))!important}}
+/* numbers: Pretendard */
+.kpi2 b,.feat3 b,.result b,.kpi b,.num,.total .n,.dtot b,.srow .v,.pno{font-family:Pretendard,sans-serif!important;font-weight:300!important;letter-spacing:-.04em;font-feature-settings:'tnum' 1}
+.kpi2 b{font-size:clamp(40px,4.4vw,54px)!important}
+.kpi2 b small,.feat3 b small,.result b small{font-family:Pretendard;font-weight:500;letter-spacing:0;margin-left:3px}
+.feat3 b{font-size:34px!important}
+.result b{font-size:46px!important}
+/* floating actions */
+.fab{position:fixed;right:24px;bottom:24px;z-index:68;display:flex;gap:8px;opacity:0;transform:translateY(12px);transition:.35s;pointer-events:none}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.14);white-space:nowrap}
+.fab .f1{background:var(--ink);color:#fff}
+.fab .f2{background:#fff;color:var(--ink);border:1px solid var(--hair)}
+.fab .f2 i{width:18px;height:18px;border-radius:50%;background:#FEE500;display:inline-grid;place-items:center}
+.fab .f2 i svg{width:11px;height:11px}
+.stk{display:none!important}
+@media(max-width:700px){
+ .fab{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom))}
+ .fab a{flex:1;justify-content:center;height:48px;padding:0 10px;font-size:14px}
+ .pg>.pin{bottom:96px!important}
+ .pfoot{bottom:74px}
+ .result b{font-size:34px!important}
+}
 .rprog{position:fixed;left:0;top:0;height:2px;background:var(--red);z-index:70;width:0;transition:width .3s}
 .stk{position:fixed;right:22px;bottom:22px;z-index:65;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:13px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
 .stk.on{opacity:1;transform:none;pointer-events:auto}
@@ -638,7 +660,7 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
 </header><nav class="side" id="side"><p class="sdt">의도에 관하여</p><ol>
 <li data-s="about"><a href="#about">피크스튜디오는</a></li><li data-s="pref"><a href="#pref">서문</a></li><li data-s="rec"><a href="#rec">기록</a></li>
 <li class="cc" data-s="c1"><a href="#c1"><span>착각 하나</span><s>그럴싸하면 팔린다</s></a></li><li class="cc" data-s="c2"><a href="#c2"><span>착각 둘</span><s>스펙을 다 보여주면 산다</s></a></li><li class="cc" data-s="c3"><a href="#c3"><span>착각 셋</span><s>비싸 보이면 가격을 내려야 한다</s></a></li><li class="cc" data-s="c4"><a href="#c4"><span>착각 넷</span><s>잘 설득하면 산다</s></a></li>
-<li data-s="end"><a href="#end">맺음</a></li><li data-s="start"><a href="#start">시작하기</a></li><li data-s="a1"><a href="#a1">부록</a></li></ol></nav><main class="stack"><section class="pg g-hero" id="top"><div class="g-in">
+<li data-s="end"><a href="#end">맺음</a></li><li data-s="start"><a href="#start">시작하기</a></li><li data-s="a1"><a href="#a1">부록</a></li></ol></nav><div class="fab" id="fab"><a class="f1" href="#top" id="fab1">무료 진단 받기</a><a class="f2" href="http://pf.kakao.com/_ZrTbX/chat" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i>카카오톡 상담</a></div><main class="stack"><section class="pg g-hero" id="top"><div class="g-in">
  <p class="g-eye">의도를 설계하는 브랜드 에이전시, 피크스튜디오</p>
  <h1>모든 페이지에는<br class="mb"> 의도가 있어야 합니다.</h1>
  <form class="g-box" id="gbox" onsubmit="event.preventDefault();gsend()">
@@ -859,6 +881,8 @@ window.__seek=function(t){ start=performance.now()-t*1000; };
  const side=document.getElementById('side'); const sli=[...side.querySelectorAll('li')]; const keyOf=id=>({work:'rec',logos:'rec',a2:'a1',a3:'a1'}[id]||id.replace(/e$/,''));
  const sideUpd=()=>{ const h=pgs[0].offsetHeight; const ci=Math.min(Math.round(scrollY/h),n-1); const key=keyOf(pgs[ci].id); side.classList.toggle('on',ci>0); let hit=false; sli.forEach(li=>{ const on=li.dataset.s===key; li.classList.toggle('cur',on); if(on) hit=true; li.classList.toggle('done',!hit); }); if(!hit) sli.forEach(li=>li.classList.remove('done')); };
  addEventListener('scroll',()=>requestAnimationFrame(sideUpd),{passive:true}); sideUpd();
+ const fab=document.getElementById('fab'); document.getElementById('fab1').addEventListener('click',e=>{e.preventDefault(); e.stopImmediatePropagation(); scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>document.getElementById('gq').focus(),800);});
+ addEventListener('scroll',()=>fab.classList.toggle('on',scrollY>innerHeight*.5),{passive:true});
  // one gesture = one page (mouse wheel & trackpad)
  let lock=false, lastW=0;
  addEventListener('wheel',e=>{ if(e.ctrlKey) return; const h=pgs[0].offsetHeight, y=scrollY, last=(n-1)*h;
