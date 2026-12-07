@@ -811,9 +811,6 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
 #gstage button{height:32px;padding:0 12px;border-radius:999px;border:1px solid #dfe1e5;background:#fff;font-size:13px;color:#444}
 #gstage button:hover{border-color:#999}
 #gstage button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.gs-st{align-items:flex-start}.gs-st>span{width:100%}
-.gs-memo{display:block;width:100%;margin-top:10px;padding:10px 12px;border:1px solid #dfe1e5;border-radius:10px;font:inherit;font-size:13.5px;line-height:1.5;resize:vertical;min-height:64px;box-sizing:border-box}
-.gs-memo:focus{outline:none;border-color:var(--ink)}
 .g-hero.done .g-ex,.g-hero.done .g-chips,.g-hero.done .g-peek,.g-hero.done .g-sub{display:none}
 .ok-st{list-style:none;margin:6px 0 2px;display:grid;gap:10px}
 .ok-st li{display:flex;gap:12px;align-items:flex-start}
@@ -858,7 +855,7 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
  .three li{grid-template-columns:70px 1fr}
  .stk{right:14px;bottom:54px;padding:11px 16px;font-size:13px}
 }
-</style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1551908136673130');fbq('track','PageView');</script>
+</style><script>if(!/(^|\.)peakstudio\.co\.kr$/.test(location.hostname)){window.fbq=function(){};}else{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1551908136673130');fbq('track','PageView');}</script>
 <style>
 @media(max-width:700px){
  html.snapon{scroll-snap-type:none}
@@ -971,8 +968,7 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
   <p class="gs-t">진단 보고서를 받을 이메일만 알려 주세요</p>
   <p class="gs-n" id="gnote" hidden>페이지는 피크가 찾아서 진단합니다. 후보가 여러 개면 메일로 먼저 여쭤볼게요.</p>
   <div class="gs-row"><input id="gemail" type="email" autocomplete="email" inputmode="email" placeholder="이메일 주소" aria-label="이메일 주소"><input id="gphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="연락처 (선택)" aria-label="연락처 (선택)"></div>
-  <div class="gs-st"><span>가장 아쉬운 점은요? <em>(여러 개 선택 가능)</em></span><div id="gstage"><button type="button">들어오는데 구매로 안 이어져요</button><button type="button">광고비 대비 매출이 낮아요</button><button type="button">경쟁 제품보다 약해 보여요</button><button type="button">비싸 보인다는 반응이 있어요</button><button type="button">후기·리뷰가 잘 안 쌓여요</button><button type="button">리뉴얼을 계획 중이에요</button><button type="button">새 제품 런칭을 준비 중이에요</button><button type="button">점수만 궁금해요</button></div></div>
-  <textarea id="gmemo" class="gs-memo" maxlength="1000" rows="3" placeholder="더 알려주실 내용이 있으면 적어 주세요 (선택)&#10;예) 월 매출 규모, 광고 중인 채널, 리뉴얼 시기, 특히 봐 줬으면 하는 부분" aria-label="더 알려주실 내용 (선택)"></textarea>
+  <div class="gs-st"><span>지금 어떤 상황인가요? <em>(선택)</em></span><div id="gstage"><button type="button">런칭 준비 중</button><button type="button">판매 중</button><button type="button">판매 중인데 아쉬워요</button></div></div>
   <label class="gs-c"><input type="checkbox" id="gconsent"><span>진단 보고서 발송을 위한 개인정보(이메일, 연락처) 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">자세히</a></span></label>
   <input type="text" id="gweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="gs-hp">
   <button type="button" class="gs-go" id="ggo">무료 진단 신청</button>
@@ -1147,7 +1143,7 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
   <details><summary>와디즈 말고 자사몰이나 스마트스토어도 되나요?</summary><p>네. 자사몰, 쿠팡, 네이버 스마트스토어 등 커머스 채널용 상세페이지와 광고 소재도 만듭니다.</p></details>
   <details><summary>진단에 쓰는 다른 브랜드 페이지는 공개되나요?</summary><p>아니요. 다른 브랜드의 페이지는 숫자와 구조로만 비교에 쓰고, 이미지나 문구는 공개하지 않습니다.</p></details>
  </div></div><ol class="notes3" id="notes"><li>김난도 외, 『트렌드 코리아 2026』, 미래의창, 「왜 근본으로 돌아가는가」.</li><li>같은 책. 에르메스 5대 회장 장 루이 뒤마의 구호.</li></ol></div></div><footer class="ft"><div class="wrap ftg"><div>피크스튜디오 · 대표 정재욱 · 사업자등록번호 562-09-03454<br>서울시 마포구 월드컵북로6길 92, 3층 · help@peakstudio.co.kr</div><div><a href="/privacy">개인정보처리방침</a> · 와디즈 공식 파트너<br>© 2026 peak studio</div></div></footer></section></main><script>
-let gStage=''; document.addEventListener('DOMContentLoaded',()=>{ const w=document.getElementById('gstage'); w&&w.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ b.classList.toggle('on'); gStage=[...w.querySelectorAll('button.on')].map(x=>x.textContent).join(' · '); })); });
+let gStage=''; document.addEventListener('DOMContentLoaded',()=>{ const w=document.getElementById('gstage'); w&&w.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ const on=!b.classList.contains('on'); w.querySelectorAll('button').forEach(x=>x.classList.remove('on')); if(on){b.classList.add('on'); gStage=b.textContent;} else gStage=''; })); });
 const DIAG_API='https://estimate.peakstudio.co.kr/api/diagnosis';
 const pev=(n,p)=>{ try{ window.fbq&&fbq('trackCustom',n,p||{}); }catch(_){} }; const pevOnce=(()=>{const d={}; return (n,p)=>{ if(d[n]) return; d[n]=1; pev(n,p); };})();
 function gsend(){ const q=document.getElementById('gq'); const v=q.value.trim(); if(!v){q.focus();return;} document.getElementById('gnote').hidden=/https?:\/\/|www\.|\.(com|kr|io|net|co)\b/i.test(v); const st=document.getElementById('gstep'); pevOnce('diag_step2'); st.hidden=false; requestAnimationFrame(()=>st.classList.add('on')); document.getElementById('top').classList.add('asking'); setTimeout(()=>document.getElementById('gemail').focus({preventScroll:true}),60); }
@@ -1161,7 +1157,7 @@ async function gsubmit(){
  if(!cs.checked){ cs.focus(); return fail('개인정보 수집·이용에 동의해 주세요. 보고서 발송에만 씁니다.'); }
  go.disabled=true; go.textContent='보내는 중…';
  try{
-  const r=await fetch(DIAG_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({target,email,phone:ph.value.trim(),stage:gStage,note:(document.getElementById('gmemo')||{value:''}).value.trim(),consent:true,website:document.getElementById('gweb').value,page:location.href,utm:location.search})});
+  const r=await fetch(DIAG_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({target,email,phone:ph.value.trim(),stage:gStage,consent:true,website:document.getElementById('gweb').value,page:location.href,utm:location.search})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.success) throw new Error(j.error||('HTTP '+r.status));
   document.getElementById('gdmail').textContent=email;
