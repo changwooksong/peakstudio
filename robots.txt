@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /index_legacy.html
+
+Sitemap: https://www.peakstudio.co.kr/sitemap.xml
