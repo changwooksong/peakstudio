@@ -1011,7 +1011,7 @@ header{position:fixed!important;left:0;right:0;top:0;z-index:60}
   <div class="gs-row"><input id="gemail" type="email" autocomplete="email" inputmode="email" placeholder="이메일 주소" aria-label="이메일 주소"><input id="gphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="연락처 (선택)" aria-label="연락처 (선택)"></div>
   <div class="gs-st"><span>지금 어떤 상황인가요? <em>(선택)</em></span><div id="gstage"><button type="button">런칭 준비 중</button><button type="button">판매 중</button><button type="button">판매 중인데 아쉬워요</button></div></div>
   <label class="gs-c"><input type="checkbox" id="gconsent"><span>진단 보고서 발송을 위한 개인정보(이메일, 연락처) 수집·이용에 동의합니다. <a href="/privacy" target="_blank" rel="noopener">자세히</a></span></label>
-  <input type="text" id="gweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="gs-hp">
+  <input type="text" id="gweb" name="peak_trap_x" tabindex="-1" autocomplete="new-password" aria-hidden="true" class="gs-hp" value="">
   <button type="button" class="gs-go" id="ggo">무료 진단 신청</button>
   <p class="gs-err" id="gerr" hidden></p>
  </div>
@@ -1209,7 +1209,7 @@ async function gsubmit(){
  try{
   const r=await fetch(DIAG_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({target,email,phone:ph.value.trim(),stage:gStage,consent:true,website:document.getElementById('gweb').value,page:location.href,utm:location.search})});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.success) throw new Error(j.error||('HTTP '+r.status));
+  if(!r.ok||!j.success||!(j.docId||(j.mail&&j.mail!=='none'))) throw new Error(j.error||('HTTP '+r.status));
   document.getElementById('gdmail').textContent=email;
   document.getElementById('gstep').hidden=true; document.getElementById('top').classList.remove('asking'); document.getElementById('top').classList.add('done'); document.getElementById('gbox').classList.add('sent'); document.getElementById('gdone').hidden=false;
   try{ window.fbq&&fbq('track','Lead',{content_name:'free_diagnosis'}); }catch(_){}
@@ -1370,7 +1370,7 @@ window.__seek=function(t){ start=performance.now()-t*1000; };
   if(!cs.checked){ cs.focus(); return say('이메일 수집·이용에 동의해 주세요. 진단 링크 발송에만 씁니다.',true); }
   go.disabled=true; go.textContent='보내는 중…';
   try{ const r=await fetch(DIAG_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'send_link_later',email,consent:true,website:$('gweb').value,page:location.href,utm:location.search})});
-   const j=await r.json().catch(()=>({})); if(!r.ok||!j.success) throw new Error(j.error||('HTTP '+r.status));
+   const j=await r.json().catch(()=>({})); if(!r.ok||!j.success||!(j.docId||(j.mail&&j.mail!=='none'))) throw new Error(j.error||('HTTP '+r.status));
    pev('diag_mail_later'); say('<b>'+email.replace(/</g,'&lt;')+'</b>로 보냈어요. 편할 때 그 메일에 링크나 브랜드명만 답장해 주세요.'); em.value='';
   }catch(e){ say('전송이 잠시 안 되고 있어요. <a href="http://pf.kakao.com/_ZrTbX/chat" target="_blank" rel="noopener">카카오톡</a>으로 남겨 주세요.',true); }
   finally{ go.disabled=false; go.textContent='보내기'; } });
